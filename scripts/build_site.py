@@ -36,7 +36,7 @@ Outputs, all inside ``site/`` so the folder can be served as is
   text.
 - ``site/about.html``: purpose, sources, method and accuracy notes. Both
   pages share the same skeleton (``SHELL_TEMPLATE``: head, CSS, top bar with
-  the language selector, footer).
+  the language selector, the theme button and back to top, footer).
 
 The page is bilingual (English/French): every piece of text (and every
 subtitled GIF, as an ``<img>`` per language) is emitted once per language, wrapped in an element with
@@ -154,6 +154,7 @@ UI = {
         "about": "About",
         "about_title": "About: BFCRS in GIFs",
         "top": "Back to top",
+        "theme": "Day / night theme",
         "credits": "Videos, cards and scale: URMC Department of Psychiatry (<a href=\"{urmc_page}\">BFCRS training resources</a>, <a href=\"{scale_pdf}\">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.",
         "generated": "Open source page generated with Claude Code: <a href=\"{repo}\">source code on GitHub</a> (AGPL v3).",
         "analytics": "Cookieless audience measurement by a self-hosted <a href=\"{umami}\">umami</a> instance.",
@@ -174,6 +175,7 @@ UI = {
         "about": "À propos",
         "about_title": "À propos : BFCRS in GIFs",
         "top": "Retour en haut",
+        "theme": "Thème jour / nuit",
         "credits": "Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>, <a href=\"{scale_pdf}\">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
         "generated": "Page open source générée avec Claude Code : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3).",
         "analytics": "Mesure d'audience sans cookie par une instance auto-hébergée d'<a href=\"{umami}\">umami</a>.",
@@ -534,6 +536,28 @@ const initialLang = savedLang || ((navigator.language || "").toLowerCase().start
 setLang(initialLang);
 // The images and the selector do not exist yet at this point: sync them once parsed.
 document.addEventListener("DOMContentLoaded", () => setLang(document.documentElement.dataset.lang));
+
+// Day / night theme: sets data-theme on <html>, which the CSS reads. Same
+// logic as theme.js in the author's psymap site. It also runs in <head> so
+// the first paint already has the right colours. A saved choice wins,
+// otherwise the system preference, followed live (automatic night mode)
+// until the visitor clicks the button.
+const THEME_KEY = "catatogif.theme";
+function storedTheme() {{
+  try {{
+    const v = localStorage.getItem(THEME_KEY);
+    return v === "light" || v === "dark" ? v : null;
+  }} catch (err) {{ return null; }}
+}}
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(theme) {{ document.documentElement.dataset.theme = theme; }}
+applyTheme(storedTheme() || (darkQuery.matches ? "dark" : "light"));
+darkQuery.addEventListener("change", () => {{ if (!storedTheme()) applyTheme(darkQuery.matches ? "dark" : "light"); }});
+function toggleTheme() {{
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try {{ localStorage.setItem(THEME_KEY, next); }} catch (err) {{}}
+  applyTheme(next);
+}}
 </script>
 <style>
 /* Atkinson Hyperlegible Next (Braille Institute, SIL OFL 1.1, see
@@ -544,11 +568,14 @@ document.addEventListener("DOMContentLoaded", () => setLang(document.documentEle
    build does not touch them. */
 @font-face {{ font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }}
 @font-face {{ font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-ext-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }}
-:root {{ color-scheme: light dark; --fg: #1d1d1f; --bg: #fafafa; --muted: #666; --card: #fff; --accent: #4b0082; --tint: #ede6f3; --bar-h: 3rem; }}
 /* Purple theme of olicorne.org (its "notice--purple" box): indigo #4b0082
-   on a #ede6f3 tint. Indigo is unreadable on a dark background, so dark mode
-   uses a lighter purple of the same hue (contrast about 7:1 on --bg). */
-@media (prefers-color-scheme: dark) {{ :root {{ --fg: #e8e8e8; --bg: #161618; --muted: #9a9a9a; --card: #222226; --accent: #b794e6; --tint: #2a2036; }} }}
+   on a #ede6f3 tint. Indigo is unreadable on a dark background, so the night
+   theme uses a lighter purple of the same hue (contrast about 7:1 on --bg).
+   Day tokens in :root, night ones under data-theme="dark", set by the theme
+   script in <head> (without JavaScript the page stays in day mode).
+   --line is the colour of separators and button borders (fg at 15 %). */
+:root {{ color-scheme: light; --fg: #1d1d1f; --bg: #fafafa; --muted: #666; --card: #fff; --accent: #4b0082; --tint: #ede6f3; --line: color-mix(in srgb, var(--fg) 15%, transparent); --bar-h: 3.2rem; }}
+:root[data-theme="dark"] {{ color-scheme: dark; --fg: #e8e8e8; --bg: #161618; --muted: #9a9a9a; --card: #222226; --accent: #b794e6; --tint: #2a2036; }}
 /* Show only the active language. Without JavaScript data-lang is unset, so English shows. */
 :root:not([data-lang="fr"]) .l-fr, :root[data-lang="fr"] .l-en {{ display: none; }}
 /* In-page links (table of contents) must not land under the sticky top bar. */
@@ -557,17 +584,26 @@ body {{ font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color:
 a {{ color: var(--accent); }}
 /* Top bar: full width and sticky, with a fixed height so that other sticky
    elements can be placed right below it with top: var(--bar-h). */
-#topbar {{ position: sticky; top: 0; z-index: 10; height: var(--bar-h); box-sizing: border-box; display: flex; align-items: center; gap: .75rem; padding: 0 1rem; background: var(--card); border-bottom: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }}
-/* Brand name over the author line, stacked so it fits on a phone. */
-.brand {{ display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }}
-.brand .home {{ font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }}
-.brand .byline {{ font-size: .75rem; white-space: nowrap; }}
-.spacer {{ flex: 1; }}
-#topbar > a {{ white-space: nowrap; }}
-/* Small phones (360 px wide): tighten the bar so it stays on one line. */
-@media (max-width: 380px) {{ #topbar {{ gap: .5rem; padding: 0 .6rem; }} }}
-/* Pill style shared by the top bar controls and the show-all button. */
-#topbar select, #topbar button, #toggle-all {{ font: inherit; font-size: .9rem; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 999px; padding: .25rem .6rem; cursor: pointer; }}
+/* Same look as the top bar of the author's psymap site, but sticky: here it
+   is the only place holding the back-to-top button. */
+#topbar {{ position: sticky; top: 0; z-index: 10; height: var(--bar-h); box-sizing: border-box; display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; background: var(--card); border-bottom: 1px solid var(--line); }}
+/* Brand name over the author line, stacked so it fits on a phone. min-width
+   lets this column shrink (ellipsis) rather than push the buttons off screen. */
+.brand {{ display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }}
+.brand .home {{ font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; color: var(--accent); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.brand .byline {{ font-size: .78rem; margin-top: .1rem; color: var(--muted); white-space: nowrap; }}
+#topbar nav {{ margin-left: auto; display: flex; align-items: center; gap: .4rem; flex: none; }}
+#topbar nav > a {{ font-size: .9rem; padding: .3rem; white-space: nowrap; }}
+/* Square buttons with a thin border; the language selector gets the same
+   frame and height so the row looks even. */
+#topbar select, .icon-btn {{ height: 2.2rem; border: 1px solid var(--line); border-radius: .5rem; background: none; color: var(--fg); cursor: pointer; }}
+#topbar select {{ font: inherit; font-size: .9rem; padding: 0 .3rem; background: var(--card); }}
+.icon-btn {{ display: inline-grid; place-items: center; width: 2.2rem; padding: 0; }}
+.icon-btn svg {{ width: 1.15rem; height: 1.15rem; }}
+/* The theme button shows the theme a click gives: moon by day, sun at night. */
+:root:not([data-theme="dark"]) .theme-sun, :root[data-theme="dark"] .theme-moon {{ display: none; }}
+/* Pill style of the show-all button. */
+#toggle-all {{ font: inherit; font-size: .9rem; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 999px; padding: .25rem .6rem; cursor: pointer; }}
 /* The "show all" button label follows the state of the <html> all-open class. */
 :root.all-open .when-closed, :root:not(.all-open) .when-open {{ display: none; }}
 .sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
@@ -581,7 +617,7 @@ header p {{ color: var(--muted); }}
 /* Admonition box at the top of the page, styled like the notices of olicorne.org. */
 header p.warning {{ color: var(--fg); padding: .6rem 1rem; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 4px; }}
 nav ol {{ columns: 3 14rem; padding-left: 1.5rem; }}
-section {{ border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }}
+section {{ border-top: 1px solid var(--line); }}
 nav + section {{ margin-top: 1.5rem; }}
 h2 {{ margin: .5rem 0; }}
 summary {{ cursor: pointer; }}
@@ -620,14 +656,22 @@ footer {{ margin-top: 3rem; color: var(--muted); font-size: .85rem; }}
 <body>
 <div id="topbar">
 <div class="brand"><a class="home" href="index.html">BFCRS in GIFs</a>{byline}</div>
-<span class="spacer"></span>
+<nav>
 {about}
-<!-- autocomplete=off stops Firefox from restoring a stale selection on reload. -->
+<!-- autocomplete=off stops Firefox from restoring a stale selection on reload.
+     Short labels keep the bar on one line on a 360 px phone. -->
 <select id="lang-select" aria-label="Language / Langue" autocomplete="off" onchange="setLang(this.value)">
-<option value="en">English</option>
-<option value="fr">Français</option>
+<option value="en">EN</option>
+<option value="fr">FR</option>
 </select>
-<button id="totop" type="button" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})">&uarr;<span class="sr-only">{top}</span></button>
+<button class="icon-btn" type="button" onclick="toggleTheme()"><span class="sr-only">{theme}</span>
+<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<button class="icon-btn" id="totop" type="button" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})"><span class="sr-only">{top}</span>
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+</nav>
 </div>
 <main>
 {content}
@@ -668,6 +712,7 @@ def render_page(titles: dict[str, str], content: str) -> str:
         titles_json=json.dumps(titles, ensure_ascii=False),
         byline=byline,
         top=ui("top"),
+        theme=ui("theme"),
         about=bi(texts={lang: UI[lang]["about"] for lang in LANGS}, tag="a", attrs={lang: 'href="about.html"' for lang in LANGS}),
         content=content,
         credits=ui("credits", tag="p", urmc_page=URMC_PAGE, scale_pdf=SCALE_PDF),
