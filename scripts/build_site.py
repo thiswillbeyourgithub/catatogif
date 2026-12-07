@@ -126,6 +126,9 @@ AUTHOR_URL = "https://olicorne.org/{lang}"
 # Source code of this site (scripts, segments.json, page template), linked
 # from the footer and the about page so visitors can check how it is made.
 REPO_URL = "https://github.com/thiswillbeyourgithub/catatogif"
+# Analytics software of the online site (loaded by site-config.js, see
+# scripts/site_config.py), named in the footer so visitors know about it.
+UMAMI_URL = "https://github.com/umami-software/umami"
 
 # Page languages, the first one is the default (shown without JavaScript).
 LANGS = ("en", "fr")
@@ -153,6 +156,7 @@ UI = {
         "top": "Back to top",
         "credits": "Videos, cards and scale: URMC Department of Psychiatry (<a href=\"{urmc_page}\">BFCRS training resources</a>, <a href=\"{scale_pdf}\">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.",
         "generated": "Open source page generated with Claude Code: <a href=\"{repo}\">source code on GitHub</a> (AGPL v3).",
+        "analytics": "Cookieless audience measurement by a self-hosted <a href=\"{umami}\">umami</a> instance.",
     },
     "fr": {
         "title": "La BFCRS en GIF : échelle de catatonie de Bush-Francis",
@@ -172,6 +176,7 @@ UI = {
         "top": "Retour en haut",
         "credits": "Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>, <a href=\"{scale_pdf}\">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
         "generated": "Page open source générée avec Claude Code : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3).",
+        "analytics": "Mesure d'audience sans cookie par une instance auto-hébergée d'<a href=\"{umami}\">umami</a>.",
     },
 }
 
@@ -621,6 +626,7 @@ footer {{ margin-top: 3rem; color: var(--muted); font-size: .85rem; }}
 <footer>
 {credits}
 {generated}
+{analytics}
 </footer>
 </main>
 </body>
@@ -658,6 +664,7 @@ def render_page(titles: dict[str, str], content: str) -> str:
         content=content,
         credits=ui("credits", tag="p", urmc_page=URMC_PAGE, scale_pdf=SCALE_PDF),
         generated=ui("generated", tag="p", repo=REPO_URL),
+        analytics=ui("analytics", tag="p", umami=UMAMI_URL),
     )
 
 
