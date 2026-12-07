@@ -22,7 +22,7 @@ Built with Claude Code.
 
 The videos, cards, scale and manual belong to the URMC Department of Psychiatry (videos by Josh Wortzel and Mark Oldham). The GIFs are short, silent, low resolution excerpts, watermarked and linked to the originals. The URMC PDFs are not redistributed. Rights holders can open an issue or contact me via [olicorne.org](https://olicorne.org/en) and the content will be removed promptly.
 
-The code is under the GNU AGPL v3 ([LICENSE](LICENSE)), which does not cover the URMC material.
+The code is under the GNU AGPL v3 ([LICENSE](LICENSE)), which does not cover the URMC material. The Atkinson Hyperlegible Next font (Braille Institute) in `site/vendor/` is under the SIL Open Font License 1.1 (`OFL.txt` next to it).
 
 ## Build
 

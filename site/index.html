@@ -34,6 +34,14 @@ setLang(initialLang);
 document.addEventListener("DOMContentLoaded", () => setLang(document.documentElement.dataset.lang));
 </script>
 <style>
+/* Atkinson Hyperlegible Next (Braille Institute, SIL OFL 1.1, see
+   vendor/atkinson-hyperlegible-next/OFL.txt), the font of the author's psymap
+   site, vendored so the site makes no third-party request. Variable woff2
+   subsets (weights 200-800); a glyph outside both ranges falls back to the
+   system font. The files live in site/vendor/ and are committed as is: the
+   build does not touch them. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-ext-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fafafa; --muted: #666; --card: #fff; --accent: #4b0082; --tint: #ede6f3; --bar-h: 3rem; }
 /* Purple theme of olicorne.org (its "notice--purple" box): indigo #4b0082
    on a #ede6f3 tint. Indigo is unreadable on a dark background, so dark mode
@@ -43,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => setLang(document.documentEle
 :root:not([data-lang="fr"]) .l-fr, :root[data-lang="fr"] .l-en { display: none; }
 /* In-page links (table of contents) must not land under the sticky top bar. */
 html { scroll-padding-top: var(--bar-h); }
-body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; line-height: 1.45; }
+body { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; line-height: 1.45; }
 a { color: var(--accent); }
 /* Top bar: full width and sticky, with a fixed height so that other sticky
    elements can be placed right below it with top: var(--bar-h). */

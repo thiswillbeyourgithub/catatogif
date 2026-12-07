@@ -22,7 +22,7 @@ Réalisé avec Claude Code.
 
 Les vidéos, cartons, l'échelle et le manuel appartiennent au département de psychiatrie de l'URMC (vidéos de Josh Wortzel et Mark Oldham). Les GIF sont des extraits courts, muets, en basse résolution, marqués d'un filigrane et liés aux originaux. Les PDF de l'URMC ne sont pas redistribués. Les ayants droit peuvent ouvrir une issue ou me contacter via [olicorne.org](https://olicorne.org/fr) : le contenu sera retiré rapidement.
 
-Le code est sous licence GNU AGPL v3 ([LICENSE](LICENSE)), qui ne couvre pas le matériel de l'URMC.
+Le code est sous licence GNU AGPL v3 ([LICENSE](LICENSE)), qui ne couvre pas le matériel de l'URMC. La police Atkinson Hyperlegible Next (Braille Institute) dans `site/vendor/` est sous SIL Open Font License 1.1 (`OFL.txt` à côté).
 
 ## Génération
 
