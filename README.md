@@ -36,3 +36,5 @@ python -m http.server -d site
 ```
 
 `segments.json` holds the hand-curated clips, captions and subtitles. `scripts/detect_segments.py` and `scripts/transcribe.py` were only used to help write it.
+
+Optional [umami](https://umami.is/) analytics: the pages load `site-config.js`, printed by `uv run scripts/site_config.py` from the `CATATOGIF_UMAMI_URL`, `CATATOGIF_UMAMI_WEBSITE_ID` and `CATATOGIF_UMAMI_DNT` environment variables (details in the script). It is not part of `site/`: served locally, the file is missing and the pages work without analytics.

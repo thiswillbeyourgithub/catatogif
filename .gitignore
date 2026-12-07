@@ -7,3 +7,5 @@ ref/
 # Intermediate files of scripts/detect_segments.py (contact sheets, auto segments)
 work_ignore_backups/
 deploy.sh
+# Local settings (umami analytics, see scripts/site_config.py): never committed.
+.env

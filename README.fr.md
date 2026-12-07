@@ -36,3 +36,5 @@ python -m http.server -d site
 ```
 
 `segments.json` contient les extraits, légendes et sous-titres choisis à la main. `scripts/detect_segments.py` et `scripts/transcribe.py` n'ont servi qu'à l'écrire.
+
+Mesure d'audience [umami](https://umami.is/) optionnelle : les pages chargent `site-config.js`, affiché par `uv run scripts/site_config.py` à partir des variables d'environnement `CATATOGIF_UMAMI_URL`, `CATATOGIF_UMAMI_WEBSITE_ID` et `CATATOGIF_UMAMI_DNT` (détails dans le script). Il ne fait pas partie de `site/` : en local, le fichier manque et les pages fonctionnent sans mesure d'audience.
