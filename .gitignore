@@ -1,0 +1,9 @@
+# Downloaded videos, subtitles and metadata (large, re-downloadable with data/download.sh)
+data/*
+!data/download.sh
+!data/urls.txt
+# URMC PDFs (download links in scripts/extract_bfcrs_items.py and scripts/build_site.py)
+ref/
+# Intermediate files of scripts/detect_segments.py (contact sheets, auto segments)
+work_ignore_backups/
+deploy.sh

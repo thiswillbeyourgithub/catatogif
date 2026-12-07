@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFCRS in GIFs: Bush-Francis Catatonia Rating Scale</title>
+<script>
+// Language switch. This runs in <head>, before the body is parsed, so that
+// data-lang is already set when the page is first painted (no flash of the
+// other language). The CSS rule on .l-en/.l-fr does the actual hiding.
+const TITLES = {"en": "BFCRS in GIFs: Bush-Francis Catatonia Rating Scale", "fr": "La BFCRS en GIF : échelle de catatonie de Bush-Francis"};
+function setLang(lang) {
+  const root = document.documentElement;
+  root.dataset.lang = lang;
+  root.lang = lang;
+  document.title = TITLES[lang];
+  // alt attributes cannot be hidden by CSS, so they are swapped here.
+  for (const img of document.querySelectorAll("img[data-alt-" + lang + "]")) {
+    img.alt = img.getAttribute("data-alt-" + lang);
+  }
+  // Keep the top bar selector in sync (it does not exist yet on the first
+  // call from <head>, the DOMContentLoaded call below covers that).
+  const select = document.getElementById("lang-select");
+  if (select) select.value = lang;
+  // localStorage throws in some private browsing modes: the choice is then
+  // simply not remembered.
+  try { localStorage.setItem("lang", lang); } catch (err) {}
+}
+let savedLang = null;
+try { savedLang = localStorage.getItem("lang"); } catch (err) {}
+const initialLang = savedLang || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
+setLang(initialLang);
+// The images and the selector do not exist yet at this point: sync them once parsed.
+document.addEventListener("DOMContentLoaded", () => setLang(document.documentElement.dataset.lang));
+</script>
+<style>
+:root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fafafa; --muted: #666; --card: #fff; --accent: #4b0082; --tint: #ede6f3; --bar-h: 3rem; }
+/* Purple theme of olicorne.org (its "notice--purple" box): indigo #4b0082
+   on a #ede6f3 tint. Indigo is unreadable on a dark background, so dark mode
+   uses a lighter purple of the same hue (contrast about 7:1 on --bg). */
+@media (prefers-color-scheme: dark) { :root { --fg: #e8e8e8; --bg: #161618; --muted: #9a9a9a; --card: #222226; --accent: #b794e6; --tint: #2a2036; } }
+/* Show only the active language. Without JavaScript data-lang is unset, so English shows. */
+:root:not([data-lang="fr"]) .l-fr, :root[data-lang="fr"] .l-en { display: none; }
+/* In-page links (table of contents) must not land under the sticky top bar. */
+html { scroll-padding-top: var(--bar-h); }
+body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; line-height: 1.45; }
+a { color: var(--accent); }
+/* Top bar: full width and sticky, with a fixed height so that other sticky
+   elements can be placed right below it with top: var(--bar-h). */
+#topbar { position: sticky; top: 0; z-index: 10; height: var(--bar-h); box-sizing: border-box; display: flex; align-items: center; gap: .75rem; padding: 0 1rem; background: var(--card); border-bottom: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+/* Brand name over the author line, stacked so it fits on a phone. */
+.brand { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand .home { font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.brand .byline { font-size: .75rem; white-space: nowrap; }
+.spacer { flex: 1; }
+#topbar > a { white-space: nowrap; }
+/* Small phones (360 px wide): tighten the bar so it stays on one line. */
+@media (max-width: 380px) { #topbar { gap: .5rem; padding: 0 .6rem; } }
+/* Pill style shared by the top bar controls and the show-all button. */
+#topbar select, #topbar button, #toggle-all { font: inherit; font-size: .9rem; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 999px; padding: .25rem .6rem; cursor: pointer; }
+/* The "show all" button label follows the state of the <html> all-open class. */
+:root.all-open .when-closed, :root:not(.all-open) .when-open { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+/* Running text (index header, about page, footer) sits in a centered
+   column of readable width, while the table of contents and the GIF grids use
+   the full width of <main>. Capping only the paragraphs left them stuck to the
+   left edge of the 1200 px column on a wide screen. */
+header, .prose, footer { max-width: 75ch; margin-left: auto; margin-right: auto; }
+header p { color: var(--muted); }
+/* Admonition box at the top of the page, styled like the notices of olicorne.org. */
+header p.warning { color: var(--fg); padding: .6rem 1rem; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 4px; }
+nav ol { columns: 3 14rem; padding-left: 1.5rem; }
+section { border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+nav + section { margin-top: 1.5rem; }
+h2 { margin: .5rem 0; }
+summary { cursor: pointer; }
+/* Item name, summary of the collapsible item. It stays visible right under
+   the top bar while scrolling through an open item; sticky is bounded by the
+   parent <details>, so the next item name pushes it away. The background
+   hides what scrolls under. The default disclosure marker would sit on its
+   own line above the <h2>, so it is replaced by a ::before arrow. */
+details.item > summary { position: sticky; top: var(--bar-h); z-index: 1; display: flex; align-items: baseline; gap: .5rem; list-style: none; padding: .4rem 0; background: var(--bg); }
+details.item > summary::-webkit-details-marker { display: none; }
+/* Right-pointing triangle when closed, down-pointing when open. Swapping the
+   character is used instead of rotating it, since a rotate() transform
+   rendered as a left-pointing arrow once the summary got stuck. */
+details.item > summary::before { content: "\25B8"; color: var(--accent); }
+details.item[open] > summary::before { content: "\25BE"; }
+details.item > summary h2 { margin: 0; }
+details.item[open] { padding-bottom: 1.5rem; }
+.num { color: var(--muted); }
+details.text { margin: .25rem 0 1rem; }
+details.text > summary { color: var(--accent); font-size: .9rem; }
+blockquote { margin: .5rem 0; padding: .5rem 1rem; border-left: 3px solid var(--accent); background: var(--tint); }
+.anchors { list-style: none; padding-left: 0; margin: .5rem 0 0; }
+.gifs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+figure { margin: 0; background: var(--card); border-radius: 6px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: .5rem .75rem .75rem; font-size: .85rem; }
+.score { font-weight: 600; white-space: nowrap; }
+.src { font-size: .75rem; }
+.none { color: var(--muted); font-style: italic; }
+footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div id="topbar">
+<div class="brand"><a class="home" href="index.html">BFCRS in GIFs</a><a class="l-en byline" lang="en" href="https://olicorne.org/en">by Olivier Cornelis</a><a class="l-fr byline" lang="fr" href="https://olicorne.org/fr">par Olivier Cornelis</a></div>
+<span class="spacer"></span>
+<a class="l-en" lang="en" href="about.html">About</a><a class="l-fr" lang="fr" href="about.html">À propos</a>
+<!-- autocomplete=off stops Firefox from restoring a stale selection on reload. -->
+<select id="lang-select" aria-label="Language / Langue" autocomplete="off" onchange="setLang(this.value)">
+<option value="en">English</option>
+<option value="fr">Français</option>
+</select>
+<button id="totop" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">&uarr;<span class="sr-only"><span class="l-en" lang="en">Back to top</span><span class="l-fr" lang="fr">Retour en haut</span></span></button>
+</div>
+<main>
+<header>
+<h1><span class="l-en" lang="en">Bush-Francis Catatonia Rating Scale in GIFs</span><span class="l-fr" lang="fr">L'échelle de catatonie de Bush-Francis en GIF</span></h1>
+<p class="l-en warning" lang="en"><strong>Quick reference only.</strong> This cheat sheet is for people who already know the BFCRS and have watched the training videos in full. It is not certified or peer reviewed. When in doubt, refer to the original <a href="https://www.youtube.com/playlist?list=PLDIWX3558_y9P1hTkbqnofVMGlnW1JjyI">YouTube playlist</a> or the <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">scale PDF</a>.</p><p class="l-fr warning" lang="fr"><strong>Aide-mémoire uniquement.</strong> Cette page s'adresse aux personnes qui connaissent déjà la BFCRS et ont regardé les vidéos de formation en entier. Elle n'est ni certifiée ni relue par des pairs. En cas de doute, reportez-vous à la <a href="https://www.youtube.com/playlist?list=PLDIWX3558_y9P1hTkbqnofVMGlnW1JjyI">playlist YouTube</a> originale ou au <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">PDF de l'échelle</a>.</p>
+<p class="l-en" lang="en">Short loops for each of the 23 BFCRS items, cut from the University of Rochester training videos. Click an item to open it. Subtitles: examiner in yellow, patient in white. Under each GIF: the score it illustrates and a summary of the explanation card of the video.</p><p class="l-fr" lang="fr">De courtes boucles pour chacun des 23 items de la BFCRS, extraites des vidéos de formation de l'Université de Rochester. Cliquez sur un item pour l'ouvrir. Sous-titres : examinateur en jaune, patient en blanc. Sous chaque GIF : la cotation illustrée et un résumé du carton explicatif de la vidéo.</p>
+<p class="l-en" lang="en">Full scale: <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">BFCRS (PDF)</a>, <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf">training manual (PDF)</a>.</p><p class="l-fr" lang="fr">Échelle complète (en anglais) : <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">BFCRS (PDF)</a>, <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf">manuel de formation (PDF)</a>.</p>
+<p><button id="toggle-all" type="button" aria-expanded="false" onclick="toggleAll(this)"><span class="when-closed"><span class="l-en" lang="en">Show all items</span><span class="l-fr" lang="fr">Afficher tous les items</span></span><span class="when-open"><span class="l-en" lang="en">Hide all items</span><span class="l-fr" lang="fr">Masquer tous les items</span></span></button></p>
+<script>
+// Open or close every item at once. The state lives in a class on <html> so
+// that CSS can pick the matching button label (the label spans nest the
+// per-language spans, so both mechanisms combine).
+function toggleAll(button) {
+  const open = document.documentElement.classList.toggle("all-open");
+  button.setAttribute("aria-expanded", open);
+  for (const details of document.querySelectorAll("details.item")) details.open = open;
+}
+// A link to a closed item (table of contents, or a URL ending in #item5)
+// would land on a lone item name: open the item first. The click handler
+// runs before the browser scrolls, so it scrolls to the opened item; the
+// hashchange and load handlers cover back/forward and shared links.
+function openItem(hash) {
+  const section = hash && document.getElementById(hash.slice(1));
+  const details = section && section.querySelector("details.item");
+  if (details) details.open = true;
+}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) openItem(link.getAttribute("href"));
+});
+window.addEventListener("hashchange", () => openItem(location.hash));
+document.addEventListener("DOMContentLoaded", () => {
+  if (location.hash) {
+    openItem(location.hash);
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+});
+</script>
+</header>
+<nav><ol>
+<li><a href="#item1"><span class="l-en" lang="en">Excitement</span><span class="l-fr" lang="fr">Excitation</span></a></li>
+<li><a href="#item2"><span class="l-en" lang="en">Immobility/Stupor</span><span class="l-fr" lang="fr">Immobilité/Stupeur</span></a></li>
+<li><a href="#item3"><span class="l-en" lang="en">Mutism</span><span class="l-fr" lang="fr">Mutisme</span></a></li>
+<li><a href="#item4"><span class="l-en" lang="en">Staring</span><span class="l-fr" lang="fr">Regard fixe</span></a></li>
+<li><a href="#item5"><span class="l-en" lang="en">Posturing/Catalepsy</span><span class="l-fr" lang="fr">Prise de posture/Catalepsie</span></a></li>
+<li><a href="#item6"><span class="l-en" lang="en">Grimacing</span><span class="l-fr" lang="fr">Grimaces</span></a></li>
+<li><a href="#item7"><span class="l-en" lang="en">Echopraxia/Echolalia</span><span class="l-fr" lang="fr">Échopraxie/Écholalie</span></a></li>
+<li><a href="#item8"><span class="l-en" lang="en">Stereotypy</span><span class="l-fr" lang="fr">Stéréotypies</span></a></li>
+<li><a href="#item9"><span class="l-en" lang="en">Mannerisms</span><span class="l-fr" lang="fr">Maniérismes</span></a></li>
+<li><a href="#item10"><span class="l-en" lang="en">Verbigeration</span><span class="l-fr" lang="fr">Verbigération</span></a></li>
+<li><a href="#item11"><span class="l-en" lang="en">Rigidity</span><span class="l-fr" lang="fr">Rigidité</span></a></li>
+<li><a href="#item12"><span class="l-en" lang="en">Negativism</span><span class="l-fr" lang="fr">Négativisme</span></a></li>
+<li><a href="#item13"><span class="l-en" lang="en">Waxy Flexibility</span><span class="l-fr" lang="fr">Flexibilité cireuse</span></a></li>
+<li><a href="#item14"><span class="l-en" lang="en">Withdrawal</span><span class="l-fr" lang="fr">Retrait</span></a></li>
+<li><a href="#item15"><span class="l-en" lang="en">Impulsivity</span><span class="l-fr" lang="fr">Impulsivité</span></a></li>
+<li><a href="#item16"><span class="l-en" lang="en">Automatic Obedience</span><span class="l-fr" lang="fr">Obéissance automatique</span></a></li>
+<li><a href="#item17"><span class="l-en" lang="en">Mitgehen</span><span class="l-fr" lang="fr">Mitgehen</span></a></li>
+<li><a href="#item18"><span class="l-en" lang="en">Gegenhalten</span><span class="l-fr" lang="fr">Gegenhalten</span></a></li>
+<li><a href="#item19"><span class="l-en" lang="en">Ambitendency</span><span class="l-fr" lang="fr">Ambitendance</span></a></li>
+<li><a href="#item20"><span class="l-en" lang="en">Grasp Reflex</span><span class="l-fr" lang="fr">Réflexe de préhension</span></a></li>
+<li><a href="#item21"><span class="l-en" lang="en">Perseveration</span><span class="l-fr" lang="fr">Persévération</span></a></li>
+<li><a href="#item22"><span class="l-en" lang="en">Combativeness</span><span class="l-fr" lang="fr">Combativité</span></a></li>
+<li><a href="#item23"><span class="l-en" lang="en">Autonomic Abnormality</span><span class="l-fr" lang="fr">Anomalies neurovégétatives</span></a></li>
+</ol></nav>
+<section id="item1">
+<details class="item">
+<summary><h2><span class="num">1.</span> <span class="l-en" lang="en">Excitement</span><span class="l-fr" lang="fr">Excitation</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Extreme hyperactivity, constant motor unrest which is apparently non-purposeful. Not to be attributed to akathisia or goal-directed agitation.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Excessive motion, intermittent</li>
+<li><b>2</b> = Constant motion, hyperkinetic without rest periods</li>
+<li><b>3</b> = Full-blown catatonic excitement, endless frenzied motor activity</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Hyperactivité extrême, agitation motrice constante, apparemment sans but. Ne pas attribuer à une akathisie ou à une agitation dirigée vers un but.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Mouvements excessifs, intermittents</li>
+<li><b>2</b> = Mouvements constants, hyperkinésie sans périodes de repos</li>
+<li><b>3</b> = Excitation catatonique franche, activité motrice frénétique incessante</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img src="gifs/item01_4.25-15.75.7005be6c.gif" loading="lazy" width="480" height="270" alt="Seated patient squirms and fidgets, unable to stay still." data-alt-en="Seated patient squirms and fidgets, unable to stay still." data-alt-fr="Patient assis qui se tortille et gigote, incapable de rester immobile.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Squirms, cannot sit still. With rest periods: &quot;excessive motion, intermittent&quot;. In known akathisia, score only if activity clearly exceeds baseline restlessness.</span><span class="l-fr" lang="fr">Se tortille, ne tient pas en place. Avec des périodes de repos : « mouvements excessifs, intermittents ». En cas d&#x27;akathisie connue, ne coter que si l&#x27;activité dépasse nettement l&#x27;agitation habituelle.</span> <a class="src" href="https://youtu.be/mIbI-v6Q-jU?t=4"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item01_35.25-44.75.6369a1ad.gif" loading="lazy" width="480" height="270" alt="Patient paces back and forth." data-alt-en="Patient paces back and forth." data-alt-fr="Patient qui fait les cent pas.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Pacing. If constant for the whole evaluation: &quot;hyperkinetic without rest periods&quot;.</span><span class="l-fr" lang="fr">Déambulation. Si elle dure toute l&#x27;évaluation : « hyperkinésie sans périodes de repos ».</span> <a class="src" href="https://youtu.be/mIbI-v6Q-jU?t=35"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item01_62.50-74.50.e4254f37.gif" loading="lazy" width="480" height="270" alt="Patient in frenzied, uncontrolled activity." data-alt-en="Patient in frenzied, uncontrolled activity." data-alt-fr="Patient en activité frénétique, incontrôlée.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Catatonic excitement: frenzied activity. Rare, but a behavioural emergency with imminent risk of harm.</span><span class="l-fr" lang="fr">Excitation catatonique : activité frénétique. Rare, mais urgence comportementale avec risque imminent de blessure.</span> <a class="src" href="https://youtu.be/mIbI-v6Q-jU?t=62"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item2">
+<details class="item">
+<summary><h2><span class="num">2.</span> <span class="l-en" lang="en">Immobility/Stupor</span><span class="l-fr" lang="fr">Immobilité/Stupeur</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Extreme hypoactivity, immobile, minimally responsive to stimuli.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Sits abnormally still, may interact briefly</li>
+<li><b>2</b> = Virtually no interaction with external world</li>
+<li><b>3</b> = Stuporous, non-reactive to painful stimuli</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Hypoactivité extrême, immobile, réagit à peine aux stimuli.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Reste assis anormalement immobile, peut interagir brièvement</li>
+<li><b>2</b> = Pratiquement aucune interaction avec le monde extérieur</li>
+<li><b>3</b> = Stuporeux, ne réagit pas aux stimuli douloureux</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item02_7.50-19.50.en-c2f02f33.gif" loading="lazy" width="480" height="270" alt="Patient sits abnormally still, moves slowly, brief eye contact."><img class="l-fr" lang="fr" src="gifs/item02_7.50-19.50.fr-e7d7227b.gif" loading="lazy" width="480" height="270" alt="Patient assis anormalement immobile, mouvements lents, bref contact visuel.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Sits abnormally still, moves slowly, makes eye contact but interacts only briefly.</span><span class="l-fr" lang="fr">Assis anormalement immobile, gestes lents, regarde l&#x27;examinateur mais n&#x27;interagit que brièvement.</span> <a class="src" href="https://youtu.be/-jcW3wlmOEo?t=7"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item02_36.50-48.50.en-b458fb91.gif" loading="lazy" width="480" height="270" alt="Patient lies motionless in bed, only looking around."><img class="l-fr" lang="fr" src="gifs/item02_36.50-48.50.fr-54065b55.gif" loading="lazy" width="480" height="270" alt="Patient allongé immobile dans son lit, se contente de regarder autour de lui.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Lies motionless in bed, looking around. Some response (brief eye contact), but extremely limited.</span><span class="l-fr" lang="fr">Allongé immobile, regarde autour de lui. Une réponse (bref contact visuel), mais extrêmement limitée.</span> <a class="src" href="https://youtu.be/-jcW3wlmOEo?t=36"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item02_78.50-90.50.en-9eb9871b.gif" loading="lazy" width="480" height="270" alt="Stuporous patient does not react to nailbed pressure."><img class="l-fr" lang="fr" src="gifs/item02_78.50-90.50.fr-9f3690ec.gif" loading="lazy" width="480" height="270" alt="Patient stuporeux, aucune réaction à la pression du lit unguéal.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Stuporous: no response to painful nailbed pressure.</span><span class="l-fr" lang="fr">Stuporeux : aucune réaction à la pression douloureuse sur l&#x27;ongle.</span> <a class="src" href="https://youtu.be/-jcW3wlmOEo?t=78"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item3">
+<details class="item">
+<summary><h2><span class="num">3.</span> <span class="l-en" lang="en">Mutism</span><span class="l-fr" lang="fr">Mutisme</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Verbally unresponsive or minimally responsive.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Verbally unresponsive to majority of questions; incomprehensible whisper</li>
+<li><b>2</b> = Speaks less than 20 words/5 minutes</li>
+<li><b>3</b> = No speech</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Ne répond pas ou à peine verbalement.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Ne répond pas verbalement à la majorité des questions ; chuchotement incompréhensible</li>
+<li><b>2</b> = Prononce moins de 20 mots en 5 minutes</li>
+<li><b>3</b> = Aucune parole</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item03_11.50-23.50.en-6dd87df6.gif" loading="lazy" width="480" height="270" alt="Patient whispers incomprehensibly."><img class="l-fr" lang="fr" src="gifs/item03_11.50-23.50.fr-3c14b131.gif" loading="lazy" width="480" height="270" alt="Patient qui chuchote de manière incompréhensible.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Incomprehensible whispering. Intelligible whispering is scored as manneristic speech instead.</span><span class="l-fr" lang="fr">Chuchotement incompréhensible. Un chuchotement intelligible se cote plutôt en maniérisme verbal.</span> <a class="src" href="https://youtu.be/h8cLSRkp2Io?t=11"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item03_40.50-52.50.en-0c6e0843.gif" loading="lazy" width="480" height="270" alt="Patient speaks very little during the interview."><img class="l-fr" lang="fr" src="gifs/item03_40.50-52.50.fr-eeaa61da.gif" loading="lazy" width="480" height="270" alt="Patient qui parle très peu pendant l&#x27;entretien.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Fewer than 20 words in 5 minutes: 2. No speech at all: 3.</span><span class="l-fr" lang="fr">Moins de 20 mots en 5 minutes : 2. Aucune parole : 3.</span> <a class="src" href="https://youtu.be/h8cLSRkp2Io?t=40"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item4">
+<details class="item">
+<summary><h2><span class="num">4.</span> <span class="l-en" lang="en">Staring</span><span class="l-fr" lang="fr">Regard fixe</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Fixed gaze, little or no visual scanning of environment, decreased blinking.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Poor eye contact, repeatedly gazes less than 20 sec between shifting of attention; decreased blinking</li>
+<li><b>2</b> = Gaze held longer than 20 sec, occasionally shifts attention</li>
+<li><b>3</b> = Fixed gaze, non-reactive</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Regard fixe, peu ou pas d&#x27;exploration visuelle de l&#x27;environnement, clignements diminués.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Contact visuel pauvre, fixe de façon répétée moins de 20 s entre deux déplacements de l&#x27;attention ; clignements diminués</li>
+<li><b>2</b> = Regard maintenu plus de 20 s, déplace parfois son attention</li>
+<li><b>3</b> = Regard fixe, aréactif</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item04_7.00-18.50.en-eb024d9c.gif" loading="lazy" width="480" height="270" alt="Patient stares vacantly at the wall."><img class="l-fr" lang="fr" src="gifs/item04_7.00-18.50.fr-1663e0a3.gif" loading="lazy" width="480" height="270" alt="Patient qui fixe le mur, le regard vide.">
+  <figcaption><span class="l-en" lang="en">Stares vacantly at the wall. Graded on how often he shifts attention: each stare under 20 s: 1; routinely over 20 s: 2.</span><span class="l-fr" lang="fr">Regard vide fixé sur le mur. La cotation dépend des déplacements de l&#x27;attention : chaque fixation de moins de 20 s : 1 ; régulièrement plus de 20 s : 2.</span> <a class="src" href="https://youtu.be/26bAY75JvXk?t=7"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item04_44.25-56.25.en-beea46bb.gif" loading="lazy" width="480" height="270" alt="Fixed gaze that does not follow the stimulus."><img class="l-fr" lang="fr" src="gifs/item04_44.25-56.25.fr-c8f20d36.gif" loading="lazy" width="480" height="270" alt="Regard fixe qui ne suit pas le stimulus.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Eyes fixed, not reacting to the stimulus (the pen).</span><span class="l-fr" lang="fr">Yeux fixes, sans réaction au stimulus (le stylo).</span> <a class="src" href="https://youtu.be/26bAY75JvXk?t=44"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item5">
+<details class="item">
+<summary><h2><span class="num">5.</span> <span class="l-en" lang="en">Posturing/Catalepsy</span><span class="l-fr" lang="fr">Prise de posture/Catalepsie</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Spontaneous maintenance of posture(s), including mundane (e.g., sitting/standing for long periods without reacting).</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Less than one minute</li>
+<li><b>2</b> = Greater than one minute, less than 15 minutes</li>
+<li><b>3</b> = Bizarre posture, or mundane maintained more than 15 min</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Maintien spontané d&#x27;une ou plusieurs postures, y compris banales (par ex. rester assis ou debout longtemps sans réagir).</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Moins d&#x27;une minute</li>
+<li><b>2</b> = Plus d&#x27;une minute, moins de 15 minutes</li>
+<li><b>3</b> = Posture bizarre, ou posture banale maintenue plus de 15 min</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item05_12.00-24.00.en-4144c085.gif" loading="lazy" width="480" height="270" alt="Examiner raises the arm, which stays held against gravity."><img class="l-fr" lang="fr" src="gifs/item05_12.00-24.00.fr-7d6d875a.gif" loading="lazy" width="480" height="270" alt="L&#x27;examinateur lève le bras, qui reste maintenu contre la gravité.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Catalepsy: the examiner repositions the arm, which stays held against gravity, here for less than a minute.</span><span class="l-fr" lang="fr">Catalepsie : l&#x27;examinateur repositionne le bras, qui reste maintenu contre la gravité, ici moins d&#x27;une minute.</span> <a class="src" href="https://youtu.be/SPJslTt4Rgc?t=12"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item05_41.00-49.50.4502dc53.gif" loading="lazy" width="480" height="270" alt="Patient lying with head held above the bed (psychological pillow)." data-alt-en="Patient lying with head held above the bed (psychological pillow)." data-alt-fr="Patient allongé, la tête maintenue au-dessus du lit (oreiller psychique).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">&quot;Psychological pillow&quot;: head held spontaneously above the bed. 1 to 15 minutes: 2.</span><span class="l-fr" lang="fr">« Oreiller psychique » : tête maintenue spontanément au-dessus du lit. De 1 à 15 minutes : 2.</span> <a class="src" href="https://youtu.be/SPJslTt4Rgc?t=41"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item05_65.50-77.50.e4254f37.gif" loading="lazy" width="480" height="270" alt="Patient holds a bizarre bridge posture in bed." data-alt-en="Patient holds a bizarre bridge posture in bed." data-alt-fr="Patient qui maintient une posture bizarre en pont dans son lit.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Bizarre posture: 3. A mundane posture held over 15 min also scores 3.</span><span class="l-fr" lang="fr">Posture bizarre : 3. Une posture banale maintenue plus de 15 min est aussi cotée 3.</span> <a class="src" href="https://youtu.be/SPJslTt4Rgc?t=65"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item6">
+<details class="item">
+<summary><h2><span class="num">6.</span> <span class="l-en" lang="en">Grimacing</span><span class="l-fr" lang="fr">Grimaces</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Maintenance of odd facial expressions.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Less than 10 sec</li>
+<li><b>2</b> = Less than 1 min</li>
+<li><b>3</b> = Bizarre expression(s) or maintained more than 1 min</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Maintien d&#x27;expressions faciales étranges.</p>
+<ul class="anchors">
+<li><b>0</b> = Absentes</li>
+<li><b>1</b> = Moins de 10 s</li>
+<li><b>2</b> = Moins de 1 min</li>
+<li><b>3</b> = Expression(s) bizarre(s) ou maintenue(s) plus de 1 min</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img src="gifs/item06_5.25-10.50.3cc9784c.gif" loading="lazy" width="480" height="270" alt="Brief grimace of the face." data-alt-en="Brief grimace of the face." data-alt-fr="Brève grimace du visage.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Any stereotypy, mannerism or posturing of the face counts as grimacing. Under 10 s: 1.</span><span class="l-fr" lang="fr">Toute stéréotypie, tout maniérisme ou toute posture du visage compte comme grimace. Moins de 10 s : 1.</span> <a class="src" href="https://youtu.be/hxdJoqmvLos?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item06_24.00-30.75.bce38ca9.gif" loading="lazy" width="480" height="270" alt="Stereotyped blowing movements of the lips." data-alt-en="Stereotyped blowing movements of the lips." data-alt-fr="Mouvements stéréotypés des lèvres, comme pour souffler.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Stereotyped blowing movements of the lips. 10 s to 1 min: 2.</span><span class="l-fr" lang="fr">Mouvements stéréotypés des lèvres, comme pour souffler. De 10 s à 1 min : 2.</span> <a class="src" href="https://youtu.be/hxdJoqmvLos?t=24"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item06_42.25-48.50.cee50543.gif" loading="lazy" width="480" height="270" alt="Sustained scrunched facial posture (schnauzkrampf)." data-alt-en="Sustained scrunched facial posture (schnauzkrampf)." data-alt-fr="Posture faciale plissée maintenue (Schnauzkrampf).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Schnauzkrampf (&quot;snout cramp&quot;). Facial posturing over 1 min: 3.</span><span class="l-fr" lang="fr">Schnauzkrampf (« crampe du museau »). Posture du visage de plus d&#x27;1 min : 3.</span> <a class="src" href="https://youtu.be/hxdJoqmvLos?t=42"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item7">
+<details class="item">
+<summary><h2><span class="num">7.</span> <span class="l-en" lang="en">Echopraxia/Echolalia</span><span class="l-fr" lang="fr">Échopraxie/Écholalie</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Mimicking of examiner&#x27;s movements/ speech.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Occasional</li>
+<li><b>2</b> = Frequent</li>
+<li><b>3</b> = Constant</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Imitation des mouvements ou des paroles de l&#x27;examinateur.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Occasionnelle</li>
+<li><b>2</b> = Fréquente</li>
+<li><b>3</b> = Constante</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item07_8.50-20.50.en-2ca899d8.gif" loading="lazy" width="480" height="270" alt="Patient listens to the examiner and echoes his statements (echolalia)."><img class="l-fr" lang="fr" src="gifs/item07_8.50-20.50.fr-33f9ee93.gif" loading="lazy" width="480" height="270" alt="Le patient écoute l&#x27;examinateur et répète ses phrases (écholalie).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Echolalia: reflexive echoing of the examiner&#x27;s words. A couple of times per interview: &quot;occasional&quot;.</span><span class="l-fr" lang="fr">Écholalie : répétition réflexe des paroles de l&#x27;examinateur. Quelques fois par entretien : « occasionnelle ».</span> <a class="src" href="https://youtu.be/8mvcg8lYbCU?t=8"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item07_38.50-50.50.e4254f37.gif" loading="lazy" width="480" height="270" alt="Patient mirrors the examiner&#x27;s hand to neck gestures (echopraxia)." data-alt-en="Patient mirrors the examiner&#x27;s hand to neck gestures (echopraxia)." data-alt-fr="Le patient reproduit en miroir les gestes main-cou de l&#x27;examinateur (échopraxie).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Echopraxia: mimics the examiner&#x27;s gestures. Throughout the interview: &quot;constant&quot;.</span><span class="l-fr" lang="fr">Échopraxie : imite les gestes de l&#x27;examinateur. Pendant tout l&#x27;entretien : « constante ».</span> <a class="src" href="https://youtu.be/8mvcg8lYbCU?t=38"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item8">
+<details class="item">
+<summary><h2><span class="num">8.</span> <span class="l-en" lang="en">Stereotypy</span><span class="l-fr" lang="fr">Stéréotypies</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Repetitive, non-goal-directed motor activity (e.g. finger-play; repeatedly touching, patting or rubbing self); abnormality not inherent in act but in its frequency.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Occasional</li>
+<li><b>2</b> = Frequent</li>
+<li><b>3</b> = Constant</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Activité motrice répétitive, non dirigée vers un but (par ex. jeu de doigts ; se toucher, se tapoter ou se frotter de façon répétée) ; l&#x27;anomalie ne tient pas à l&#x27;acte lui-même mais à sa fréquence.</p>
+<ul class="anchors">
+<li><b>0</b> = Absentes</li>
+<li><b>1</b> = Occasionnelles</li>
+<li><b>2</b> = Fréquentes</li>
+<li><b>3</b> = Constantes</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img src="gifs/item08_5.25-13.50.812c8a3b.gif" loading="lazy" width="480" height="270" alt="Seated patient rocks repeatedly." data-alt-en="Seated patient rocks repeatedly." data-alt-fr="Patient assis qui se balance de manière répétée.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Repetitive rocking. Briefly, a couple of times: &quot;occasional&quot;.</span><span class="l-fr" lang="fr">Balancement répétitif. Brièvement, quelques fois : « occasionnelles ».</span> <a class="src" href="https://youtu.be/fxN_SvcnzYQ?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item08_26.25-36.50.f7de5490.gif" loading="lazy" width="480" height="270" alt="Patient repeatedly rubs his shoulder." data-alt-en="Patient repeatedly rubs his shoulder." data-alt-fr="Le patient se frotte l&#x27;épaule de manière répétée.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Rubs his shoulder for no reason. Several times per interview: &quot;frequent&quot;.</span><span class="l-fr" lang="fr">Se frotte l&#x27;épaule sans raison. Plusieurs fois par entretien : « fréquentes ».</span> <a class="src" href="https://youtu.be/fxN_SvcnzYQ?t=26"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item08_49.00-55.50.2d97c375.gif" loading="lazy" width="480" height="270" alt="Patient repeatedly strokes his chin." data-alt-en="Patient repeatedly strokes his chin." data-alt-fr="Le patient se caresse le menton de manière répétée.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Repeated chin stroking. Throughout the interview: &quot;constant&quot;.</span><span class="l-fr" lang="fr">Se caresse le menton de façon répétée. Pendant tout l&#x27;entretien : « constantes ».</span> <a class="src" href="https://youtu.be/fxN_SvcnzYQ?t=49"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item9">
+<details class="item">
+<summary><h2><span class="num">9.</span> <span class="l-en" lang="en">Mannerisms</span><span class="l-fr" lang="fr">Maniérismes</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Odd, purposeful movements (hopping or walking tiptoe, saluting passersby or exaggerated caricatures of mundane movements); abnormality inherent in act itself.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Occasional</li>
+<li><b>2</b> = Frequent</li>
+<li><b>3</b> = Constant</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Mouvements étranges mais ayant un but (sautiller ou marcher sur la pointe des pieds, saluer les passants, ou caricatures exagérées de mouvements banals) ; l&#x27;anomalie tient à l&#x27;acte lui-même.</p>
+<ul class="anchors">
+<li><b>0</b> = Absents</li>
+<li><b>1</b> = Occasionnels</li>
+<li><b>2</b> = Fréquents</li>
+<li><b>3</b> = Constants</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item09_5.25-11.75.en-eeb43eca.gif" loading="lazy" width="480" height="270" alt="Patient tiptoes to his seat (manneristic gait)."><img class="l-fr" lang="fr" src="gifs/item09_5.25-11.75.fr-7cc6d7a4.gif" loading="lazy" width="480" height="270" alt="Le patient rejoint son siège sur la pointe des pieds (démarche maniérée).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Tiptoes to his seat: odd but purposeful. Only mannerism seen: &quot;occasional&quot;.</span><span class="l-fr" lang="fr">Va s&#x27;asseoir sur la pointe des pieds : étrange mais avec un but. Seul maniérisme observé : « occasionnels ».</span> <a class="src" href="https://youtu.be/gNC7DGa95jo?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item09_43.00-54.50.en-b81f3b4c.gif" loading="lazy" width="480" height="270" alt="Patient makes exaggerated, wide hand and arm gestures."><img class="l-fr" lang="fr" src="gifs/item09_43.00-54.50.fr-496a0a3c.gif" loading="lazy" width="480" height="270" alt="Le patient fait de grands gestes exagérés des mains et des bras.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Exaggerated hand gestures, out of proportion to context. Several times: &quot;frequent&quot;.</span><span class="l-fr" lang="fr">Gestes des mains exagérés, disproportionnés. Plusieurs fois : « fréquents ».</span> <a class="src" href="https://youtu.be/gNC7DGa95jo?t=43"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item09_73.25-85.00.en-deb814ac.gif" loading="lazy" width="480" height="270" alt="Patient speaks in an affected, broadcaster-like manner."><img class="l-fr" lang="fr" src="gifs/item09_73.25-85.00.fr-6cc2062b.gif" loading="lazy" width="480" height="270" alt="Le patient parle de manière affectée, comme un présentateur.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Speaks like a broadcaster, unlike his baseline. Throughout the interview: &quot;constant&quot;.</span><span class="l-fr" lang="fr">Parle comme un présentateur radio, contrairement à d&#x27;habitude. Pendant tout l&#x27;entretien : « constants ».</span> <a class="src" href="https://youtu.be/gNC7DGa95jo?t=73"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item10">
+<details class="item">
+<summary><h2><span class="num">10.</span> <span class="l-en" lang="en">Verbigeration</span><span class="l-fr" lang="fr">Verbigération</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Repetition of phrases or sentences (like a scratched record).</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Occasional</li>
+<li><b>2</b> = Frequent, difficult to interrupt</li>
+<li><b>3</b> = Constant</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Répétition d&#x27;expressions ou de phrases (comme un disque rayé).</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Occasionnelle</li>
+<li><b>2</b> = Fréquente, difficile à interrompre</li>
+<li><b>3</b> = Constante</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item10_5.25-11.50.en-3a2f61c3.gif" loading="lazy" width="480" height="270" alt="Patient repeats a statement several times (verbigeration)."><img class="l-fr" lang="fr" src="gifs/item10_5.25-11.50.fr-225e591d.gif" loading="lazy" width="480" height="270" alt="Le patient répète une phrase plusieurs fois (verbigération).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Repeats the same sentence like a scratched record. A couple of times: &quot;occasional&quot;.</span><span class="l-fr" lang="fr">Répète la même phrase comme un disque rayé. Quelques fois : « occasionnelle ».</span> <a class="src" href="https://youtu.be/vKzDO-aBD2I?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item10_36.50-47.75.en-49794021.gif" loading="lazy" width="480" height="270" alt="Patient answers the examiner with repeated stock statements."><img class="l-fr" lang="fr" src="gifs/item10_36.50-47.75.fr-e06ebe33.gif" loading="lazy" width="480" height="270" alt="Le patient répond à l&#x27;examinateur par des phrases toutes faites répétées.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Verbigerates on every statement: &quot;constant&quot;.</span><span class="l-fr" lang="fr">Verbigère à chaque phrase : « constante ».</span> <a class="src" href="https://youtu.be/vKzDO-aBD2I?t=36"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item11">
+<details class="item">
+<summary><h2><span class="num">11.</span> <span class="l-en" lang="en">Rigidity</span><span class="l-fr" lang="fr">Rigidité</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Maintenance of a rigid position despite efforts to be moved, exclude if cog-wheeling or tremor present.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Mild resistance</li>
+<li><b>2</b> = Moderate</li>
+<li><b>3</b> = Severe, cannot be repostured</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Maintien d&#x27;une position rigide malgré les tentatives de mobilisation ; exclure en cas de roue dentée ou de tremblement.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Résistance légère</li>
+<li><b>2</b> = Modérée</li>
+<li><b>3</b> = Sévère, impossible de modifier la posture</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item11_7.50-19.50.en-7f412d50.gif" loading="lazy" width="480" height="270" alt="Examiner moves the patient&#x27;s arm, feeling mild resistance."><img class="l-fr" lang="fr" src="gifs/item11_7.50-19.50.fr-09174009.gif" loading="lazy" width="480" height="270" alt="L&#x27;examinateur mobilise le bras du patient et sent une résistance légère.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Limited resistance across the range of motion: &quot;mild&quot;.</span><span class="l-fr" lang="fr">Résistance limitée sur toute l&#x27;amplitude du mouvement : « légère ».</span> <a class="src" href="https://youtu.be/12BfJSzYuw0?t=7"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item11_33.50-45.50.en-2eb27c94.gif" loading="lazy" width="480" height="270" alt="Examiner flexes the patient&#x27;s leg against marked resistance."><img class="l-fr" lang="fr" src="gifs/item11_33.50-45.50.fr-b0f66df3.gif" loading="lazy" width="480" height="270" alt="L&#x27;examinateur fléchit la jambe du patient contre une nette résistance.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">The leg moves through its full range, but only with a lot of force: &quot;moderate&quot;.</span><span class="l-fr" lang="fr">La jambe se mobilise sur toute son amplitude, mais avec beaucoup de force : « modérée ».</span> <a class="src" href="https://youtu.be/12BfJSzYuw0?t=33"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item11_59.50-71.00.en-04b43c06.gif" loading="lazy" width="480" height="270" alt="Examiner rotates the patient&#x27;s completely rigid trunk in bed."><img class="l-fr" lang="fr" src="gifs/item11_59.50-71.00.fr-434e9b03.gif" loading="lazy" width="480" height="270" alt="L&#x27;examinateur fait pivoter dans le lit le tronc complètement rigide du patient.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Trunk stiff as a board, completely rigid when rotated in bed: &quot;severe&quot;.</span><span class="l-fr" lang="fr">Tronc raide comme une planche, complètement rigide quand on le tourne dans le lit : « sévère ».</span> <a class="src" href="https://youtu.be/12BfJSzYuw0?t=59"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item12">
+<details class="item">
+<summary><h2><span class="num">12.</span> <span class="l-en" lang="en">Negativism</span><span class="l-fr" lang="fr">Négativisme</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Apparently motiveless resistance to instructions or attempts to move/examine patient. Contrary behavior, does exact opposite of instruction.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Mild resistance and/or occasionally contrary</li>
+<li><b>2</b> = Moderate resistance and/or frequently contrary</li>
+<li><b>3</b> = Severe resistance and/or continually contrary</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Résistance apparemment immotivée aux consignes ou aux tentatives de mobiliser ou d&#x27;examiner le patient. Comportement d&#x27;opposition, fait exactement le contraire de la consigne.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Résistance légère et/ou opposition occasionnelle</li>
+<li><b>2</b> = Résistance modérée et/ou opposition fréquente</li>
+<li><b>3</b> = Résistance sévère et/ou opposition permanente</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item12_8.00-19.75.en-1e8128c9.gif" loading="lazy" width="480" height="270" alt="Arm moves freely, then the patient suddenly opposes the movement."><img class="l-fr" lang="fr" src="gifs/item12_8.00-19.75.fr-58589c6a.gif" loading="lazy" width="480" height="270" alt="Le bras bouge librement, puis le patient s&#x27;oppose soudain au mouvement.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Arm moves freely at first, then opposes passive motion for no reason. Only instance: &quot;occasionally contrary&quot;.</span><span class="l-fr" lang="fr">Bras mobile librement au début, puis opposition au mouvement passif sans raison. Seul épisode : « opposition occasionnelle ».</span> <a class="src" href="https://youtu.be/dOlXxBmhwdg?t=8"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item12_47.00-57.50.en-d14be6da.gif" loading="lazy" width="480" height="270" alt="Patient does not follow simple instructions from the examiner."><img class="l-fr" lang="fr" src="gifs/item12_47.00-57.50.fr-2d93d7c5.gif" loading="lazy" width="480" height="270" alt="Le patient ne suit pas les consignes simples de l&#x27;examinateur.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Able to use his arms, yet often ignores simple instructions: &quot;frequently contrary&quot;.</span><span class="l-fr" lang="fr">Capable de se servir de ses bras, mais ne suit souvent pas des consignes simples : « opposition fréquente ».</span> <a class="src" href="https://youtu.be/dOlXxBmhwdg?t=47"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item12_80.00-91.75.en-0cdd738f.gif" loading="lazy" width="480" height="270" alt="Patient opposes every instruction given."><img class="l-fr" lang="fr" src="gifs/item12_80.00-91.75.fr-1a68e7b2.gif" loading="lazy" width="480" height="270" alt="Le patient s&#x27;oppose à chaque consigne donnée.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Opposes every instruction: &quot;continually contrary&quot;.</span><span class="l-fr" lang="fr">S&#x27;oppose à toutes les consignes : « opposition permanente ».</span> <a class="src" href="https://youtu.be/dOlXxBmhwdg?t=80"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item13">
+<details class="item">
+<summary><h2><span class="num">13.</span> <span class="l-en" lang="en">Waxy Flexibility</span><span class="l-fr" lang="fr">Flexibilité cireuse</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>During reposturing of patient, patient offers initial resistance before allowing himself to be repositioned, similar to that of a bending candle.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Present</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Lorsqu&#x27;on modifie la posture du patient, celui-ci oppose d&#x27;abord une résistance avant de se laisser repositionner, comme une bougie que l&#x27;on plie.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>3</b> = Présente</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item13_6.00-18.00.en-cf75e3df.gif" loading="lazy" width="480" height="270" alt="Arm resists passive movement at first, then relaxes."><img class="l-fr" lang="fr" src="gifs/item13_6.00-18.00.fr-05868126.gif" loading="lazy" width="480" height="270" alt="Le bras résiste d&#x27;abord au mouvement passif, puis se relâche.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Resists passive arm movement at first, then relaxes within a few seconds. Present or absent: &quot;present&quot;.</span><span class="l-fr" lang="fr">Résiste d&#x27;abord au mouvement passif du bras, puis se relâche en quelques secondes. Coté présent ou absent : « présente ».</span> <a class="src" href="https://youtu.be/DdTR8QzA7No?t=6"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item14">
+<details class="item">
+<summary><h2><span class="num">14.</span> <span class="l-en" lang="en">Withdrawal</span><span class="l-fr" lang="fr">Retrait</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Refusal to eat, drink and/or make eye contact.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Minimal PO intake/ interaction for less than one day</li>
+<li><b>2</b> = Minimal PO intake/ interaction for more than one day</li>
+<li><b>3</b> = No PO intake/interaction for one day or more</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Refus de manger, de boire et/ou d&#x27;établir un contact visuel.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Apports per os / interactions minimes depuis moins d&#x27;un jour</li>
+<li><b>2</b> = Apports per os / interactions minimes depuis plus d&#x27;un jour</li>
+<li><b>3</b> = Aucun apport per os / aucune interaction depuis un jour ou plus</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item14_9.00-20.50.en-ff9843ff.gif" loading="lazy" width="480" height="270" alt="Patient refuses food, drink and eye contact."><img class="l-fr" lang="fr" src="gifs/item14_9.00-20.50.fr-9c69a759.gif" loading="lazy" width="480" height="270" alt="Le patient refuse nourriture, boisson et contact visuel.">
+  <figcaption><span class="l-en" lang="en">Refuses food, drink or eye contact. Minimal intake or interaction under a day: 1; over a day: 2; none for a day or more: 3.</span><span class="l-fr" lang="fr">Refuse de manger, de boire ou de regarder. Apports ou interactions minimes moins d&#x27;un jour : 1 ; plus d&#x27;un jour : 2 ; aucun depuis un jour ou plus : 3.</span> <a class="src" href="https://youtu.be/6eG7KL-IB3A?t=9"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item15">
+<details class="item">
+<summary><h2><span class="num">15.</span> <span class="l-en" lang="en">Impulsivity</span><span class="l-fr" lang="fr">Impulsivité</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Patient suddenly engages in inappropriate behavior (e.g. runs down hallway, starts screaming or takes off clothes) without provocation. Afterwards can give no, or only a facile explanation.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Occasional</li>
+<li><b>2</b> = Frequent</li>
+<li><b>3</b> = Constant or not redirectable</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Le patient adopte soudainement un comportement inapproprié (par ex. court dans le couloir, se met à crier ou se déshabille) sans provocation. Après coup, il ne peut donner aucune explication, ou seulement une explication superficielle.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Occasionnelle</li>
+<li><b>2</b> = Fréquente</li>
+<li><b>3</b> = Constante ou impossible à réorienter</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item15_5.50-17.50.en-cbb93de2.gif" loading="lazy" width="480" height="270" alt="Patient abruptly removes clothing for no apparent reason."><img class="l-fr" lang="fr" src="gifs/item15_5.50-17.50.fr-b95f63cd.gif" loading="lazy" width="480" height="270" alt="Le patient enlève brusquement des vêtements sans raison apparente.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Abruptly takes off clothes for no reason. Only instance: &quot;occasional&quot;.</span><span class="l-fr" lang="fr">Se déshabille brusquement sans raison. Seul épisode : « occasionnelle ».</span> <a class="src" href="https://youtu.be/cmA1JoJxjGQ?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item15_31.50-43.50.e4254f37.gif" loading="lazy" width="480" height="270" alt="Patient impulsively shifts from one activity to the next." data-alt-en="Patient impulsively shifts from one activity to the next." data-alt-fr="Le patient passe impulsivement d&#x27;une activité à l&#x27;autre.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Shifts impulsively from one activity to the next. Whole evaluation: &quot;constant&quot;. The constant motion also scores 2 for excitement.</span><span class="l-fr" lang="fr">Passe impulsivement d&#x27;une activité à l&#x27;autre. Toute l&#x27;évaluation : « constante ». Le mouvement constant vaut aussi 2 en excitation.</span> <a class="src" href="https://youtu.be/cmA1JoJxjGQ?t=31"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item16">
+<details class="item">
+<summary><h2><span class="num">16.</span> <span class="l-en" lang="en">Automatic Obedience</span><span class="l-fr" lang="fr">Obéissance automatique</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Exaggerated cooperation with examiner&#x27;s request or spontaneous continuation of movement requested.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Occasional</li>
+<li><b>2</b> = Frequent</li>
+<li><b>3</b> = Constant</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Coopération exagérée avec les demandes de l&#x27;examinateur, ou poursuite spontanée du mouvement demandé.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Occasionnelle</li>
+<li><b>2</b> = Fréquente</li>
+<li><b>3</b> = Constante</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item16_5.25-9.00.en-5327fc8f.gif" loading="lazy" width="480" height="270" alt="Patient obeys a command to expose himself to a painful stimulus."><img class="l-fr" lang="fr" src="gifs/item16_5.25-9.00.fr-e3852bfd.gif" loading="lazy" width="480" height="270" alt="Le patient obéit à l&#x27;ordre de s&#x27;exposer à un stimulus douloureux.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Classic test, unambiguous, though some avoid the painful stimulus. Only instance: &quot;occasional&quot;.</span><span class="l-fr" lang="fr">Test classique, au résultat net, même si certains évitent ce stimulus douloureux. Seul épisode : « occasionnelle ».</span> <a class="src" href="https://youtu.be/dW5gYLWINyA?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item16_33.50-41.50.en-6b676d2d.gif" loading="lazy" width="480" height="270" alt="Patient keeps shaking the examiner&#x27;s hand too long."><img class="l-fr" lang="fr" src="gifs/item16_33.50-41.50.fr-a3935d4f.gif" loading="lazy" width="480" height="270" alt="Le patient serre la main de l&#x27;examinateur trop longtemps.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Keeps shaking the examiner&#x27;s hand far longer than expected.</span><span class="l-fr" lang="fr">Continue de serrer la main de l&#x27;examinateur bien plus longtemps que prévu.</span> <a class="src" href="https://youtu.be/dW5gYLWINyA?t=33"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item16_56.00-60.75.en-2fba2214.gif" loading="lazy" width="480" height="270" alt="Patient carries out socially odd instructions without question."><img class="l-fr" lang="fr" src="gifs/item16_56.00-60.75.fr-738322fc.gif" loading="lazy" width="480" height="270" alt="Le patient exécute sans discuter des consignes socialement incongrues.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 2</span><span class="l-fr" lang="fr">Cotation 2</span></span> <span class="l-en" lang="en">Obeys, without question, embarrassing requests beyond doctor-patient norms. Several instances: &quot;frequent&quot;.</span><span class="l-fr" lang="fr">Obéit sans discuter à des demandes gênantes, hors des normes de la relation médecin-patient. Plusieurs épisodes : « fréquente ».</span> <a class="src" href="https://youtu.be/dW5gYLWINyA?t=56"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item16_89.50-101.50.en-4bfce5c9.gif" loading="lazy" width="480" height="270" alt="Patient curls into a ball on command and stays there."><img class="l-fr" lang="fr" src="gifs/item16_89.50-101.50.fr-847f7fff.gif" loading="lazy" width="480" height="270" alt="Le patient se met en boule sur ordre et y reste.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Curls into a ball on command. Staying so for the rest of the interview: &quot;constant&quot;. Use such a command only if other signs of automatic obedience exist.</span><span class="l-fr" lang="fr">Se met en boule sur commande. S&#x27;il reste ainsi tout le reste de l&#x27;entretien : « constante ». N&#x27;utiliser cette consigne que si d&#x27;autres signes d&#x27;obéissance automatique existent.</span> <a class="src" href="https://youtu.be/dW5gYLWINyA?t=89"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item17">
+<details class="item">
+<summary><h2><span class="num">17.</span> <span class="l-en" lang="en">Mitgehen</span><span class="l-fr" lang="fr">Mitgehen</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>&quot;Anglepoise lamp&quot; arm raising in response to light pressure of finger, despite instructions to the contrary.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Present</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Élévation du bras « en lampe d&#x27;architecte » en réponse à une légère pression du doigt, malgré la consigne contraire.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Présent</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item17_5.50-12.50.en-62da1f2c.gif" loading="lazy" width="480" height="270" alt="Arm rises with a light touch despite instructions not to."><img class="l-fr" lang="fr" src="gifs/item17_5.50-12.50.fr-d4801cf2.gif" loading="lazy" width="480" height="270" alt="Le bras s&#x27;élève sous un léger contact malgré la consigne de ne pas bouger.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Mitgehen, first form: the arm rises at a light touch despite instructions not to.</span><span class="l-fr" lang="fr">Mitgehen, première forme : le bras se lève au moindre contact malgré la consigne contraire.</span> <a class="src" href="https://youtu.be/xtjMxbjJ8yU?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item17_15.25-22.25.en-9ba1e997.gif" loading="lazy" width="480" height="270" alt="Arm rises like an anglepoise lamp under a light touch."><img class="l-fr" lang="fr" src="gifs/item17_15.25-22.25.fr-aacb2fdb.gif" loading="lazy" width="480" height="270" alt="Le bras s&#x27;élève comme une lampe d&#x27;architecte sous un léger contact.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Second form, &quot;anglepoise lamp&quot;: the arm rises as if pulled by a spring at a light touch, despite instructions.</span><span class="l-fr" lang="fr">Seconde forme, « lampe d&#x27;architecte » : le bras monte comme tiré par un ressort au moindre contact, malgré la consigne.</span> <a class="src" href="https://youtu.be/xtjMxbjJ8yU?t=15"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item18">
+<details class="item">
+<summary><h2><span class="num">18.</span> <span class="l-en" lang="en">Gegenhalten</span><span class="l-fr" lang="fr">Gegenhalten</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Resistance to passive movement which is proportional to strength of the stimulus, appears automatic rather than willful.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Present</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Résistance au mouvement passif, proportionnelle à la force du stimulus, qui semble automatique plutôt que volontaire.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Présent</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item18_10.00-18.50.en-3fb38652.gif" loading="lazy" width="480" height="270" alt="Arm tone rises in proportion to the force the examiner applies."><img class="l-fr" lang="fr" src="gifs/item18_10.00-18.50.fr-72d6e629.gif" loading="lazy" width="480" height="270" alt="Le tonus du bras augmente proportionnellement à la force appliquée par l&#x27;examinateur.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Usually tested on forearm extension (other joints possible). Tone increases in proportion to the examiner&#x27;s force.</span><span class="l-fr" lang="fr">Se teste surtout en extension de l&#x27;avant-bras (autres articulations possibles). Le tonus augmente proportionnellement à la force de l&#x27;examinateur.</span> <a class="src" href="https://youtu.be/2eez4EXPPT4?t=10"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item19">
+<details class="item">
+<summary><h2><span class="num">19.</span> <span class="l-en" lang="en">Ambitendency</span><span class="l-fr" lang="fr">Ambitendance</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Patient appears motorically &quot;stuck&quot; in indecisive, hesitant movement.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Present</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Le patient semble « bloqué » sur le plan moteur dans un mouvement indécis, hésitant.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>3</b> = Présente</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item19_5.25-11.50.en-b3b0b47d.gif" loading="lazy" width="480" height="270" alt="Patient gets stuck midway through a handshake (ambitendency)."><img class="l-fr" lang="fr" src="gifs/item19_5.25-11.50.fr-d30ca585.gif" loading="lazy" width="480" height="270" alt="Le patient reste bloqué au milieu d&#x27;une poignée de main (ambitendance).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Classic test: the patient gets motorically stuck mid-action.</span><span class="l-fr" lang="fr">Test classique : le patient reste bloqué au milieu du geste.</span> <a class="src" href="https://youtu.be/F4iu7X2_EFs?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img src="gifs/item19_25.50-36.75.993ab498.gif" loading="lazy" width="480" height="270" alt="Patient hesitates repeatedly over picking up a cup." data-alt-en="Patient hesitates repeatedly over picking up a cup." data-alt-fr="Le patient hésite à plusieurs reprises à prendre une tasse.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Spontaneous form: stuck hesitating whether to pick up a cup and drink.</span><span class="l-fr" lang="fr">Forme spontanée : bloqué, hésitant à prendre un gobelet pour boire.</span> <a class="src" href="https://youtu.be/F4iu7X2_EFs?t=25"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item20">
+<details class="item">
+<summary><h2><span class="num">20.</span> <span class="l-en" lang="en">Grasp Reflex</span><span class="l-fr" lang="fr">Réflexe de préhension</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Per neurological exam.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Present</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Selon l&#x27;examen neurologique.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Présent</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item20_5.50-14.50.en-27e58cea.gif" loading="lazy" width="480" height="270" alt="Patient&#x27;s hand closes around the examiner&#x27;s fingers (grasp reflex)."><img class="l-fr" lang="fr" src="gifs/item20_5.50-14.50.fr-c86a9369.gif" loading="lazy" width="480" height="270" alt="La main du patient se referme sur les doigts de l&#x27;examinateur (réflexe de préhension).">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Press firmly on the palm from the ulnar to the radial side. Positive: the hand closes in a grasp.</span><span class="l-fr" lang="fr">Appuyer fermement sur la paume, du bord cubital vers le bord radial. Positif : la main se referme en agrippant.</span> <a class="src" href="https://youtu.be/ks7_HZ8mgwM?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item21">
+<details class="item">
+<summary><h2><span class="num">21.</span> <span class="l-en" lang="en">Perseveration</span><span class="l-fr" lang="fr">Persévération</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Repeatedly returns to same topic or persists with movement.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>3</b> = Present</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Revient sans cesse au même sujet ou persiste dans un mouvement.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>3</b> = Présente</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item21_5.25-14.50.en-4e6f4da0.gif" loading="lazy" width="480" height="270" alt="Patient keeps tapping beyond what was asked."><img class="l-fr" lang="fr" src="gifs/item21_5.25-14.50.fr-c1b4298f.gif" loading="lazy" width="480" height="270" alt="Le patient continue à tapoter au-delà de ce qui était demandé.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Motor perseveration: keeps tapping beyond what was asked.</span><span class="l-fr" lang="fr">Persévération motrice : continue de taper au-delà de ce qui est demandé.</span> <a class="src" href="https://youtu.be/RV1JjOXzA5U?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item21_40.00-52.00.en-7ca01017.gif" loading="lazy" width="480" height="270" alt="Patient gives the same answer to different questions (verbal perseveration)."><img class="l-fr" lang="fr" src="gifs/item21_40.00-52.00.fr-324c2080.gif" loading="lazy" width="480" height="270" alt="Le patient donne la même réponse à des questions différentes (persévération verbale).">
+  <figcaption><span class="l-en" lang="en">Verbal perseveration: same answer to different questions (or keeps returning to one topic).</span><span class="l-fr" lang="fr">Persévération verbale : même réponse à des questions différentes (ou retour constant au même sujet).</span> <a class="src" href="https://youtu.be/RV1JjOXzA5U?t=40"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item22">
+<details class="item">
+<summary><h2><span class="num">22.</span> <span class="l-en" lang="en">Combativeness</span><span class="l-fr" lang="fr">Combativité</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Usually in an undirected manner, with no, or only a facile explanation afterwards.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Occasionally strikes out, low potential for injury</li>
+<li><b>2</b> = Frequently strikes out, moderate potential for injury</li>
+<li><b>3</b> = Serious danger to others</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Généralement de manière non dirigée, sans explication après coup, ou seulement une explication superficielle.</p>
+<ul class="anchors">
+<li><b>0</b> = Absente</li>
+<li><b>1</b> = Frappe occasionnellement, faible risque de blessure</li>
+<li><b>2</b> = Frappe fréquemment, risque modéré de blessure</li>
+<li><b>3</b> = Danger grave pour autrui</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<figure>
+  <img class="l-en" lang="en" src="gifs/item22_5.25-7.25.en-6bec9cb4.gif" loading="lazy" width="480" height="270" alt="Patient throws a pillow at the examiner."><img class="l-fr" lang="fr" src="gifs/item22_5.25-7.25.fr-734f2874.gif" loading="lazy" width="480" height="270" alt="Le patient lance un oreiller sur l&#x27;examinateur.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 1</span><span class="l-fr" lang="fr">Cotation 1</span></span> <span class="l-en" lang="en">Throws a pillow at the examiner for no reason. Low injury risk: 1; several times: 2.</span><span class="l-fr" lang="fr">Lance un oreiller sur l&#x27;examinateur sans raison. Faible risque de blessure : 1 ; plusieurs fois : 2.</span> <a class="src" href="https://youtu.be/Nr7Rp_V1nZ4?t=5"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+<figure>
+  <img class="l-en" lang="en" src="gifs/item22_23.75-26.00.en-8f69e394.gif" loading="lazy" width="480" height="270" alt="Patient picks up a chair to strike the examiner."><img class="l-fr" lang="fr" src="gifs/item22_23.75-26.00.fr-010c731f.gif" loading="lazy" width="480" height="270" alt="Le patient saisit une chaise pour frapper l&#x27;examinateur.">
+  <figcaption><span class="score"><span class="l-en" lang="en">Score 3</span><span class="l-fr" lang="fr">Cotation 3</span></span> <span class="l-en" lang="en">Suddenly picks up a chair to strike the examiner: serious danger.</span><span class="l-fr" lang="fr">Saisit soudain une chaise pour frapper l&#x27;examinateur : danger grave.</span> <a class="src" href="https://youtu.be/Nr7Rp_V1nZ4?t=23"><span class="l-en" lang="en">source</span><span class="l-fr" lang="fr">source</span></a></figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="item23">
+<details class="item">
+<summary><h2><span class="num">23.</span> <span class="l-en" lang="en">Autonomic Abnormality</span><span class="l-fr" lang="fr">Anomalies neurovégétatives</span></h2></summary>
+<details class="text">
+<summary><span class="l-en" lang="en">BFCRS item text</span><span class="l-fr" lang="fr">Texte de l'item (traduction non officielle)</span></summary>
+<blockquote class="l-en" lang="en" cite="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">
+<p>Circle: temperature, BP, pulse, respiratory rate, diaphoresis.</p>
+<ul class="anchors">
+<li><b>0</b> = Absent</li>
+<li><b>1</b> = Abnormality of one parameter [exclude pre-existing hypertension]</li>
+<li><b>2</b> = Abnormality of 2 parameters</li>
+<li><b>3</b> = Abnormality of 3 or greater parameter</li>
+</ul>
+</blockquote>
+<blockquote class="l-fr" lang="fr">
+<p>Entourer : température, PA, pouls, fréquence respiratoire, sudation.</p>
+<ul class="anchors">
+<li><b>0</b> = Absentes</li>
+<li><b>1</b> = Anomalie d&#x27;un paramètre [exclure une hypertension préexistante]</li>
+<li><b>2</b> = Anomalie de 2 paramètres</li>
+<li><b>3</b> = Anomalie de 3 paramètres ou plus</li>
+</ul>
+</blockquote>
+</details>
+<div class="gifs">
+<p class="l-en none" lang="en">No video: scored from vital signs.</p><p class="l-fr none" lang="fr">Pas de vidéo : se cote sur les constantes vitales.</p>
+</div>
+</details>
+</section>
+<footer>
+<p class="l-en" lang="en">Videos, cards and scale: URMC Department of Psychiatry (<a href="https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale">BFCRS training resources</a>, <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.</p><p class="l-fr" lang="fr">Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href="https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale">ressources de formation BFCRS</a>, <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.</p>
+<p class="l-en" lang="en">Open source page generated with Claude Code: <a href="https://github.com/thiswillbeyourgithub/catatogif">source code on GitHub</a> (AGPL v3).</p><p class="l-fr" lang="fr">Page open source générée avec Claude Code : <a href="https://github.com/thiswillbeyourgithub/catatogif">code source sur GitHub</a> (AGPL v3).</p>
+</footer>
+</main>
+</body>
+</html>

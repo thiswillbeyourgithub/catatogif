@@ -1,0 +1,1489 @@
+[
+  {
+    "item": 1,
+    "item_name": "Excitement",
+    "video_id": "mIbI-v6Q-jU",
+    "clips": [
+      {
+        "start": 4.25,
+        "end": 15.75,
+        "score": 1,
+        "caption": "Squirms, cannot sit still. With rest periods: \"excessive motion, intermittent\". In known akathisia, score only if activity clearly exceeds baseline restlessness.",
+        "caption_fr": "Se tortille, ne tient pas en place. Avec des périodes de repos : « mouvements excessifs, intermittents ». En cas d'akathisie connue, ne coter que si l'activité dépasse nettement l'agitation habituelle.",
+        "note": "Seated patient squirms and fidgets, unable to stay still.",
+        "note_fr": "Patient assis qui se tortille et gigote, incapable de rester immobile."
+      },
+      {
+        "start": 35.25,
+        "end": 44.75,
+        "score": 2,
+        "caption": "Pacing. If constant for the whole evaluation: \"hyperkinetic without rest periods\".",
+        "caption_fr": "Déambulation. Si elle dure toute l'évaluation : « hyperkinésie sans périodes de repos ».",
+        "note": "Patient paces back and forth.",
+        "note_fr": "Patient qui fait les cent pas."
+      },
+      {
+        "start": 62.5,
+        "end": 74.5,
+        "score": 3,
+        "caption": "Catatonic excitement: frenzied activity. Rare, but a behavioural emergency with imminent risk of harm.",
+        "caption_fr": "Excitation catatonique : activité frénétique. Rare, mais urgence comportementale avec risque imminent de blessure.",
+        "note": "Patient in frenzied, uncontrolled activity.",
+        "note_fr": "Patient en activité frénétique, incontrôlée."
+      }
+    ]
+  },
+  {
+    "item": 2,
+    "item_name": "Immobility/Stupor",
+    "video_id": "-jcW3wlmOEo",
+    "clips": [
+      {
+        "start": 7.5,
+        "end": 19.5,
+        "score": 1,
+        "caption": "Sits abnormally still, moves slowly, makes eye contact but interacts only briefly.",
+        "caption_fr": "Assis anormalement immobile, gestes lents, regarde l'examinateur mais n'interagit que brièvement.",
+        "note": "Patient sits abnormally still, moves slowly, brief eye contact.",
+        "note_fr": "Patient assis anormalement immobile, mouvements lents, bref contact visuel.",
+        "subtitles": [
+          {
+            "start": 10.24,
+            "end": 13.7,
+            "who": "examiner",
+            "en": "Nice to meet you. Nice to see you today. How are you?",
+            "fr": "Enchanté. Content de vous voir aujourd'hui. Comment allez-vous ?"
+          },
+          {
+            "start": 17.1,
+            "end": 18.2,
+            "who": "patient",
+            "en": "Good.",
+            "fr": "Bien."
+          },
+          {
+            "start": 18.3,
+            "end": 19.5,
+            "who": "examiner",
+            "en": "Excellent, I'm glad to hear that.",
+            "fr": "Parfait, ça me fait plaisir."
+          }
+        ]
+      },
+      {
+        "start": 36.5,
+        "end": 48.5,
+        "score": 2,
+        "caption": "Lies motionless in bed, looking around. Some response (brief eye contact), but extremely limited.",
+        "caption_fr": "Allongé immobile, regarde autour de lui. Une réponse (bref contact visuel), mais extrêmement limitée.",
+        "note": "Patient lies motionless in bed, only looking around.",
+        "note_fr": "Patient allongé immobile dans son lit, se contente de regarder autour de lui.",
+        "subtitles": [
+          {
+            "start": 34.58,
+            "end": 38.4,
+            "who": "examiner",
+            "en": "Hi there, Dr. Oldham here.",
+            "fr": "Bonjour, c'est le Dr Oldham."
+          },
+          {
+            "start": 38.54,
+            "end": 40.5,
+            "who": "examiner",
+            "en": "Can you shake my hand?",
+            "fr": "Vous pouvez me serrer la main ?"
+          },
+          {
+            "start": 42.48,
+            "end": 44.8,
+            "who": "examiner",
+            "en": "Can you move any of your muscles?",
+            "fr": "Vous arrivez à bouger un muscle ?"
+          }
+        ]
+      },
+      {
+        "start": 78.5,
+        "end": 90.5,
+        "score": 3,
+        "caption": "Stuporous: no response to painful nailbed pressure.",
+        "caption_fr": "Stuporeux : aucune réaction à la pression douloureuse sur l'ongle.",
+        "note": "Stuporous patient does not react to nailbed pressure.",
+        "note_fr": "Patient stuporeux, aucune réaction à la pression du lit unguéal.",
+        "subtitles": [
+          {
+            "start": 77.18,
+            "end": 78.95,
+            "who": "examiner",
+            "en": "I want to see if you can respond.",
+            "fr": "Je veux voir si vous réagissez."
+          },
+          {
+            "start": 79.04,
+            "end": 81.6,
+            "who": "examiner",
+            "en": "You're going to feel some pressure here on your thumb.",
+            "fr": "Vous allez sentir une pression sur le pouce."
+          },
+          {
+            "start": 85.4,
+            "end": 87.6,
+            "who": "examiner",
+            "en": "No, I don't think so.",
+            "fr": "Non, je ne crois pas."
+          },
+          {
+            "start": 88.92,
+            "end": 89.9,
+            "who": "examiner",
+            "en": "All right.",
+            "fr": "Bon."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 3,
+    "item_name": "Mutism",
+    "video_id": "h8cLSRkp2Io",
+    "clips": [
+      {
+        "start": 11.5,
+        "end": 23.5,
+        "score": 1,
+        "caption": "Incomprehensible whispering. Intelligible whispering is scored as manneristic speech instead.",
+        "caption_fr": "Chuchotement incompréhensible. Un chuchotement intelligible se cote plutôt en maniérisme verbal.",
+        "note": "Patient whispers incomprehensibly.",
+        "note_fr": "Patient qui chuchote de manière incompréhensible.",
+        "subtitles": [
+          {
+            "start": 9.56,
+            "end": 12.4,
+            "who": "examiner",
+            "en": "How did you sleep last night?",
+            "fr": "Comment avez-vous dormi cette nuit ?"
+          },
+          {
+            "start": 12.6,
+            "end": 16.0,
+            "who": "patient",
+            "en": "[inaudible whisper]",
+            "fr": "[chuchotement inaudible]"
+          },
+          {
+            "start": 16.32,
+            "end": 18.0,
+            "who": "examiner",
+            "en": "Sorry, I didn't make that out.",
+            "fr": "Pardon, je n'ai pas compris."
+          },
+          {
+            "start": 18.1,
+            "end": 20.6,
+            "who": "examiner",
+            "en": "How did you sleep last night?",
+            "fr": "Comment avez-vous dormi cette nuit ?"
+          }
+        ]
+      },
+      {
+        "start": 40.5,
+        "end": 52.5,
+        "score": 2,
+        "caption": "Fewer than 20 words in 5 minutes: 2. No speech at all: 3.",
+        "caption_fr": "Moins de 20 mots en 5 minutes : 2. Aucune parole : 3.",
+        "note": "Patient speaks very little during the interview.",
+        "note_fr": "Patient qui parle très peu pendant l'entretien.",
+        "subtitles": [
+          {
+            "start": 44.66,
+            "end": 47.5,
+            "who": "examiner",
+            "en": "How did you sleep last night?",
+            "fr": "Comment avez-vous dormi cette nuit ?"
+          },
+          {
+            "start": 51.1,
+            "end": 52.5,
+            "who": "patient",
+            "en": "Fine.",
+            "fr": "Bien."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 4,
+    "item_name": "Staring",
+    "video_id": "26bAY75JvXk",
+    "clips": [
+      {
+        "start": 7.0,
+        "end": 18.5,
+        "score": null,
+        "caption": "Stares vacantly at the wall. Graded on how often he shifts attention: each stare under 20 s: 1; routinely over 20 s: 2.",
+        "caption_fr": "Regard vide fixé sur le mur. La cotation dépend des déplacements de l'attention : chaque fixation de moins de 20 s : 1 ; régulièrement plus de 20 s : 2.",
+        "note": "Patient stares vacantly at the wall.",
+        "note_fr": "Patient qui fixe le mur, le regard vide.",
+        "subtitles": [
+          {
+            "start": 5.8,
+            "end": 7.9,
+            "who": "examiner",
+            "en": "Tom, are you looking at something over there?",
+            "fr": "Tom, vous regardez quelque chose là-bas ?"
+          },
+          {
+            "start": 9.1,
+            "end": 10.0,
+            "who": "patient",
+            "en": "No.",
+            "fr": "Non."
+          },
+          {
+            "start": 11.38,
+            "end": 13.2,
+            "who": "examiner",
+            "en": "Can you look over here at me?",
+            "fr": "Vous pouvez me regarder ?"
+          },
+          {
+            "start": 15.54,
+            "end": 17.0,
+            "who": "examiner",
+            "en": "Look over here at me, Tom.",
+            "fr": "Regardez-moi, Tom."
+          }
+        ]
+      },
+      {
+        "start": 44.25,
+        "end": 56.25,
+        "score": 3,
+        "caption": "Eyes fixed, not reacting to the stimulus (the pen).",
+        "caption_fr": "Yeux fixes, sans réaction au stimulus (le stylo).",
+        "note": "Fixed gaze that does not follow the stimulus.",
+        "note_fr": "Regard fixe qui ne suit pas le stimulus.",
+        "subtitles": [
+          {
+            "start": 43.97,
+            "end": 48.0,
+            "who": "examiner",
+            "en": "All right, can you look over here at me?",
+            "fr": "Bon, vous pouvez me regarder ?"
+          },
+          {
+            "start": 52.97,
+            "end": 55.0,
+            "who": "examiner",
+            "en": "Can you look at my pen?",
+            "fr": "Vous pouvez regarder mon stylo ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 5,
+    "item_name": "Posturing/Catalepsy",
+    "video_id": "SPJslTt4Rgc",
+    "clips": [
+      {
+        "start": 12.0,
+        "end": 24.0,
+        "score": 1,
+        "caption": "Catalepsy: the examiner repositions the arm, which stays held against gravity, here for less than a minute.",
+        "caption_fr": "Catalepsie : l'examinateur repositionne le bras, qui reste maintenu contre la gravité, ici moins d'une minute.",
+        "note": "Examiner raises the arm, which stays held against gravity.",
+        "note_fr": "L'examinateur lève le bras, qui reste maintenu contre la gravité.",
+        "subtitles": [
+          {
+            "start": 8.6,
+            "end": 12.5,
+            "who": "examiner",
+            "en": "Relax your arm for me, I want to move it around a little.",
+            "fr": "Détendez votre bras, je vais le bouger un peu."
+          },
+          {
+            "start": 13.84,
+            "end": 17.4,
+            "who": "examiner",
+            "en": "When I let go, let it come back down to rest.",
+            "fr": "Quand je lâche, laissez-le redescendre."
+          },
+          {
+            "start": 17.7,
+            "end": 20.5,
+            "who": "examiner",
+            "en": "Go ahead and relax.",
+            "fr": "Détendez-vous."
+          }
+        ]
+      },
+      {
+        "start": 41.0,
+        "end": 49.5,
+        "score": 2,
+        "caption": "\"Psychological pillow\": head held spontaneously above the bed. 1 to 15 minutes: 2.",
+        "caption_fr": "« Oreiller psychique » : tête maintenue spontanément au-dessus du lit. De 1 à 15 minutes : 2.",
+        "note": "Patient lying with head held above the bed (psychological pillow).",
+        "note_fr": "Patient allongé, la tête maintenue au-dessus du lit (oreiller psychique)."
+      },
+      {
+        "start": 65.5,
+        "end": 77.5,
+        "score": 3,
+        "caption": "Bizarre posture: 3. A mundane posture held over 15 min also scores 3.",
+        "caption_fr": "Posture bizarre : 3. Une posture banale maintenue plus de 15 min est aussi cotée 3.",
+        "note": "Patient holds a bizarre bridge posture in bed.",
+        "note_fr": "Patient qui maintient une posture bizarre en pont dans son lit."
+      }
+    ]
+  },
+  {
+    "item": 6,
+    "item_name": "Grimacing",
+    "video_id": "hxdJoqmvLos",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 10.5,
+        "score": 1,
+        "caption": "Any stereotypy, mannerism or posturing of the face counts as grimacing. Under 10 s: 1.",
+        "caption_fr": "Toute stéréotypie, tout maniérisme ou toute posture du visage compte comme grimace. Moins de 10 s : 1.",
+        "note": "Brief grimace of the face.",
+        "note_fr": "Brève grimace du visage."
+      },
+      {
+        "start": 24.0,
+        "end": 30.75,
+        "score": 2,
+        "caption": "Stereotyped blowing movements of the lips. 10 s to 1 min: 2.",
+        "caption_fr": "Mouvements stéréotypés des lèvres, comme pour souffler. De 10 s à 1 min : 2.",
+        "note": "Stereotyped blowing movements of the lips.",
+        "note_fr": "Mouvements stéréotypés des lèvres, comme pour souffler."
+      },
+      {
+        "start": 42.25,
+        "end": 48.5,
+        "score": 3,
+        "caption": "Schnauzkrampf (\"snout cramp\"). Facial posturing over 1 min: 3.",
+        "caption_fr": "Schnauzkrampf (« crampe du museau »). Posture du visage de plus d'1 min : 3.",
+        "note": "Sustained scrunched facial posture (schnauzkrampf).",
+        "note_fr": "Posture faciale plissée maintenue (Schnauzkrampf)."
+      }
+    ]
+  },
+  {
+    "item": 7,
+    "item_name": "Echopraxia/Echolalia",
+    "video_id": "8mvcg8lYbCU",
+    "clips": [
+      {
+        "start": 8.5,
+        "end": 20.5,
+        "score": 1,
+        "caption": "Echolalia: reflexive echoing of the examiner's words. A couple of times per interview: \"occasional\".",
+        "caption_fr": "Écholalie : répétition réflexe des paroles de l'examinateur. Quelques fois par entretien : « occasionnelle ».",
+        "note": "Patient listens to the examiner and echoes his statements (echolalia).",
+        "note_fr": "Le patient écoute l'examinateur et répète ses phrases (écholalie).",
+        "subtitles": [
+          {
+            "start": 7.98,
+            "end": 9.2,
+            "who": "examiner",
+            "en": "How are you today?",
+            "fr": "Comment allez-vous aujourd'hui ?"
+          },
+          {
+            "start": 9.78,
+            "end": 10.8,
+            "who": "patient",
+            "en": "How are you today?",
+            "fr": "Comment allez-vous aujourd'hui ?"
+          },
+          {
+            "start": 12.24,
+            "end": 13.5,
+            "who": "examiner",
+            "en": "Can I help you with anything?",
+            "fr": "Je peux vous aider ?"
+          },
+          {
+            "start": 13.82,
+            "end": 15.0,
+            "who": "patient",
+            "en": "Can I help you with anything?",
+            "fr": "Je peux vous aider ?"
+          },
+          {
+            "start": 16.18,
+            "end": 18.5,
+            "who": "examiner",
+            "en": "You seem to be echoing my words.",
+            "fr": "Vous semblez répéter mes paroles."
+          },
+          {
+            "start": 19.82,
+            "end": 20.5,
+            "who": "patient",
+            "en": "I am?",
+            "fr": "Ah bon ?"
+          }
+        ]
+      },
+      {
+        "start": 38.5,
+        "end": 50.5,
+        "score": 3,
+        "caption": "Echopraxia: mimics the examiner's gestures. Throughout the interview: \"constant\".",
+        "caption_fr": "Échopraxie : imite les gestes de l'examinateur. Pendant tout l'entretien : « constante ».",
+        "note": "Patient mirrors the examiner's hand to neck gestures (echopraxia).",
+        "note_fr": "Le patient reproduit en miroir les gestes main-cou de l'examinateur (échopraxie)."
+      }
+    ]
+  },
+  {
+    "item": 8,
+    "item_name": "Stereotypy",
+    "video_id": "fxN_SvcnzYQ",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 13.5,
+        "score": 1,
+        "caption": "Repetitive rocking. Briefly, a couple of times: \"occasional\".",
+        "caption_fr": "Balancement répétitif. Brièvement, quelques fois : « occasionnelles ».",
+        "note": "Seated patient rocks repeatedly.",
+        "note_fr": "Patient assis qui se balance de manière répétée."
+      },
+      {
+        "start": 26.25,
+        "end": 36.5,
+        "score": 2,
+        "caption": "Rubs his shoulder for no reason. Several times per interview: \"frequent\".",
+        "caption_fr": "Se frotte l'épaule sans raison. Plusieurs fois par entretien : « fréquentes ».",
+        "note": "Patient repeatedly rubs his shoulder.",
+        "note_fr": "Le patient se frotte l'épaule de manière répétée."
+      },
+      {
+        "start": 49.0,
+        "end": 55.5,
+        "score": 3,
+        "caption": "Repeated chin stroking. Throughout the interview: \"constant\".",
+        "caption_fr": "Se caresse le menton de façon répétée. Pendant tout l'entretien : « constantes ».",
+        "note": "Patient repeatedly strokes his chin.",
+        "note_fr": "Le patient se caresse le menton de manière répétée."
+      }
+    ]
+  },
+  {
+    "item": 9,
+    "item_name": "Mannerisms",
+    "video_id": "gNC7DGa95jo",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 11.75,
+        "score": 1,
+        "caption": "Tiptoes to his seat: odd but purposeful. Only mannerism seen: \"occasional\".",
+        "caption_fr": "Va s'asseoir sur la pointe des pieds : étrange mais avec un but. Seul maniérisme observé : « occasionnels ».",
+        "note": "Patient tiptoes to his seat (manneristic gait).",
+        "note_fr": "Le patient rejoint son siège sur la pointe des pieds (démarche maniérée).",
+        "subtitles": [
+          {
+            "start": 4.99,
+            "end": 7.4,
+            "who": "examiner",
+            "en": "Hi, can you please come have a seat for me?",
+            "fr": "Bonjour, vous pouvez venir vous asseoir ?"
+          }
+        ]
+      },
+      {
+        "start": 43.0,
+        "end": 54.5,
+        "score": 2,
+        "caption": "Exaggerated hand gestures, out of proportion to context. Several times: \"frequent\".",
+        "caption_fr": "Gestes des mains exagérés, disproportionnés. Plusieurs fois : « fréquents ».",
+        "note": "Patient makes exaggerated, wide hand and arm gestures.",
+        "note_fr": "Le patient fait de grands gestes exagérés des mains et des bras.",
+        "subtitles": [
+          {
+            "start": 42.12,
+            "end": 44.5,
+            "who": "patient",
+            "en": "She was so busy cutting up this big carrot cake",
+            "fr": "Elle était si occupée à couper ce gros gâteau aux carottes"
+          },
+          {
+            "start": 44.56,
+            "end": 47.4,
+            "who": "patient",
+            "en": "she's making for all the company that comes over for Labor Day.",
+            "fr": "qu'elle prépare pour tous les invités de la fête du Travail."
+          },
+          {
+            "start": 47.92,
+            "end": 49.6,
+            "who": "patient",
+            "en": "Big racket. But anyway,",
+            "fr": "Un sacré boucan. Bref,"
+          },
+          {
+            "start": 49.66,
+            "end": 52.1,
+            "who": "patient",
+            "en": "huge gathering, they have a whole neighborhood over.",
+            "fr": "grosse fête, elles invitent tout le quartier."
+          },
+          {
+            "start": 52.26,
+            "end": 54.5,
+            "who": "patient",
+            "en": "It's like 50 people that they bring over.",
+            "fr": "Ça fait genre 50 personnes."
+          }
+        ]
+      },
+      {
+        "start": 73.25,
+        "end": 85.0,
+        "score": 3,
+        "caption": "Speaks like a broadcaster, unlike his baseline. Throughout the interview: \"constant\".",
+        "caption_fr": "Parle comme un présentateur radio, contrairement à d'habitude. Pendant tout l'entretien : « constants ».",
+        "note": "Patient speaks in an affected, broadcaster-like manner.",
+        "note_fr": "Le patient parle de manière affectée, comme un présentateur.",
+        "subtitles": [
+          {
+            "start": 73.41,
+            "end": 76.6,
+            "who": "patient",
+            "en": "It was light on the mayo, but toasted to perfection.",
+            "fr": "Peu de mayo, mais grillé à la perfection."
+          },
+          {
+            "start": 78.23,
+            "end": 82.0,
+            "who": "examiner",
+            "en": "You seem to be talking a bit differently from yesterday.",
+            "fr": "Vous parlez un peu différemment d'hier."
+          },
+          {
+            "start": 83.19,
+            "end": 85.0,
+            "who": "patient",
+            "en": "I really don't know what you mean.",
+            "fr": "Je ne vois vraiment pas ce que vous voulez dire."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 10,
+    "item_name": "Verbigeration",
+    "video_id": "vKzDO-aBD2I",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 11.5,
+        "score": 1,
+        "caption": "Repeats the same sentence like a scratched record. A couple of times: \"occasional\".",
+        "caption_fr": "Répète la même phrase comme un disque rayé. Quelques fois : « occasionnelle ».",
+        "note": "Patient repeats a statement several times (verbigeration).",
+        "note_fr": "Le patient répète une phrase plusieurs fois (verbigération).",
+        "subtitles": [
+          {
+            "start": 4.79,
+            "end": 6.5,
+            "who": "examiner",
+            "en": "So, how are you today?",
+            "fr": "Alors, comment allez-vous aujourd'hui ?"
+          },
+          {
+            "start": 6.91,
+            "end": 7.75,
+            "who": "patient",
+            "en": "I want to go home.",
+            "fr": "Je veux rentrer chez moi."
+          },
+          {
+            "start": 7.81,
+            "end": 8.6,
+            "who": "patient",
+            "en": "I want to go home.",
+            "fr": "Je veux rentrer chez moi."
+          },
+          {
+            "start": 8.67,
+            "end": 9.5,
+            "who": "patient",
+            "en": "I want to go home.",
+            "fr": "Je veux rentrer chez moi."
+          },
+          {
+            "start": 9.57,
+            "end": 10.4,
+            "who": "patient",
+            "en": "I want to go home.",
+            "fr": "Je veux rentrer chez moi."
+          },
+          {
+            "start": 10.47,
+            "end": 11.5,
+            "who": "patient",
+            "en": "I want to go home.",
+            "fr": "Je veux rentrer chez moi."
+          }
+        ]
+      },
+      {
+        "start": 36.5,
+        "end": 47.75,
+        "score": 3,
+        "caption": "Verbigerates on every statement: \"constant\".",
+        "caption_fr": "Verbigère à chaque phrase : « constante ».",
+        "note": "Patient answers the examiner with repeated stock statements.",
+        "note_fr": "Le patient répond à l'examinateur par des phrases toutes faites répétées.",
+        "subtitles": [
+          {
+            "start": 36.0,
+            "end": 37.6,
+            "who": "examiner",
+            "en": "OK. And then what happened?",
+            "fr": "D'accord. Et ensuite ?"
+          },
+          {
+            "start": 37.74,
+            "end": 38.7,
+            "who": "patient",
+            "en": "I was chased by a dog.",
+            "fr": "Un chien m'a poursuivi."
+          },
+          {
+            "start": 38.76,
+            "end": 39.7,
+            "who": "patient",
+            "en": "I was chased by a dog.",
+            "fr": "Un chien m'a poursuivi."
+          },
+          {
+            "start": 39.78,
+            "end": 41.3,
+            "who": "patient",
+            "en": "I was chased by a dog.",
+            "fr": "Un chien m'a poursuivi."
+          },
+          {
+            "start": 41.58,
+            "end": 45.2,
+            "who": "examiner",
+            "en": "All right. And how did that get you here?",
+            "fr": "D'accord. Et comment êtes-vous arrivé ici ?"
+          },
+          {
+            "start": 45.34,
+            "end": 46.35,
+            "who": "patient",
+            "en": "I got the bus.",
+            "fr": "J'ai pris le bus."
+          },
+          {
+            "start": 46.42,
+            "end": 47.25,
+            "who": "patient",
+            "en": "I got the bus.",
+            "fr": "J'ai pris le bus."
+          },
+          {
+            "start": 47.34,
+            "end": 47.75,
+            "who": "patient",
+            "en": "I got the bus.",
+            "fr": "J'ai pris le bus."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 11,
+    "item_name": "Rigidity",
+    "video_id": "12BfJSzYuw0",
+    "clips": [
+      {
+        "start": 7.5,
+        "end": 19.5,
+        "score": 1,
+        "caption": "Limited resistance across the range of motion: \"mild\".",
+        "caption_fr": "Résistance limitée sur toute l'amplitude du mouvement : « légère ».",
+        "note": "Examiner moves the patient's arm, feeling mild resistance.",
+        "note_fr": "L'examinateur mobilise le bras du patient et sent une résistance légère.",
+        "subtitles": [
+          {
+            "start": 6.88,
+            "end": 9.2,
+            "who": "examiner",
+            "en": "Go ahead and relax this arm for me.",
+            "fr": "Détendez ce bras."
+          },
+          {
+            "start": 9.58,
+            "end": 11.3,
+            "who": "examiner",
+            "en": "It's pretty stiff. Try to relax.",
+            "fr": "C'est assez raide. Essayez de vous détendre."
+          },
+          {
+            "start": 12.64,
+            "end": 13.8,
+            "who": "examiner",
+            "en": "Try to relax.",
+            "fr": "Essayez de vous détendre."
+          },
+          {
+            "start": 15.52,
+            "end": 18.9,
+            "who": "examiner",
+            "en": "All right, let me put this back down. Thank you.",
+            "fr": "Bon, je le repose. Merci."
+          }
+        ]
+      },
+      {
+        "start": 33.5,
+        "end": 45.5,
+        "score": 2,
+        "caption": "The leg moves through its full range, but only with a lot of force: \"moderate\".",
+        "caption_fr": "La jambe se mobilise sur toute son amplitude, mais avec beaucoup de force : « modérée ».",
+        "note": "Examiner flexes the patient's leg against marked resistance.",
+        "note_fr": "L'examinateur fléchit la jambe du patient contre une nette résistance.",
+        "subtitles": [
+          {
+            "start": 33.96,
+            "end": 36.0,
+            "who": "examiner",
+            "en": "Just relax this leg for me.",
+            "fr": "Détendez cette jambe."
+          },
+          {
+            "start": 37.76,
+            "end": 39.2,
+            "who": "examiner",
+            "en": "Can you relax it?",
+            "fr": "Vous pouvez la détendre ?"
+          },
+          {
+            "start": 39.72,
+            "end": 41.5,
+            "who": "examiner",
+            "en": "It's really stiff.",
+            "fr": "C'est vraiment raide."
+          },
+          {
+            "start": 44.02,
+            "end": 45.5,
+            "who": "examiner",
+            "en": "All right, let me put this back down.",
+            "fr": "Bon, je la repose."
+          }
+        ]
+      },
+      {
+        "start": 59.5,
+        "end": 71.0,
+        "score": 3,
+        "caption": "Trunk stiff as a board, completely rigid when rotated in bed: \"severe\".",
+        "caption_fr": "Tronc raide comme une planche, complètement rigide quand on le tourne dans le lit : « sévère ».",
+        "note": "Examiner rotates the patient's completely rigid trunk in bed.",
+        "note_fr": "L'examinateur fait pivoter dans le lit le tronc complètement rigide du patient.",
+        "subtitles": [
+          {
+            "start": 57.76,
+            "end": 61.0,
+            "who": "examiner",
+            "en": "Hi Tom, I was noticing you look really stiff.",
+            "fr": "Bonjour Tom, je vous trouve très raide."
+          },
+          {
+            "start": 63.42,
+            "end": 67.0,
+            "who": "examiner",
+            "en": "Let me see if I can rotate you on your side here.",
+            "fr": "Je vais voir si je peux vous tourner sur le côté."
+          },
+          {
+            "start": 69.54,
+            "end": 71.0,
+            "who": "examiner",
+            "en": "Yeah, very stiff right now.",
+            "fr": "Oui, très raide en ce moment."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 12,
+    "item_name": "Negativism",
+    "video_id": "dOlXxBmhwdg",
+    "clips": [
+      {
+        "start": 8.0,
+        "end": 19.75,
+        "score": 1,
+        "caption": "Arm moves freely at first, then opposes passive motion for no reason. Only instance: \"occasionally contrary\".",
+        "caption_fr": "Bras mobile librement au début, puis opposition au mouvement passif sans raison. Seul épisode : « opposition occasionnelle ».",
+        "note": "Arm moves freely, then the patient suddenly opposes the movement.",
+        "note_fr": "Le bras bouge librement, puis le patient s'oppose soudain au mouvement.",
+        "subtitles": [
+          {
+            "start": 8.32,
+            "end": 11.0,
+            "who": "examiner",
+            "en": "Just relax. I want to bend it out and in.",
+            "fr": "Détendez-vous. Je veux le plier et le déplier."
+          },
+          {
+            "start": 12.64,
+            "end": 17.2,
+            "who": "examiner",
+            "en": "It feels like you're stopping me on this.",
+            "fr": "On dirait que vous m'en empêchez."
+          }
+        ]
+      },
+      {
+        "start": 47.0,
+        "end": 57.5,
+        "score": 2,
+        "caption": "Able to use his arms, yet often ignores simple instructions: \"frequently contrary\".",
+        "caption_fr": "Capable de se servir de ses bras, mais ne suit souvent pas des consignes simples : « opposition fréquente ».",
+        "note": "Patient does not follow simple instructions from the examiner.",
+        "note_fr": "Le patient ne suit pas les consignes simples de l'examinateur.",
+        "subtitles": [
+          {
+            "start": 48.7,
+            "end": 50.8,
+            "who": "examiner",
+            "en": "Point to the door,",
+            "fr": "Montrez la porte,"
+          },
+          {
+            "start": 52.94,
+            "end": 55.7,
+            "who": "examiner",
+            "en": "make a fist with your hand.",
+            "fr": "serrez le poing."
+          }
+        ]
+      },
+      {
+        "start": 80.0,
+        "end": 91.75,
+        "score": 3,
+        "caption": "Opposes every instruction: \"continually contrary\".",
+        "caption_fr": "S'oppose à toutes les consignes : « opposition permanente ».",
+        "note": "Patient opposes every instruction given.",
+        "note_fr": "Le patient s'oppose à chaque consigne donnée.",
+        "subtitles": [
+          {
+            "start": 78.96,
+            "end": 80.5,
+            "who": "examiner",
+            "en": "Put your hand over your head.",
+            "fr": "Mettez la main au-dessus de la tête."
+          },
+          {
+            "start": 81.1,
+            "end": 82.4,
+            "who": "patient",
+            "en": "I'm not going to do that.",
+            "fr": "Je ne vais pas faire ça."
+          },
+          {
+            "start": 83.58,
+            "end": 85.6,
+            "who": "examiner",
+            "en": "Point to the door for me.",
+            "fr": "Montrez-moi la porte."
+          },
+          {
+            "start": 87.84,
+            "end": 89.8,
+            "who": "examiner",
+            "en": "Make a fist with your hand.",
+            "fr": "Serrez le poing."
+          },
+          {
+            "start": 90.18,
+            "end": 91.75,
+            "who": "patient",
+            "en": "No, I don't want to do that.",
+            "fr": "Non, je ne veux pas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 13,
+    "item_name": "Waxy Flexibility",
+    "video_id": "DdTR8QzA7No",
+    "clips": [
+      {
+        "start": 6.0,
+        "end": 18.0,
+        "score": 3,
+        "caption": "Resists passive arm movement at first, then relaxes within a few seconds. Present or absent: \"present\".",
+        "caption_fr": "Résiste d'abord au mouvement passif du bras, puis se relâche en quelques secondes. Coté présent ou absent : « présente ».",
+        "note": "Arm resists passive movement at first, then relaxes.",
+        "note_fr": "Le bras résiste d'abord au mouvement passif, puis se relâche.",
+        "subtitles": [
+          {
+            "start": 4.98,
+            "end": 8.2,
+            "who": "examiner",
+            "en": "I'm going to examine this arm. Could you relax it?",
+            "fr": "Je vais examiner ce bras. Vous pouvez le détendre ?"
+          },
+          {
+            "start": 10.36,
+            "end": 11.8,
+            "who": "examiner",
+            "en": "Go ahead and relax.",
+            "fr": "Détendez-vous."
+          },
+          {
+            "start": 12.34,
+            "end": 13.05,
+            "who": "examiner",
+            "en": "Very good.",
+            "fr": "Très bien."
+          },
+          {
+            "start": 13.14,
+            "end": 17.2,
+            "who": "examiner",
+            "en": "Now it feels limber, but at first it was kind of stiff.",
+            "fr": "Maintenant il est souple, mais au début il était plutôt raide."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 14,
+    "item_name": "Withdrawal",
+    "video_id": "6eG7KL-IB3A",
+    "clips": [
+      {
+        "start": 9.0,
+        "end": 20.5,
+        "score": null,
+        "caption": "Refuses food, drink or eye contact. Minimal intake or interaction under a day: 1; over a day: 2; none for a day or more: 3.",
+        "caption_fr": "Refuse de manger, de boire ou de regarder. Apports ou interactions minimes moins d'un jour : 1 ; plus d'un jour : 2 ; aucun depuis un jour ou plus : 3.",
+        "note": "Patient refuses food, drink and eye contact.",
+        "note_fr": "Le patient refuse nourriture, boisson et contact visuel.",
+        "subtitles": [
+          {
+            "start": 9.12,
+            "end": 10.8,
+            "who": "examiner",
+            "en": "It's been sitting here for a couple of hours.",
+            "fr": "Il est là depuis deux heures."
+          },
+          {
+            "start": 10.96,
+            "end": 12.2,
+            "who": "patient",
+            "en": "Fine.",
+            "fr": "Ça va."
+          },
+          {
+            "start": 13.9,
+            "end": 16.6,
+            "who": "examiner",
+            "en": "Could you take a sip of water for me?",
+            "fr": "Vous pouvez boire une gorgée d'eau ?"
+          },
+          {
+            "start": 19.64,
+            "end": 20.5,
+            "who": "patient",
+            "en": "Mmm.",
+            "fr": "Mmm."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 15,
+    "item_name": "Impulsivity",
+    "video_id": "cmA1JoJxjGQ",
+    "clips": [
+      {
+        "start": 5.5,
+        "end": 17.5,
+        "score": 1,
+        "caption": "Abruptly takes off clothes for no reason. Only instance: \"occasional\".",
+        "caption_fr": "Se déshabille brusquement sans raison. Seul épisode : « occasionnelle ».",
+        "note": "Patient abruptly removes clothing for no apparent reason.",
+        "note_fr": "Le patient enlève brusquement des vêtements sans raison apparente.",
+        "subtitles": [
+          {
+            "start": 5.18,
+            "end": 6.8,
+            "who": "examiner",
+            "en": "Hi Tom, how are you today?",
+            "fr": "Bonjour Tom, comment allez-vous aujourd'hui ?"
+          },
+          {
+            "start": 8.16,
+            "end": 11.8,
+            "who": "examiner",
+            "en": "Is there a particular reason why you're taking off your socks?",
+            "fr": "Pourquoi enlevez-vous vos chaussettes ?"
+          },
+          {
+            "start": 15.92,
+            "end": 17.5,
+            "who": "examiner",
+            "en": "Tom, are you uncomfortable?",
+            "fr": "Tom, vous êtes mal à l'aise ?"
+          }
+        ]
+      },
+      {
+        "start": 31.5,
+        "end": 43.5,
+        "score": 3,
+        "caption": "Shifts impulsively from one activity to the next. Whole evaluation: \"constant\". The constant motion also scores 2 for excitement.",
+        "caption_fr": "Passe impulsivement d'une activité à l'autre. Toute l'évaluation : « constante ». Le mouvement constant vaut aussi 2 en excitation.",
+        "note": "Patient impulsively shifts from one activity to the next.",
+        "note_fr": "Le patient passe impulsivement d'une activité à l'autre."
+      }
+    ]
+  },
+  {
+    "item": 16,
+    "item_name": "Automatic Obedience",
+    "video_id": "dW5gYLWINyA",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 9.0,
+        "score": 1,
+        "caption": "Classic test, unambiguous, though some avoid the painful stimulus. Only instance: \"occasional\".",
+        "caption_fr": "Test classique, au résultat net, même si certains évitent ce stimulus douloureux. Seul épisode : « occasionnelle ».",
+        "note": "Patient obeys a command to expose himself to a painful stimulus.",
+        "note_fr": "Le patient obéit à l'ordre de s'exposer à un stimulus douloureux.",
+        "subtitles": [
+          {
+            "start": 4.72,
+            "end": 9.0,
+            "who": "examiner",
+            "en": "Next, put your hand on the table so I can hit it.",
+            "fr": "Maintenant, posez la main sur la table pour que je tape dessus."
+          }
+        ]
+      },
+      {
+        "start": 33.5,
+        "end": 41.5,
+        "score": 2,
+        "caption": "Keeps shaking the examiner's hand far longer than expected.",
+        "caption_fr": "Continue de serrer la main de l'examinateur bien plus longtemps que prévu.",
+        "note": "Patient keeps shaking the examiner's hand too long.",
+        "note_fr": "Le patient serre la main de l'examinateur trop longtemps.",
+        "subtitles": [
+          {
+            "start": 33.74,
+            "end": 35.2,
+            "who": "examiner",
+            "en": "Go ahead and shake my hand.",
+            "fr": "Serrez-moi la main."
+          },
+          {
+            "start": 35.88,
+            "end": 39.0,
+            "who": "examiner",
+            "en": "Wow, that's a pretty vigorous handshake there.",
+            "fr": "Eh bien, c'est une poignée de main vigoureuse."
+          },
+          {
+            "start": 39.44,
+            "end": 40.6,
+            "who": "examiner",
+            "en": "Vigorous guy.",
+            "fr": "Quelle vigueur."
+          }
+        ]
+      },
+      {
+        "start": 56.0,
+        "end": 60.75,
+        "score": 2,
+        "caption": "Obeys, without question, embarrassing requests beyond doctor-patient norms. Several instances: \"frequent\".",
+        "caption_fr": "Obéit sans discuter à des demandes gênantes, hors des normes de la relation médecin-patient. Plusieurs épisodes : « fréquente ».",
+        "note": "Patient carries out socially odd instructions without question.",
+        "note_fr": "Le patient exécute sans discuter des consignes socialement incongrues.",
+        "subtitles": [
+          {
+            "start": 55.3,
+            "end": 57.6,
+            "who": "examiner",
+            "en": "How does a frog get around?",
+            "fr": "Comment se déplace une grenouille ?"
+          },
+          {
+            "start": 58.16,
+            "end": 60.75,
+            "who": "patient",
+            "en": "Hops around like this.",
+            "fr": "Elle saute comme ça."
+          }
+        ]
+      },
+      {
+        "start": 89.5,
+        "end": 101.5,
+        "score": 3,
+        "caption": "Curls into a ball on command. Staying so for the rest of the interview: \"constant\". Use such a command only if other signs of automatic obedience exist.",
+        "caption_fr": "Se met en boule sur commande. S'il reste ainsi tout le reste de l'entretien : « constante ». N'utiliser cette consigne que si d'autres signes d'obéissance automatique existent.",
+        "note": "Patient curls into a ball on command and stays there.",
+        "note_fr": "Le patient se met en boule sur ordre et y reste.",
+        "subtitles": [
+          {
+            "start": 91.92,
+            "end": 93.3,
+            "who": "examiner",
+            "en": "How are you feeling today?",
+            "fr": "Comment vous sentez-vous aujourd'hui ?"
+          },
+          {
+            "start": 93.98,
+            "end": 94.9,
+            "who": "patient",
+            "en": "Pretty good.",
+            "fr": "Plutôt bien."
+          },
+          {
+            "start": 95.24,
+            "end": 99.1,
+            "who": "examiner",
+            "en": "OK, and that position, how does that feel?",
+            "fr": "D'accord, et cette position, ça va ?"
+          },
+          {
+            "start": 99.66,
+            "end": 101.5,
+            "who": "examiner",
+            "en": "How did you sleep last night?",
+            "fr": "Comment avez-vous dormi cette nuit ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 17,
+    "item_name": "Mitgehen",
+    "video_id": "xtjMxbjJ8yU",
+    "clips": [
+      {
+        "start": 5.5,
+        "end": 12.5,
+        "score": 3,
+        "caption": "Mitgehen, first form: the arm rises at a light touch despite instructions not to.",
+        "caption_fr": "Mitgehen, première forme : le bras se lève au moindre contact malgré la consigne contraire.",
+        "note": "Arm rises with a light touch despite instructions not to.",
+        "note_fr": "Le bras s'élève sous un léger contact malgré la consigne de ne pas bouger.",
+        "subtitles": [
+          {
+            "start": 6.88,
+            "end": 8.79,
+            "who": "examiner",
+            "en": "Arms out in front of you, yep.",
+            "fr": "Les bras tendus devant vous, oui."
+          },
+          {
+            "start": 8.8,
+            "end": 11.5,
+            "who": "examiner",
+            "en": "Do not let me lift your arm.",
+            "fr": "Ne me laissez pas lever votre bras."
+          }
+        ]
+      },
+      {
+        "start": 15.25,
+        "end": 22.25,
+        "score": 3,
+        "caption": "Second form, \"anglepoise lamp\": the arm rises as if pulled by a spring at a light touch, despite instructions.",
+        "caption_fr": "Seconde forme, « lampe d'architecte » : le bras monte comme tiré par un ressort au moindre contact, malgré la consigne.",
+        "note": "Arm rises like an anglepoise lamp under a light touch.",
+        "note_fr": "Le bras s'élève comme une lampe d'architecte sous un léger contact.",
+        "subtitles": [
+          {
+            "start": 14.91,
+            "end": 18.8,
+            "who": "examiner",
+            "en": "Next, put your arms out in front of you like this.",
+            "fr": "Maintenant, tendez les bras devant vous comme ça."
+          },
+          {
+            "start": 19.75,
+            "end": 21.6,
+            "who": "examiner",
+            "en": "Do not let me lift your arm.",
+            "fr": "Ne me laissez pas lever votre bras."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 18,
+    "item_name": "Gegenhalten",
+    "video_id": "2eez4EXPPT4",
+    "clips": [
+      {
+        "start": 10.0,
+        "end": 18.5,
+        "score": 3,
+        "caption": "Usually tested on forearm extension (other joints possible). Tone increases in proportion to the examiner's force.",
+        "caption_fr": "Se teste surtout en extension de l'avant-bras (autres articulations possibles). Le tonus augmente proportionnellement à la force de l'examinateur.",
+        "note": "Arm tone rises in proportion to the force the examiner applies.",
+        "note_fr": "Le tonus du bras augmente proportionnellement à la force appliquée par l'examinateur.",
+        "subtitles": [
+          {
+            "start": 14.46,
+            "end": 18.5,
+            "who": "examiner",
+            "en": "The harder I pull, the stiffer it gets.",
+            "fr": "Plus je tire, plus il se raidit."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 19,
+    "item_name": "Ambitendency",
+    "video_id": "F4iu7X2_EFs",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 11.5,
+        "score": 3,
+        "caption": "Classic test: the patient gets motorically stuck mid-action.",
+        "caption_fr": "Test classique : le patient reste bloqué au milieu du geste.",
+        "note": "Patient gets stuck midway through a handshake (ambitendency).",
+        "note_fr": "Le patient reste bloqué au milieu d'une poignée de main (ambitendance).",
+        "subtitles": [
+          {
+            "start": 4.61,
+            "end": 8.0,
+            "who": "examiner",
+            "en": "All right, this time, do not shake my hand.",
+            "fr": "Bon, cette fois, ne me serrez pas la main."
+          }
+        ]
+      },
+      {
+        "start": 25.5,
+        "end": 36.75,
+        "score": 3,
+        "caption": "Spontaneous form: stuck hesitating whether to pick up a cup and drink.",
+        "caption_fr": "Forme spontanée : bloqué, hésitant à prendre un gobelet pour boire.",
+        "note": "Patient hesitates repeatedly over picking up a cup.",
+        "note_fr": "Le patient hésite à plusieurs reprises à prendre une tasse."
+      }
+    ]
+  },
+  {
+    "item": 20,
+    "item_name": "Grasp Reflex",
+    "video_id": "ks7_HZ8mgwM",
+    "clips": [
+      {
+        "start": 5.5,
+        "end": 14.5,
+        "score": 3,
+        "caption": "Press firmly on the palm from the ulnar to the radial side. Positive: the hand closes in a grasp.",
+        "caption_fr": "Appuyer fermement sur la paume, du bord cubital vers le bord radial. Positif : la main se referme en agrippant.",
+        "note": "Patient's hand closes around the examiner's fingers (grasp reflex).",
+        "note_fr": "La main du patient se referme sur les doigts de l'examinateur (réflexe de préhension).",
+        "subtitles": [
+          {
+            "start": 4.34,
+            "end": 6.4,
+            "who": "examiner",
+            "en": "I'm going to put some pressure on your palm,",
+            "fr": "Je vais appuyer sur votre paume,"
+          },
+          {
+            "start": 6.5,
+            "end": 9.15,
+            "who": "examiner",
+            "en": "but I just want you to relax your hand when I do that, OK?",
+            "fr": "mais je veux que vous gardiez la main détendue, d'accord ?"
+          },
+          {
+            "start": 9.28,
+            "end": 10.2,
+            "who": "examiner",
+            "en": "Just relax.",
+            "fr": "Détendez-vous."
+          },
+          {
+            "start": 12.14,
+            "end": 13.75,
+            "who": "examiner",
+            "en": "OK, you're grabbing on pretty tight here.",
+            "fr": "Vous serrez vraiment fort."
+          },
+          {
+            "start": 13.82,
+            "end": 14.5,
+            "who": "examiner",
+            "en": "I'll have to pull my fingers out.",
+            "fr": "Je vais devoir retirer mes doigts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 21,
+    "item_name": "Perseveration",
+    "video_id": "RV1JjOXzA5U",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 14.5,
+        "score": 3,
+        "caption": "Motor perseveration: keeps tapping beyond what was asked.",
+        "caption_fr": "Persévération motrice : continue de taper au-delà de ce qui est demandé.",
+        "note": "Patient keeps tapping beyond what was asked.",
+        "note_fr": "Le patient continue à tapoter au-delà de ce qui était demandé.",
+        "subtitles": [
+          {
+            "start": 4.67,
+            "end": 8.5,
+            "who": "examiner",
+            "en": "I'd like you to tap three times on the table.",
+            "fr": "Tapez trois fois sur la table."
+          }
+        ]
+      },
+      {
+        "start": 40.0,
+        "end": 52.0,
+        "score": null,
+        "caption": "Verbal perseveration: same answer to different questions (or keeps returning to one topic).",
+        "caption_fr": "Persévération verbale : même réponse à des questions différentes (ou retour constant au même sujet).",
+        "note": "Patient gives the same answer to different questions (verbal perseveration).",
+        "note_fr": "Le patient donne la même réponse à des questions différentes (persévération verbale).",
+        "subtitles": [
+          {
+            "start": 38.72,
+            "end": 41.4,
+            "who": "examiner",
+            "en": "So, what did you have for breakfast this morning?",
+            "fr": "Alors, qu'avez-vous mangé ce matin ?"
+          },
+          {
+            "start": 41.44,
+            "end": 42.9,
+            "who": "patient",
+            "en": "Eggs and pancakes.",
+            "fr": "Des œufs et des pancakes."
+          },
+          {
+            "start": 43.0,
+            "end": 46.5,
+            "who": "examiner",
+            "en": "All right. By the way, how was sleep last night?",
+            "fr": "D'accord. Au fait, vous avez bien dormi ?"
+          },
+          {
+            "start": 46.56,
+            "end": 49.3,
+            "who": "patient",
+            "en": "Eggs and pancakes.",
+            "fr": "Des œufs et des pancakes."
+          },
+          {
+            "start": 49.36,
+            "end": 52.0,
+            "who": "examiner",
+            "en": "How about sleep last night? How was your sleep?",
+            "fr": "Et votre nuit ? Comment avez-vous dormi ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 22,
+    "item_name": "Combativeness",
+    "video_id": "Nr7Rp_V1nZ4",
+    "clips": [
+      {
+        "start": 5.25,
+        "end": 7.25,
+        "score": 1,
+        "caption": "Throws a pillow at the examiner for no reason. Low injury risk: 1; several times: 2.",
+        "caption_fr": "Lance un oreiller sur l'examinateur sans raison. Faible risque de blessure : 1 ; plusieurs fois : 2.",
+        "note": "Patient throws a pillow at the examiner.",
+        "note_fr": "Le patient lance un oreiller sur l'examinateur.",
+        "subtitles": [
+          {
+            "start": 4.55,
+            "end": 6.2,
+            "who": "examiner",
+            "en": "Hi, good morning, Tom.",
+            "fr": "Bonjour Tom."
+          },
+          {
+            "start": 6.33,
+            "end": 7.25,
+            "who": "examiner",
+            "en": "How are you today?",
+            "fr": "Comment allez-vous ?"
+          }
+        ]
+      },
+      {
+        "start": 23.75,
+        "end": 26.0,
+        "score": 3,
+        "caption": "Suddenly picks up a chair to strike the examiner: serious danger.",
+        "caption_fr": "Saisit soudain une chaise pour frapper l'examinateur : danger grave.",
+        "note": "Patient picks up a chair to strike the examiner.",
+        "note_fr": "Le patient saisit une chaise pour frapper l'examinateur.",
+        "subtitles": [
+          {
+            "start": 23.67,
+            "end": 26.0,
+            "who": "examiner",
+            "en": "Hi Tom, good morning. How are you doing today?",
+            "fr": "Bonjour Tom. Comment allez-vous aujourd'hui ?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "item": 23,
+    "item_name": "Autonomic Abnormality",
+    "video_id": "A7l6eB3Kwf0",
+    "clips": []
+  }
+]

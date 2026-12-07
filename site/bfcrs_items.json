@@ -1,0 +1,483 @@
+[
+  {
+    "number": 1,
+    "name": "Excitement",
+    "definition": "Extreme hyperactivity, constant motor unrest which is apparently non-purposeful. Not to be attributed to akathisia or goal-directed agitation.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Excessive motion, intermittent"
+      },
+      {
+        "score": 2,
+        "text": "Constant motion, hyperkinetic without rest periods"
+      },
+      {
+        "score": 3,
+        "text": "Full-blown catatonic excitement, endless frenzied motor activity"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Immobility/Stupor",
+    "definition": "Extreme hypoactivity, immobile, minimally responsive to stimuli.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Sits abnormally still, may interact briefly"
+      },
+      {
+        "score": 2,
+        "text": "Virtually no interaction with external world"
+      },
+      {
+        "score": 3,
+        "text": "Stuporous, non-reactive to painful stimuli"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "Mutism",
+    "definition": "Verbally unresponsive or minimally responsive.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Verbally unresponsive to majority of questions; incomprehensible whisper"
+      },
+      {
+        "score": 2,
+        "text": "Speaks less than 20 words/5 minutes"
+      },
+      {
+        "score": 3,
+        "text": "No speech"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "Staring",
+    "definition": "Fixed gaze, little or no visual scanning of environment, decreased blinking.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Poor eye contact, repeatedly gazes less than 20 sec between shifting of attention; decreased blinking"
+      },
+      {
+        "score": 2,
+        "text": "Gaze held longer than 20 sec, occasionally shifts attention"
+      },
+      {
+        "score": 3,
+        "text": "Fixed gaze, non-reactive"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "name": "Posturing/Catalepsy",
+    "definition": "Spontaneous maintenance of posture(s), including mundane (e.g., sitting/standing for long periods without reacting).",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Less than one minute"
+      },
+      {
+        "score": 2,
+        "text": "Greater than one minute, less than 15 minutes"
+      },
+      {
+        "score": 3,
+        "text": "Bizarre posture, or mundane maintained more than 15 min"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "name": "Grimacing",
+    "definition": "Maintenance of odd facial expressions.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Less than 10 sec"
+      },
+      {
+        "score": 2,
+        "text": "Less than 1 min"
+      },
+      {
+        "score": 3,
+        "text": "Bizarre expression(s) or maintained more than 1 min"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "name": "Echopraxia/Echolalia",
+    "definition": "Mimicking of examiner's movements/ speech.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Occasional"
+      },
+      {
+        "score": 2,
+        "text": "Frequent"
+      },
+      {
+        "score": 3,
+        "text": "Constant"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "name": "Stereotypy",
+    "definition": "Repetitive, non-goal-directed motor activity (e.g. finger-play; repeatedly touching, patting or rubbing self); abnormality not inherent in act but in its frequency.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Occasional"
+      },
+      {
+        "score": 2,
+        "text": "Frequent"
+      },
+      {
+        "score": 3,
+        "text": "Constant"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "name": "Mannerisms",
+    "definition": "Odd, purposeful movements (hopping or walking tiptoe, saluting passersby or exaggerated caricatures of mundane movements); abnormality inherent in act itself.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Occasional"
+      },
+      {
+        "score": 2,
+        "text": "Frequent"
+      },
+      {
+        "score": 3,
+        "text": "Constant"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Verbigeration",
+    "definition": "Repetition of phrases or sentences (like a scratched record).",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Occasional"
+      },
+      {
+        "score": 2,
+        "text": "Frequent, difficult to interrupt"
+      },
+      {
+        "score": 3,
+        "text": "Constant"
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "name": "Rigidity",
+    "definition": "Maintenance of a rigid position despite efforts to be moved, exclude if cog-wheeling or tremor present.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Mild resistance"
+      },
+      {
+        "score": 2,
+        "text": "Moderate"
+      },
+      {
+        "score": 3,
+        "text": "Severe, cannot be repostured"
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "name": "Negativism",
+    "definition": "Apparently motiveless resistance to instructions or attempts to move/examine patient. Contrary behavior, does exact opposite of instruction.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Mild resistance and/or occasionally contrary"
+      },
+      {
+        "score": 2,
+        "text": "Moderate resistance and/or frequently contrary"
+      },
+      {
+        "score": 3,
+        "text": "Severe resistance and/or continually contrary"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "name": "Waxy Flexibility",
+    "definition": "During reposturing of patient, patient offers initial resistance before allowing himself to be repositioned, similar to that of a bending candle.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 3,
+        "text": "Present"
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Withdrawal",
+    "definition": "Refusal to eat, drink and/or make eye contact.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Minimal PO intake/ interaction for less than one day"
+      },
+      {
+        "score": 2,
+        "text": "Minimal PO intake/ interaction for more than one day"
+      },
+      {
+        "score": 3,
+        "text": "No PO intake/interaction for one day or more"
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "name": "Impulsivity",
+    "definition": "Patient suddenly engages in inappropriate behavior (e.g. runs down hallway, starts screaming or takes off clothes) without provocation. Afterwards can give no, or only a facile explanation.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Occasional"
+      },
+      {
+        "score": 2,
+        "text": "Frequent"
+      },
+      {
+        "score": 3,
+        "text": "Constant or not redirectable"
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "name": "Automatic Obedience",
+    "definition": "Exaggerated cooperation with examiner's request or spontaneous continuation of movement requested.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Occasional"
+      },
+      {
+        "score": 2,
+        "text": "Frequent"
+      },
+      {
+        "score": 3,
+        "text": "Constant"
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "name": "Mitgehen",
+    "definition": "\"Anglepoise lamp\" arm raising in response to light pressure of finger, despite instructions to the contrary.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 3,
+        "text": "Present"
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "name": "Gegenhalten",
+    "definition": "Resistance to passive movement which is proportional to strength of the stimulus, appears automatic rather than willful.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 3,
+        "text": "Present"
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "name": "Ambitendency",
+    "definition": "Patient appears motorically \"stuck\" in indecisive, hesitant movement.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 3,
+        "text": "Present"
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "name": "Grasp Reflex",
+    "definition": "Per neurological exam.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 3,
+        "text": "Present"
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "name": "Perseveration",
+    "definition": "Repeatedly returns to same topic or persists with movement.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 3,
+        "text": "Present"
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "name": "Combativeness",
+    "definition": "Usually in an undirected manner, with no, or only a facile explanation afterwards.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Occasionally strikes out, low potential for injury"
+      },
+      {
+        "score": 2,
+        "text": "Frequently strikes out, moderate potential for injury"
+      },
+      {
+        "score": 3,
+        "text": "Serious danger to others"
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "name": "Autonomic Abnormality",
+    "definition": "Circle: temperature, BP, pulse, respiratory rate, diaphoresis.",
+    "scores": [
+      {
+        "score": 0,
+        "text": "Absent"
+      },
+      {
+        "score": 1,
+        "text": "Abnormality of one parameter [exclude pre-existing hypertension]"
+      },
+      {
+        "score": 2,
+        "text": "Abnormality of 2 parameters"
+      },
+      {
+        "score": 3,
+        "text": "Abnormality of 3 or greater parameter"
+      }
+    ]
+  }
+]

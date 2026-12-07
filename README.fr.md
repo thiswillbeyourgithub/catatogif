@@ -1,0 +1,38 @@
+> [English](README.md) | **Français**
+
+# catatogif : l'échelle de catatonie de Bush-Francis en GIF
+
+**Site : https://bushfrancis.olicorne.org**
+
+> [!WARNING]
+> Support pédagogique non officiel et non commercial, sans lien avec l'University of Rochester Medical Center (URMC) ni approuvé par lui. Ni certifié, ni relu par des pairs, ni un avis médical. Reportez-vous à la [playlist YouTube](https://www.youtube.com/playlist?list=PLDIWX3558_y9P1hTkbqnofVMGlnW1JjyI) originale et à la [page BFCRS de l'URMC](https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale).
+
+Une page statique bilingue (anglais/français) avec de courtes boucles GIF pour chacun des 23 items de la BFCRS, extraites des vidéos de formation de l'URMC (patients standardisés). Chaque GIF renvoie au moment exact sur YouTube, et les dialogues sont incrustés en sous-titres. Le texte anglais de l'échelle est cité mot pour mot, et `scripts/verify_quotes.py` le compare au PDF de l'URMC à chaque génération. Les textes français sont des traductions non officielles.
+
+Réalisé avec Claude Code.
+
+## Références
+
+- Bush G, Fink M, Petrides G, Dowling F, Francis A. Catatonia. I. Rating scale and standardized examination. *Acta Psychiatr Scand*. 1996;93(2):129-136.
+- Wortzel JR, Maeng DD, Francis A, Oldham MA. Evaluating the effectiveness of an educational module for the Bush-Francis Catatonia Rating Scale. *Acad Psychiatry*. 2022;46(2):185-193.
+- Wortzel JR, Maeng DD, Francis A, Oldham MA. Prevalent gaps in understanding the features of catatonia among psychiatrists, psychiatry trainees, and medical students. *J Clin Psychiatry*. 2021;82(5):21m14025.
+- Oldham MA, Francis A. [BFCRS Training Manual and Coding Guide](https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf). URMC, 2020, révisé en 2022.
+
+## Droits d'auteur
+
+Les vidéos, cartons, l'échelle et le manuel appartiennent au département de psychiatrie de l'URMC (vidéos de Josh Wortzel et Mark Oldham). Les GIF sont des extraits courts, muets, en basse résolution, marqués d'un filigrane et liés aux originaux. Les PDF de l'URMC ne sont pas redistribués. Les ayants droit peuvent ouvrir une issue ou me contacter via [olicorne.org](https://olicorne.org/fr) : le contenu sera retiré rapidement.
+
+Le code est sous licence GNU AGPL v3 ([LICENSE](LICENSE)), qui ne couvre pas le matériel de l'URMC.
+
+## Génération
+
+Nécessite `uv`, `ffmpeg` (avec libass), `gifski`, `pdftotext` et `yt-dlp`. Placer le [PDF de l'échelle](https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf) dans `ref/`.
+
+```sh
+data/download.sh                          # vidéos de l'URMC, dans data/videos_ignore_backups/
+uv run scripts/extract_bfcrs_items.py     # items de l'échelle depuis le PDF
+uv run scripts/build_site.py              # GIF + pages depuis segments.json, puis vérification des citations
+python -m http.server -d site
+```
+
+`segments.json` contient les extraits, légendes et sous-titres choisis à la main. `scripts/detect_segments.py` et `scripts/transcribe.py` n'ont servi qu'à l'écrire.

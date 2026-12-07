@@ -1,0 +1,243 @@
+[
+  {
+    "number": 1,
+    "name": "Excitation",
+    "definition": "Hyperactivité extrême, agitation motrice constante, apparemment sans but. Ne pas attribuer à une akathisie ou à une agitation dirigée vers un but.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Mouvements excessifs, intermittents"},
+      {"score": 2, "text": "Mouvements constants, hyperkinésie sans périodes de repos"},
+      {"score": 3, "text": "Excitation catatonique franche, activité motrice frénétique incessante"}
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Immobilité/Stupeur",
+    "definition": "Hypoactivité extrême, immobile, réagit à peine aux stimuli.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Reste assis anormalement immobile, peut interagir brièvement"},
+      {"score": 2, "text": "Pratiquement aucune interaction avec le monde extérieur"},
+      {"score": 3, "text": "Stuporeux, ne réagit pas aux stimuli douloureux"}
+    ]
+  },
+  {
+    "number": 3,
+    "name": "Mutisme",
+    "definition": "Ne répond pas ou à peine verbalement.",
+    "scores": [
+      {"score": 0, "text": "Absent"},
+      {"score": 1, "text": "Ne répond pas verbalement à la majorité des questions ; chuchotement incompréhensible"},
+      {"score": 2, "text": "Prononce moins de 20 mots en 5 minutes"},
+      {"score": 3, "text": "Aucune parole"}
+    ]
+  },
+  {
+    "number": 4,
+    "name": "Regard fixe",
+    "definition": "Regard fixe, peu ou pas d'exploration visuelle de l'environnement, clignements diminués.",
+    "scores": [
+      {"score": 0, "text": "Absent"},
+      {"score": 1, "text": "Contact visuel pauvre, fixe de façon répétée moins de 20 s entre deux déplacements de l'attention ; clignements diminués"},
+      {"score": 2, "text": "Regard maintenu plus de 20 s, déplace parfois son attention"},
+      {"score": 3, "text": "Regard fixe, aréactif"}
+    ]
+  },
+  {
+    "number": 5,
+    "name": "Prise de posture/Catalepsie",
+    "definition": "Maintien spontané d'une ou plusieurs postures, y compris banales (par ex. rester assis ou debout longtemps sans réagir).",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Moins d'une minute"},
+      {"score": 2, "text": "Plus d'une minute, moins de 15 minutes"},
+      {"score": 3, "text": "Posture bizarre, ou posture banale maintenue plus de 15 min"}
+    ]
+  },
+  {
+    "number": 6,
+    "name": "Grimaces",
+    "definition": "Maintien d'expressions faciales étranges.",
+    "scores": [
+      {"score": 0, "text": "Absentes"},
+      {"score": 1, "text": "Moins de 10 s"},
+      {"score": 2, "text": "Moins de 1 min"},
+      {"score": 3, "text": "Expression(s) bizarre(s) ou maintenue(s) plus de 1 min"}
+    ]
+  },
+  {
+    "number": 7,
+    "name": "Échopraxie/Écholalie",
+    "definition": "Imitation des mouvements ou des paroles de l'examinateur.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Occasionnelle"},
+      {"score": 2, "text": "Fréquente"},
+      {"score": 3, "text": "Constante"}
+    ]
+  },
+  {
+    "number": 8,
+    "name": "Stéréotypies",
+    "definition": "Activité motrice répétitive, non dirigée vers un but (par ex. jeu de doigts ; se toucher, se tapoter ou se frotter de façon répétée) ; l'anomalie ne tient pas à l'acte lui-même mais à sa fréquence.",
+    "scores": [
+      {"score": 0, "text": "Absentes"},
+      {"score": 1, "text": "Occasionnelles"},
+      {"score": 2, "text": "Fréquentes"},
+      {"score": 3, "text": "Constantes"}
+    ]
+  },
+  {
+    "number": 9,
+    "name": "Maniérismes",
+    "definition": "Mouvements étranges mais ayant un but (sautiller ou marcher sur la pointe des pieds, saluer les passants, ou caricatures exagérées de mouvements banals) ; l'anomalie tient à l'acte lui-même.",
+    "scores": [
+      {"score": 0, "text": "Absents"},
+      {"score": 1, "text": "Occasionnels"},
+      {"score": 2, "text": "Fréquents"},
+      {"score": 3, "text": "Constants"}
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Verbigération",
+    "definition": "Répétition d'expressions ou de phrases (comme un disque rayé).",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Occasionnelle"},
+      {"score": 2, "text": "Fréquente, difficile à interrompre"},
+      {"score": 3, "text": "Constante"}
+    ]
+  },
+  {
+    "number": 11,
+    "name": "Rigidité",
+    "definition": "Maintien d'une position rigide malgré les tentatives de mobilisation ; exclure en cas de roue dentée ou de tremblement.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Résistance légère"},
+      {"score": 2, "text": "Modérée"},
+      {"score": 3, "text": "Sévère, impossible de modifier la posture"}
+    ]
+  },
+  {
+    "number": 12,
+    "name": "Négativisme",
+    "definition": "Résistance apparemment immotivée aux consignes ou aux tentatives de mobiliser ou d'examiner le patient. Comportement d'opposition, fait exactement le contraire de la consigne.",
+    "scores": [
+      {"score": 0, "text": "Absent"},
+      {"score": 1, "text": "Résistance légère et/ou opposition occasionnelle"},
+      {"score": 2, "text": "Résistance modérée et/ou opposition fréquente"},
+      {"score": 3, "text": "Résistance sévère et/ou opposition permanente"}
+    ]
+  },
+  {
+    "number": 13,
+    "name": "Flexibilité cireuse",
+    "definition": "Lorsqu'on modifie la posture du patient, celui-ci oppose d'abord une résistance avant de se laisser repositionner, comme une bougie que l'on plie.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 3, "text": "Présente"}
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Retrait",
+    "definition": "Refus de manger, de boire et/ou d'établir un contact visuel.",
+    "scores": [
+      {"score": 0, "text": "Absent"},
+      {"score": 1, "text": "Apports per os / interactions minimes depuis moins d'un jour"},
+      {"score": 2, "text": "Apports per os / interactions minimes depuis plus d'un jour"},
+      {"score": 3, "text": "Aucun apport per os / aucune interaction depuis un jour ou plus"}
+    ]
+  },
+  {
+    "number": 15,
+    "name": "Impulsivité",
+    "definition": "Le patient adopte soudainement un comportement inapproprié (par ex. court dans le couloir, se met à crier ou se déshabille) sans provocation. Après coup, il ne peut donner aucune explication, ou seulement une explication superficielle.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Occasionnelle"},
+      {"score": 2, "text": "Fréquente"},
+      {"score": 3, "text": "Constante ou impossible à réorienter"}
+    ]
+  },
+  {
+    "number": 16,
+    "name": "Obéissance automatique",
+    "definition": "Coopération exagérée avec les demandes de l'examinateur, ou poursuite spontanée du mouvement demandé.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Occasionnelle"},
+      {"score": 2, "text": "Fréquente"},
+      {"score": 3, "text": "Constante"}
+    ]
+  },
+  {
+    "number": 17,
+    "name": "Mitgehen",
+    "definition": "Élévation du bras « en lampe d'architecte » en réponse à une légère pression du doigt, malgré la consigne contraire.",
+    "scores": [
+      {"score": 0, "text": "Absent"},
+      {"score": 3, "text": "Présent"}
+    ]
+  },
+  {
+    "number": 18,
+    "name": "Gegenhalten",
+    "definition": "Résistance au mouvement passif, proportionnelle à la force du stimulus, qui semble automatique plutôt que volontaire.",
+    "scores": [
+      {"score": 0, "text": "Absent"},
+      {"score": 3, "text": "Présent"}
+    ]
+  },
+  {
+    "number": 19,
+    "name": "Ambitendance",
+    "definition": "Le patient semble « bloqué » sur le plan moteur dans un mouvement indécis, hésitant.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 3, "text": "Présente"}
+    ]
+  },
+  {
+    "number": 20,
+    "name": "Réflexe de préhension",
+    "definition": "Selon l'examen neurologique.",
+    "scores": [
+      {"score": 0, "text": "Absent"},
+      {"score": 3, "text": "Présent"}
+    ]
+  },
+  {
+    "number": 21,
+    "name": "Persévération",
+    "definition": "Revient sans cesse au même sujet ou persiste dans un mouvement.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 3, "text": "Présente"}
+    ]
+  },
+  {
+    "number": 22,
+    "name": "Combativité",
+    "definition": "Généralement de manière non dirigée, sans explication après coup, ou seulement une explication superficielle.",
+    "scores": [
+      {"score": 0, "text": "Absente"},
+      {"score": 1, "text": "Frappe occasionnellement, faible risque de blessure"},
+      {"score": 2, "text": "Frappe fréquemment, risque modéré de blessure"},
+      {"score": 3, "text": "Danger grave pour autrui"}
+    ]
+  },
+  {
+    "number": 23,
+    "name": "Anomalies neurovégétatives",
+    "definition": "Entourer : température, PA, pouls, fréquence respiratoire, sudation.",
+    "scores": [
+      {"score": 0, "text": "Absentes"},
+      {"score": 1, "text": "Anomalie d'un paramètre [exclure une hypertension préexistante]"},
+      {"score": 2, "text": "Anomalie de 2 paramètres"},
+      {"score": 3, "text": "Anomalie de 3 paramètres ou plus"}
+    ]
+  }
+]

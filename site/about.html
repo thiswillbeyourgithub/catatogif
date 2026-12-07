@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About: BFCRS in GIFs</title>
+<script>
+// Language switch. This runs in <head>, before the body is parsed, so that
+// data-lang is already set when the page is first painted (no flash of the
+// other language). The CSS rule on .l-en/.l-fr does the actual hiding.
+const TITLES = {"en": "About: BFCRS in GIFs", "fr": "À propos : BFCRS in GIFs"};
+function setLang(lang) {
+  const root = document.documentElement;
+  root.dataset.lang = lang;
+  root.lang = lang;
+  document.title = TITLES[lang];
+  // alt attributes cannot be hidden by CSS, so they are swapped here.
+  for (const img of document.querySelectorAll("img[data-alt-" + lang + "]")) {
+    img.alt = img.getAttribute("data-alt-" + lang);
+  }
+  // Keep the top bar selector in sync (it does not exist yet on the first
+  // call from <head>, the DOMContentLoaded call below covers that).
+  const select = document.getElementById("lang-select");
+  if (select) select.value = lang;
+  // localStorage throws in some private browsing modes: the choice is then
+  // simply not remembered.
+  try { localStorage.setItem("lang", lang); } catch (err) {}
+}
+let savedLang = null;
+try { savedLang = localStorage.getItem("lang"); } catch (err) {}
+const initialLang = savedLang || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
+setLang(initialLang);
+// The images and the selector do not exist yet at this point: sync them once parsed.
+document.addEventListener("DOMContentLoaded", () => setLang(document.documentElement.dataset.lang));
+</script>
+<style>
+:root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fafafa; --muted: #666; --card: #fff; --accent: #4b0082; --tint: #ede6f3; --bar-h: 3rem; }
+/* Purple theme of olicorne.org (its "notice--purple" box): indigo #4b0082
+   on a #ede6f3 tint. Indigo is unreadable on a dark background, so dark mode
+   uses a lighter purple of the same hue (contrast about 7:1 on --bg). */
+@media (prefers-color-scheme: dark) { :root { --fg: #e8e8e8; --bg: #161618; --muted: #9a9a9a; --card: #222226; --accent: #b794e6; --tint: #2a2036; } }
+/* Show only the active language. Without JavaScript data-lang is unset, so English shows. */
+:root:not([data-lang="fr"]) .l-fr, :root[data-lang="fr"] .l-en { display: none; }
+/* In-page links (table of contents) must not land under the sticky top bar. */
+html { scroll-padding-top: var(--bar-h); }
+body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; line-height: 1.45; }
+a { color: var(--accent); }
+/* Top bar: full width and sticky, with a fixed height so that other sticky
+   elements can be placed right below it with top: var(--bar-h). */
+#topbar { position: sticky; top: 0; z-index: 10; height: var(--bar-h); box-sizing: border-box; display: flex; align-items: center; gap: .75rem; padding: 0 1rem; background: var(--card); border-bottom: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+/* Brand name over the author line, stacked so it fits on a phone. */
+.brand { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand .home { font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.brand .byline { font-size: .75rem; white-space: nowrap; }
+.spacer { flex: 1; }
+#topbar > a { white-space: nowrap; }
+/* Small phones (360 px wide): tighten the bar so it stays on one line. */
+@media (max-width: 380px) { #topbar { gap: .5rem; padding: 0 .6rem; } }
+/* Pill style shared by the top bar controls and the show-all button. */
+#topbar select, #topbar button, #toggle-all { font: inherit; font-size: .9rem; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 999px; padding: .25rem .6rem; cursor: pointer; }
+/* The "show all" button label follows the state of the <html> all-open class. */
+:root.all-open .when-closed, :root:not(.all-open) .when-open { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+/* Running text (index header, about page, footer) sits in a centered
+   column of readable width, while the table of contents and the GIF grids use
+   the full width of <main>. Capping only the paragraphs left them stuck to the
+   left edge of the 1200 px column on a wide screen. */
+header, .prose, footer { max-width: 75ch; margin-left: auto; margin-right: auto; }
+header p { color: var(--muted); }
+/* Admonition box at the top of the page, styled like the notices of olicorne.org. */
+header p.warning { color: var(--fg); padding: .6rem 1rem; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 4px; }
+nav ol { columns: 3 14rem; padding-left: 1.5rem; }
+section { border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+nav + section { margin-top: 1.5rem; }
+h2 { margin: .5rem 0; }
+summary { cursor: pointer; }
+/* Item name, summary of the collapsible item. It stays visible right under
+   the top bar while scrolling through an open item; sticky is bounded by the
+   parent <details>, so the next item name pushes it away. The background
+   hides what scrolls under. The default disclosure marker would sit on its
+   own line above the <h2>, so it is replaced by a ::before arrow. */
+details.item > summary { position: sticky; top: var(--bar-h); z-index: 1; display: flex; align-items: baseline; gap: .5rem; list-style: none; padding: .4rem 0; background: var(--bg); }
+details.item > summary::-webkit-details-marker { display: none; }
+/* Right-pointing triangle when closed, down-pointing when open. Swapping the
+   character is used instead of rotating it, since a rotate() transform
+   rendered as a left-pointing arrow once the summary got stuck. */
+details.item > summary::before { content: "\25B8"; color: var(--accent); }
+details.item[open] > summary::before { content: "\25BE"; }
+details.item > summary h2 { margin: 0; }
+details.item[open] { padding-bottom: 1.5rem; }
+.num { color: var(--muted); }
+details.text { margin: .25rem 0 1rem; }
+details.text > summary { color: var(--accent); font-size: .9rem; }
+blockquote { margin: .5rem 0; padding: .5rem 1rem; border-left: 3px solid var(--accent); background: var(--tint); }
+.anchors { list-style: none; padding-left: 0; margin: .5rem 0 0; }
+.gifs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+figure { margin: 0; background: var(--card); border-radius: 6px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: .5rem .75rem .75rem; font-size: .85rem; }
+.score { font-weight: 600; white-space: nowrap; }
+.src { font-size: .75rem; }
+.none { color: var(--muted); font-style: italic; }
+footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div id="topbar">
+<div class="brand"><a class="home" href="index.html">BFCRS in GIFs</a><a class="l-en byline" lang="en" href="https://olicorne.org/en">by Olivier Cornelis</a><a class="l-fr byline" lang="fr" href="https://olicorne.org/fr">par Olivier Cornelis</a></div>
+<span class="spacer"></span>
+<a class="l-en" lang="en" href="about.html">About</a><a class="l-fr" lang="fr" href="about.html">À propos</a>
+<!-- autocomplete=off stops Firefox from restoring a stale selection on reload. -->
+<select id="lang-select" aria-label="Language / Langue" autocomplete="off" onchange="setLang(this.value)">
+<option value="en">English</option>
+<option value="fr">Français</option>
+</select>
+<button id="totop" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">&uarr;<span class="sr-only"><span class="l-en" lang="en">Back to top</span><span class="l-fr" lang="fr">Retour en haut</span></span></button>
+</div>
+<main>
+<div class="l-en prose" lang="en"><h1>About</h1>
+<p>A quick visual reference for the 23 items of the Bush-Francis Catatonia Rating Scale (BFCRS), cut from the standardized patient training videos of the University of Rochester Medical Center (URMC), Department of Psychiatry. Each GIF links to its moment in the original video, which has sound and full context.</p>
+<h2>Sources</h2>
+<p>Videos, cards and scale text belong to URMC (<a href="https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale">BFCRS training resources</a>). See also the <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">scale</a> and the <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf">training manual</a> (PDF, on the URMC site).</p>
+<h2>References</h2>
+<p>Please cite the original work rather than this page:</p>
+<ul>
+<li>Bush G, Fink M, Petrides G, Dowling F, Francis A. Catatonia. I. Rating scale and standardized examination. <i>Acta Psychiatrica Scandinavica</i>. 1996;93(2):129-136.</li>
+<li>Wortzel JR, Maeng DD, Francis A, Oldham MA. Evaluating the effectiveness of an educational module for the Bush-Francis Catatonia Rating Scale. <i>Academic Psychiatry</i>. 2022;46(2):185-193.</li>
+<li>Wortzel JR, Maeng DD, Francis A, Oldham MA. Prevalent gaps in understanding the features of catatonia among psychiatrists, psychiatry trainees, and medical students. <i>The Journal of Clinical Psychiatry</i>. 2021;82(5):21m14025.</li>
+<li>Oldham MA, Francis A. <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf">BFCRS Training Manual and Coding Guide</a>. URMC Department of Psychiatry, 2020, revised February 2022.</li>
+</ul>
+<h2>Method</h2>
+<p>A script found the demonstrations between the explanation cards of each video, and Claude Sonnet picked the most telling few seconds (up to 12) of each from contact sheets and transcripts. The dialogue was transcribed with faster-whisper, cleaned up and translated with Claude Code (narrator voice-over removed, speakers identified), then burned into the GIFs with ffmpeg and gifski. Scripts and site were written with Claude Code.</p>
+<h2>Accuracy</h2>
+<p>The English item texts are verbatim quotes of the URMC scale PDF: every build checks them against the PDF text, punctuation included. The captions under the GIFs summarize the video cards and the subtitles transcribe the dialogue; neither is covered by that check. The French texts are unofficial translations made with Claude Code.</p>
+<h2>Disclaimer</h2>
+<p>For teaching only. Not medical advice, and no substitute for the full scale, the training manual or a clinical examination.</p>
+<h2>Copyright</h2>
+<p>This is an unofficial, non-commercial page, not affiliated with or endorsed by URMC. The copyright of the videos, cards, scale and manual stays with their owners. The GIFs are short, low resolution, silent excerpts that each link to the full original video. If you hold rights on any of this material and want it changed or removed, contact the author through <a href="https://olicorne.org/en">olicorne.org</a> and it will be taken down promptly.</p>
+<h2>Source code</h2>
+<p>The site is open source: the scripts that cut the GIFs and build the pages, the hand-picked clips with their captions and subtitles, and the quote check are on <a href="https://github.com/thiswillbeyourgithub/catatogif">GitHub</a>, under the GNU AGPL v3. That license covers the code only, not the URMC material. Corrections and suggestions are welcome as issues.</p>
+<h2>Author</h2>
+<p>Made by <a href="https://olicorne.org/en">Olivier Cornelis</a>.</p></div><div class="l-fr prose" lang="fr"><h1>À propos</h1>
+<p>Un aide-mémoire visuel des 23 items de l'échelle de catatonie de Bush-Francis (BFCRS), extrait des vidéos de formation (patients standardisés) du département de psychiatrie de l'University of Rochester Medical Center (URMC). Chaque GIF renvoie à son moment dans la vidéo originale, avec le son et tout le contexte.</p>
+<h2>Sources</h2>
+<p>Les vidéos, les cartons et le texte de l'échelle appartiennent à l'URMC (<a href="https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale">ressources de formation BFCRS</a>). Voir aussi l'<a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">échelle</a> et le <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf">manuel de formation</a> (PDF en anglais, sur le site de l'URMC).</p>
+<h2>Références</h2>
+<p>Merci de citer les travaux originaux plutôt que cette page :</p>
+<ul>
+<li>Bush G, Fink M, Petrides G, Dowling F, Francis A. Catatonia. I. Rating scale and standardized examination. <i>Acta Psychiatrica Scandinavica</i>. 1996;93(2):129-136.</li>
+<li>Wortzel JR, Maeng DD, Francis A, Oldham MA. Evaluating the effectiveness of an educational module for the Bush-Francis Catatonia Rating Scale. <i>Academic Psychiatry</i>. 2022;46(2):185-193.</li>
+<li>Wortzel JR, Maeng DD, Francis A, Oldham MA. Prevalent gaps in understanding the features of catatonia among psychiatrists, psychiatry trainees, and medical students. <i>The Journal of Clinical Psychiatry</i>. 2021;82(5):21m14025.</li>
+<li>Oldham MA, Francis A. <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf">BFCRS Training Manual and Coding Guide</a>. URMC Department of Psychiatry, 2020, revised February 2022.</li>
+</ul>
+<h2>Méthode</h2>
+<p>Un script a repéré les démonstrations entre les cartons explicatifs de chaque vidéo, puis Claude Sonnet a choisi les quelques secondes (12 au plus) les plus parlantes de chacune à partir de planches de vignettes et des transcriptions. Les dialogues ont été transcrits avec faster-whisper, nettoyés et traduits avec Claude Code (voix off du narrateur retirée, interlocuteurs identifiés), puis incrustés dans les GIF avec ffmpeg et gifski. Les scripts et le site ont été écrits avec Claude Code.</p>
+<h2>Fiabilité</h2>
+<p>Les textes anglais des items sont des citations exactes du PDF de l'échelle de l'URMC : chaque génération du site les compare au texte du PDF, ponctuation comprise. Les légendes sous les GIF résument les cartons des vidéos et les sous-titres transcrivent les dialogues ; ni les unes ni les autres ne sont couverts par cette vérification. Les textes français sont des traductions non officielles faites avec Claude Code.</p>
+<h2>Avertissement</h2>
+<p>À visée pédagogique uniquement. Pas un avis médical, et ne remplace ni l'échelle complète, ni le manuel de formation, ni un examen clinique.</p>
+<h2>Droits d'auteur</h2>
+<p>Cette page est non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle. Les droits d'auteur des vidéos, des cartons, de l'échelle et du manuel restent à leurs propriétaires. Les GIF sont de courts extraits muets en basse résolution, chacun renvoyant à la vidéo originale complète. Si vous détenez des droits sur ce contenu et souhaitez une modification ou un retrait, contactez l'auteur via <a href="https://olicorne.org/fr">olicorne.org</a> et il sera retiré rapidement.</p>
+<h2>Code source</h2>
+<p>Le site est open source : les scripts qui découpent les GIF et génèrent les pages, les extraits choisis à la main avec leurs légendes et sous-titres, et la vérification des citations sont sur <a href="https://github.com/thiswillbeyourgithub/catatogif">GitHub</a>, sous licence GNU AGPL v3. Cette licence couvre uniquement le code, pas le matériel de l'URMC. Les corrections et suggestions sont bienvenues sous forme d'issues.</p>
+<h2>Auteur</h2>
+<p>Réalisé par <a href="https://olicorne.org/fr">Olivier Cornelis</a>.</p></div>
+<footer>
+<p class="l-en" lang="en">Videos, cards and scale: URMC Department of Psychiatry (<a href="https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale">BFCRS training resources</a>, <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.</p><p class="l-fr" lang="fr">Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href="https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale">ressources de formation BFCRS</a>, <a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/about/docs/BFCRS-with-Manual-links.pdf">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.</p>
+<p class="l-en" lang="en">Open source page generated with Claude Code: <a href="https://github.com/thiswillbeyourgithub/catatogif">source code on GitHub</a> (AGPL v3).</p><p class="l-fr" lang="fr">Page open source générée avec Claude Code : <a href="https://github.com/thiswillbeyourgithub/catatogif">code source sur GitHub</a> (AGPL v3).</p>
+</footer>
+</main>
+</body>
+</html>
