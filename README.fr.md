@@ -1,8 +1,8 @@
 > [English](README.md) | **Français**
 
-# catatogif : l'échelle de catatonie de Bush-Francis en GIF
+# CatatoGIF : l'échelle de catatonie de Bush-Francis en GIF
 
-**Site : https://bushfrancis.olicorne.org**
+**Site : https://catatogif.olicorne.org**
 
 > [!WARNING]
 > Support pédagogique non officiel et non commercial, sans lien avec l'University of Rochester Medical Center (URMC) ni approuvé par lui. Ni certifié, ni relu par des pairs, ni un avis médical. Reportez-vous à la [playlist YouTube](https://www.youtube.com/playlist?list=PLDIWX3558_y9P1hTkbqnofVMGlnW1JjyI) originale et à la [page BFCRS de l'URMC](https://www.urmc.rochester.edu/psychiatry/divisions/collaborative-care-and-wellness/bush-francis-catatonia-rating-scale).
