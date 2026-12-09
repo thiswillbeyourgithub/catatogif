@@ -88,7 +88,7 @@ SUBTITLE_COLOURS = {"patient": "&H00FFFFFF", "examiner": "&H0066E6FF"}
 # Keys are ASS numpad alignments: 7 is top left, 9 is top right. It is drawn
 # small and 25 % transparent (alpha 0x40) to stay out of the way of the
 # patient, who is filmed in the middle of the frame.
-WATERMARKS = {7: "© URMC Psychiatry", 9: "bushfrancis.olicorne.org"}
+WATERMARKS = {7: "© URMC Psychiatry", 9: "catatogif.olicorne.org"}
 WATERMARK_SIZE = 12
 WATERMARK_COLOUR = "&H40FFFFFF"
 ASS_HEADER = """[Script Info]
@@ -139,7 +139,7 @@ LANGS = ("en", "fr")
 # instead of silently showing an empty element.
 UI = {
     "en": {
-        "title": "BFCRS in GIFs: Bush-Francis Catatonia Rating Scale",
+        "title": "CatatoGIF: Bush-Francis Catatonia Rating Scale",
         "h1": "Bush-Francis Catatonia Rating Scale in GIFs",
         "warning": "<strong>Quick reference only.</strong> This cheat sheet is for people who already know the BFCRS and have watched the training videos in full. It is not certified or peer reviewed. When in doubt, refer to the original <a href=\"{playlist}\">YouTube playlist</a> or the <a href=\"{scale}\">scale PDF</a>.",
         "intro": "Short loops for each of the 23 BFCRS items, cut from the University of Rochester training videos. Click an item to open it. Subtitles: examiner in yellow, patient in white. Under each GIF: the score it illustrates and a summary of the explanation card of the video.",
@@ -152,7 +152,7 @@ UI = {
         "no_video": "No video: scored from vital signs.",
         "by": "by Olivier Cornelis",
         "about": "About",
-        "about_title": "About: BFCRS in GIFs",
+        "about_title": "About: CatatoGIF",
         "top": "Back to top",
         "theme": "Day / night theme",
         "credits": "Videos, cards and scale: URMC Department of Psychiatry (<a href=\"{urmc_page}\">BFCRS training resources</a>, <a href=\"{scale_pdf}\">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.",
@@ -160,7 +160,7 @@ UI = {
         "analytics": "Cookieless audience measurement by a self-hosted <a href=\"{umami}\">umami</a> instance.",
     },
     "fr": {
-        "title": "La BFCRS en GIF : échelle de catatonie de Bush-Francis",
+        "title": "CatatoGIF : échelle de catatonie de Bush-Francis",
         "h1": "L'échelle de catatonie de Bush-Francis en GIF",
         "warning": "<strong>Aide-mémoire uniquement.</strong> Cette page s'adresse aux personnes qui connaissent déjà la BFCRS et ont regardé les vidéos de formation en entier. Elle n'est ni certifiée ni relue par des pairs. En cas de doute, reportez-vous à la <a href=\"{playlist}\">playlist YouTube</a> originale ou au <a href=\"{scale}\">PDF de l'échelle</a>.",
         "intro": "De courtes boucles pour chacun des 23 items de la BFCRS, extraites des vidéos de formation de l'Université de Rochester. Cliquez sur un item pour l'ouvrir. Sous-titres : examinateur en jaune, patient en blanc. Sous chaque GIF : la cotation illustrée et un résumé du carton explicatif de la vidéo.",
@@ -173,7 +173,7 @@ UI = {
         "no_video": "Pas de vidéo : se cote sur les constantes vitales.",
         "by": "par Olivier Cornelis",
         "about": "À propos",
-        "about_title": "À propos : BFCRS in GIFs",
+        "about_title": "À propos : CatatoGIF",
         "top": "Retour en haut",
         "theme": "Thème jour / nuit",
         "credits": "Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>, <a href=\"{scale_pdf}\">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
@@ -655,7 +655,7 @@ footer {{ margin-top: 3rem; color: var(--muted); font-size: .85rem; }}
 </head>
 <body>
 <div id="topbar">
-<div class="brand"><a class="home" href="index.html">BFCRS in GIFs</a>{byline}</div>
+<div class="brand"><a class="home" href="index.html">CatatoGIF</a>{byline}</div>
 <nav>
 {about}
 <!-- autocomplete=off stops Firefox from restoring a stale selection on reload.
