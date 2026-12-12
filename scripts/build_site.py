@@ -41,10 +41,12 @@ Outputs, all inside ``site/`` so the folder can be served as is
 The page is bilingual (English/French): every piece of text (and every
 subtitled GIF, as an ``<img>`` per language) is emitted once per language, wrapped in an element with
 ``class="l-en" lang="en"`` or ``class="l-fr" lang="fr"``, and one CSS rule
-hides the language that does not match ``<html data-lang="...">``. A small
-inline script sets ``data-lang`` (saved choice in localStorage, else the
-browser language) and the selector in the top bar changes it. Without JavaScript the
-page simply stays in English.
+hides the language that does not match ``<html data-lang="...">``.
+``site/js/boot.js`` sets ``data-lang`` before the first paint and the selector
+in the top bar changes it. Without JavaScript the page simply stays in English.
+
+Not generated, edited by hand: ``site/style.css`` and the scripts of
+``site/js/``, loaded by both pages.
 """
 import hashlib
 import html
@@ -498,157 +500,22 @@ def render_item(item: dict[str, dict], clips: list[dict], video_id: str | None) 
 </section>"""
 
 
-# Skeleton shared by every page of the site (index.html, about.html): head
-# with the language script and the CSS, top bar, footer. Only ``{content}``
-# and the titles differ between pages. Filled with ``str.format``, hence the
-# doubled braces in the script and CSS.
+# Skeleton shared by every page of the site (index.html, about.html): head,
+# top bar, footer. Only ``{content}`` and the titles differ between pages. The
+# CSS (site/style.css) and the scripts (site/js/) are hand-written files, not
+# generated: the HTML holds no inline script, style or on* handler, so the CSP
+# can forbid them. Filled with ``str.format``.
 SHELL_TEMPLATE = """<!DOCTYPE html>
-<html lang="en">
+<html lang="en" {titles}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<script>
-// Language switch. This runs in <head>, before the body is parsed, so that
-// data-lang is already set when the page is first painted (no flash of the
-// other language). The CSS rule on .l-en/.l-fr does the actual hiding.
-const TITLES = {titles_json};
-function setLang(lang) {{
-  const root = document.documentElement;
-  root.dataset.lang = lang;
-  root.lang = lang;
-  document.title = TITLES[lang];
-  // alt attributes cannot be hidden by CSS, so they are swapped here.
-  for (const img of document.querySelectorAll("img[data-alt-" + lang + "]")) {{
-    img.alt = img.getAttribute("data-alt-" + lang);
-  }}
-  // Keep the top bar selector in sync (it does not exist yet on the first
-  // call from <head>, the DOMContentLoaded call below covers that).
-  const select = document.getElementById("lang-select");
-  if (select) select.value = lang;
-  // localStorage throws in some private browsing modes: the choice is then
-  // simply not remembered.
-  try {{ localStorage.setItem("lang", lang); }} catch (err) {{}}
-}}
-let savedLang = null;
-try {{ savedLang = localStorage.getItem("lang"); }} catch (err) {{}}
-const initialLang = savedLang || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
-setLang(initialLang);
-// The images and the selector do not exist yet at this point: sync them once parsed.
-document.addEventListener("DOMContentLoaded", () => setLang(document.documentElement.dataset.lang));
-
-// Day / night theme: sets data-theme on <html>, which the CSS reads. Same
-// logic as theme.js in the author's psymap site. It also runs in <head> so
-// the first paint already has the right colours. A saved choice wins,
-// otherwise the system preference, followed live (automatic night mode)
-// until the visitor clicks the button.
-const THEME_KEY = "catatogif.theme";
-function storedTheme() {{
-  try {{
-    const v = localStorage.getItem(THEME_KEY);
-    return v === "light" || v === "dark" ? v : null;
-  }} catch (err) {{ return null; }}
-}}
-const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(theme) {{ document.documentElement.dataset.theme = theme; }}
-applyTheme(storedTheme() || (darkQuery.matches ? "dark" : "light"));
-darkQuery.addEventListener("change", () => {{ if (!storedTheme()) applyTheme(darkQuery.matches ? "dark" : "light"); }});
-function toggleTheme() {{
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  try {{ localStorage.setItem(THEME_KEY, next); }} catch (err) {{}}
-  applyTheme(next);
-}}
-</script>
-<style>
-/* Atkinson Hyperlegible Next (Braille Institute, SIL OFL 1.1, see
-   vendor/atkinson-hyperlegible-next/OFL.txt), the font of the author's psymap
-   site, vendored so the site makes no third-party request. Variable woff2
-   subsets (weights 200-800); a glyph outside both ranges falls back to the
-   system font. The files live in site/vendor/ and are committed as is: the
-   build does not touch them. */
-@font-face {{ font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }}
-@font-face {{ font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-ext-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }}
-/* Purple theme of olicorne.org (its "notice--purple" box): indigo #4b0082
-   on a #ede6f3 tint. Indigo is unreadable on a dark background, so the night
-   theme uses a lighter purple of the same hue (contrast about 7:1 on --bg).
-   Day tokens in :root, night ones under data-theme="dark", set by the theme
-   script in <head> (without JavaScript the page stays in day mode).
-   --line is the colour of separators and button borders (fg at 15 %). */
-:root {{ color-scheme: light; --fg: #1d1d1f; --bg: #fafafa; --muted: #666; --card: #fff; --accent: #4b0082; --tint: #ede6f3; --line: color-mix(in srgb, var(--fg) 15%, transparent); --bar-h: 3.2rem; }}
-:root[data-theme="dark"] {{ color-scheme: dark; --fg: #e8e8e8; --bg: #161618; --muted: #9a9a9a; --card: #222226; --accent: #b794e6; --tint: #2a2036; }}
-/* Show only the active language. Without JavaScript data-lang is unset, so English shows. */
-:root:not([data-lang="fr"]) .l-fr, :root[data-lang="fr"] .l-en {{ display: none; }}
-/* In-page links (table of contents) must not land under the sticky top bar. */
-html {{ scroll-padding-top: var(--bar-h); }}
-body {{ font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; line-height: 1.45; }}
-a {{ color: var(--accent); }}
-/* Top bar: full width and sticky, with a fixed height so that other sticky
-   elements can be placed right below it with top: var(--bar-h). */
-/* Same look as the top bar of the author's psymap site, but sticky: here it
-   is the only place holding the back-to-top button. */
-#topbar {{ position: sticky; top: 0; z-index: 10; height: var(--bar-h); box-sizing: border-box; display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; background: var(--card); border-bottom: 1px solid var(--line); }}
-/* Brand name over the author line, stacked so it fits on a phone. min-width
-   lets this column shrink (ellipsis) rather than push the buttons off screen. */
-.brand {{ display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }}
-.brand .home {{ font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; color: var(--accent); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.brand .byline {{ font-size: .78rem; margin-top: .1rem; color: var(--muted); white-space: nowrap; }}
-#topbar nav {{ margin-left: auto; display: flex; align-items: center; gap: .4rem; flex: none; }}
-#topbar nav > a {{ font-size: .9rem; padding: .3rem; white-space: nowrap; }}
-/* Square buttons with a thin border; the language selector gets the same
-   frame and height so the row looks even. */
-#topbar select, .icon-btn {{ height: 2.2rem; border: 1px solid var(--line); border-radius: .5rem; background: none; color: var(--fg); cursor: pointer; }}
-#topbar select {{ font: inherit; font-size: .9rem; padding: 0 .3rem; background: var(--card); }}
-.icon-btn {{ display: inline-grid; place-items: center; width: 2.2rem; padding: 0; }}
-.icon-btn svg {{ width: 1.15rem; height: 1.15rem; }}
-/* The theme button shows the theme a click gives: moon by day, sun at night. */
-:root:not([data-theme="dark"]) .theme-sun, :root[data-theme="dark"] .theme-moon {{ display: none; }}
-/* Pill style of the show-all button. */
-#toggle-all {{ font: inherit; font-size: .9rem; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 999px; padding: .25rem .6rem; cursor: pointer; }}
-/* The "show all" button label follows the state of the <html> all-open class. */
-:root.all-open .when-closed, :root:not(.all-open) .when-open {{ display: none; }}
-.sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
-main {{ max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }}
-/* Running text (index header, about page, footer) sits in a centered
-   column of readable width, while the table of contents and the GIF grids use
-   the full width of <main>. Capping only the paragraphs left them stuck to the
-   left edge of the 1200 px column on a wide screen. */
-header, .prose, footer {{ max-width: 75ch; margin-left: auto; margin-right: auto; }}
-header p {{ color: var(--muted); }}
-/* Admonition box at the top of the page, styled like the notices of olicorne.org. */
-header p.warning {{ color: var(--fg); padding: .6rem 1rem; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 4px; }}
-nav ol {{ columns: 3 14rem; padding-left: 1.5rem; }}
-section {{ border-top: 1px solid var(--line); }}
-nav + section {{ margin-top: 1.5rem; }}
-h2 {{ margin: .5rem 0; }}
-summary {{ cursor: pointer; }}
-/* Item name, summary of the collapsible item. It stays visible right under
-   the top bar while scrolling through an open item; sticky is bounded by the
-   parent <details>, so the next item name pushes it away. The background
-   hides what scrolls under. The default disclosure marker would sit on its
-   own line above the <h2>, so it is replaced by a ::before arrow. */
-details.item > summary {{ position: sticky; top: var(--bar-h); z-index: 1; display: flex; align-items: baseline; gap: .5rem; list-style: none; padding: .4rem 0; background: var(--bg); }}
-details.item > summary::-webkit-details-marker {{ display: none; }}
-/* Right-pointing triangle when closed, down-pointing when open. Swapping the
-   character is used instead of rotating it, since a rotate() transform
-   rendered as a left-pointing arrow once the summary got stuck. */
-details.item > summary::before {{ content: "\\25B8"; color: var(--accent); }}
-details.item[open] > summary::before {{ content: "\\25BE"; }}
-details.item > summary h2 {{ margin: 0; }}
-details.item[open] {{ padding-bottom: 1.5rem; }}
-.num {{ color: var(--muted); }}
-details.text {{ margin: .25rem 0 1rem; }}
-details.text > summary {{ color: var(--accent); font-size: .9rem; }}
-blockquote {{ margin: .5rem 0; padding: .5rem 1rem; border-left: 3px solid var(--accent); background: var(--tint); }}
-.anchors {{ list-style: none; padding-left: 0; margin: .5rem 0 0; }}
-.gifs {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; }}
-figure {{ margin: 0; background: var(--card); border-radius: 6px; overflow: hidden; }}
-figure img {{ display: block; width: 100%; height: auto; }}
-figcaption {{ padding: .5rem .75rem .75rem; font-size: .85rem; }}
-.score {{ font-weight: 600; white-space: nowrap; }}
-.src {{ font-size: .75rem; }}
-.none {{ color: var(--muted); font-style: italic; }}
-footer {{ margin-top: 3rem; color: var(--muted); font-size: .85rem; }}
-</style>
+<!-- Classic and blocking on purpose: sets data-lang and data-theme before the
+     first paint (see the header of js/boot.js). -->
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
 <!-- Optional umami analytics loader, generated by scripts/site_config.py
      at deploy time (absent when serving site/ locally: harmless 404). -->
 <script defer src="site-config.js"></script>
@@ -660,15 +527,15 @@ footer {{ margin-top: 3rem; color: var(--muted); font-size: .85rem; }}
 {about}
 <!-- autocomplete=off stops Firefox from restoring a stale selection on reload.
      Short labels keep the bar on one line on a 360 px phone. -->
-<select id="lang-select" aria-label="Language / Langue" autocomplete="off" onchange="setLang(this.value)">
+<select id="lang-select" aria-label="Language / Langue" autocomplete="off">
 <option value="en">EN</option>
 <option value="fr">FR</option>
 </select>
-<button class="icon-btn" type="button" onclick="toggleTheme()"><span class="sr-only">{theme}</span>
+<button class="icon-btn" id="theme-btn" type="button"><span class="sr-only">{theme}</span>
 <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
 <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
 </button>
-<button class="icon-btn" id="totop" type="button" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})"><span class="sr-only">{top}</span>
+<button class="icon-btn" id="totop" type="button"><span class="sr-only">{top}</span>
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 </nav>
@@ -692,7 +559,8 @@ def render_page(titles: dict[str, str], content: str) -> str:
     Parameters
     ----------
     titles : dict[str, str]
-        ``<title>`` per language code, swapped by the language script.
+        ``<title>`` per language code, written as ``data-title-<lang>``
+        attributes of ``<html>`` and swapped by ``js/boot.js``.
     content : str
         HTML placed inside ``<main>``, before the footer.
 
@@ -708,8 +576,8 @@ def render_page(titles: dict[str, str], content: str) -> str:
         attrs={lang: f'href="{AUTHOR_URL.format(lang=lang)}"' for lang in LANGS},
     )
     return SHELL_TEMPLATE.format(
-        title=titles[LANGS[0]],
-        titles_json=json.dumps(titles, ensure_ascii=False),
+        title=html.escape(titles[LANGS[0]]),
+        titles=" ".join(f'data-title-{lang}="{html.escape(titles[lang])}"' for lang in LANGS),
         byline=byline,
         top=ui("top"),
         theme=ui("theme"),
@@ -727,37 +595,7 @@ INDEX_TEMPLATE = """<header>
 {warning}
 {intro}
 {docs}
-<p><button id="toggle-all" type="button" aria-expanded="false" onclick="toggleAll(this)"><span class="when-closed">{show_all}</span><span class="when-open">{hide_all}</span></button></p>
-<script>
-// Open or close every item at once. The state lives in a class on <html> so
-// that CSS can pick the matching button label (the label spans nest the
-// per-language spans, so both mechanisms combine).
-function toggleAll(button) {{
-  const open = document.documentElement.classList.toggle("all-open");
-  button.setAttribute("aria-expanded", open);
-  for (const details of document.querySelectorAll("details.item")) details.open = open;
-}}
-// A link to a closed item (table of contents, or a URL ending in #item5)
-// would land on a lone item name: open the item first. The click handler
-// runs before the browser scrolls, so it scrolls to the opened item; the
-// hashchange and load handlers cover back/forward and shared links.
-function openItem(hash) {{
-  const section = hash && document.getElementById(hash.slice(1));
-  const details = section && section.querySelector("details.item");
-  if (details) details.open = true;
-}}
-document.addEventListener("click", (event) => {{
-  const link = event.target.closest('a[href^="#"]');
-  if (link) openItem(link.getAttribute("href"));
-}});
-window.addEventListener("hashchange", () => openItem(location.hash));
-document.addEventListener("DOMContentLoaded", () => {{
-  if (location.hash) {{
-    openItem(location.hash);
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }}
-}});
-</script>
+<p><button id="toggle-all" type="button" aria-expanded="false"><span class="when-closed">{show_all}</span><span class="when-open">{hide_all}</span></button></p>
 </header>
 <nav><ol>
 {toc}
