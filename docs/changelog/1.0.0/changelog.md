@@ -11,6 +11,8 @@
   fr: Un onglet resté ouvert (sur un téléphone, par exemple) se recharge tout seul sur la dernière version du site.
 - A short guided tour on the first visit, which can be replayed from the "Guided tour" link at the bottom of each page.
   fr: Une courte visite guidée à la première visite, à relancer depuis le lien « Visite guidée » en bas de chaque page.
+- A "Report a bug" link at the bottom of each page, to the GitHub issues.
+  fr: Un lien « Signaler un bug » en bas de chaque page, vers les issues GitHub.
 
 ## Improved
 - Purple colours shared with the author's other sites, and no smooth scrolling or animation when your system asks for reduced motion (the GIFs keep playing). (2223637)

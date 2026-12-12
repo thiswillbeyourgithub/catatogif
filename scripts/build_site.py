@@ -168,7 +168,7 @@ UI = {
         "top": "Back to top",
         "theme": "Day / night theme",
         "credits": "Videos, cards and scale: URMC Department of Psychiatry (<a href=\"{urmc_page}\">BFCRS training resources</a>, <a href=\"{scale_pdf}\">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.",
-        "generated": "Open source page generated with Claude Code: <a href=\"{repo}\">source code on GitHub</a> (AGPL v3).",
+        "generated": "Open source page generated with Claude Code: <a href=\"{repo}\">source code on GitHub</a> (AGPL v3), <a href=\"{repo}/issues\">report a bug</a>.",
         "analytics": "Cookieless audience measurement by a self-hosted <a href=\"{umami}\">umami</a> instance.",
         "version": "Version {version}: what's new",
         "whats_new": "What's new",
@@ -199,7 +199,7 @@ UI = {
         "top": "Retour en haut",
         "theme": "Thème jour / nuit",
         "credits": "Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>, <a href=\"{scale_pdf}\">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
-        "generated": "Page open source générée avec Claude Code : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3).",
+        "generated": "Page open source générée avec Claude Code : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3), <a href=\"{repo}/issues\">signaler un bug</a>.",
         "analytics": "Mesure d'audience sans cookie par une instance auto-hébergée d'<a href=\"{umami}\">umami</a>.",
         "version": "Version {version} : nouveautés",
         "whats_new": "Nouveautés",
@@ -242,7 +242,7 @@ ABOUT = {
 <h2>Copyright</h2>
 <p>This is an unofficial, non-commercial page, not affiliated with or endorsed by URMC. The copyright of the videos, cards, scale and manual stays with their owners. The GIFs are short, low resolution, silent excerpts that each link to the full original video. If you hold rights on any of this material and want it changed or removed, contact the author through <a href="{author}">olicorne.org</a> and it will be taken down promptly.</p>
 <h2>Source code</h2>
-<p>The site is open source: the scripts that cut the GIFs and build the pages, the hand-picked clips with their captions and subtitles, and the quote check are on <a href="{repo}">GitHub</a>, under the GNU AGPL v3. That license covers the code only, not the URMC material. Corrections and suggestions are welcome as issues.</p>
+<p>The site is open source: the scripts that cut the GIFs and build the pages, the hand-picked clips with their captions and subtitles, and the quote check are on <a href="{repo}">GitHub</a>, under the GNU AGPL v3. That license covers the code only, not the URMC material. Corrections and suggestions are welcome as <a href="{repo}/issues">issues</a>.</p>
 <h2>Author</h2>
 <p>Made by <a href="{author}">Olivier Cornelis</a>.</p>""",
     "fr": """<h1>À propos</h1>
@@ -261,7 +261,7 @@ ABOUT = {
 <h2>Droits d'auteur</h2>
 <p>Cette page est non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle. Les droits d'auteur des vidéos, des cartons, de l'échelle et du manuel restent à leurs propriétaires. Les GIF sont de courts extraits muets en basse résolution, chacun renvoyant à la vidéo originale complète. Si vous détenez des droits sur ce contenu et souhaitez une modification ou un retrait, contactez l'auteur via <a href="{author}">olicorne.org</a> et il sera retiré rapidement.</p>
 <h2>Code source</h2>
-<p>Le site est open source : les scripts qui découpent les GIF et génèrent les pages, les extraits choisis à la main avec leurs légendes et sous-titres, et la vérification des citations sont sur <a href="{repo}">GitHub</a>, sous licence GNU AGPL v3. Cette licence couvre uniquement le code, pas le matériel de l'URMC. Les corrections et suggestions sont bienvenues sous forme d'issues.</p>
+<p>Le site est open source : les scripts qui découpent les GIF et génèrent les pages, les extraits choisis à la main avec leurs légendes et sous-titres, et la vérification des citations sont sur <a href="{repo}">GitHub</a>, sous licence GNU AGPL v3. Cette licence couvre uniquement le code, pas le matériel de l'URMC. Les corrections et suggestions sont bienvenues sous forme d'<a href="{repo}/issues">issues</a>.</p>
 <h2>Auteur</h2>
 <p>Réalisé par <a href="{author}">Olivier Cornelis</a>.</p>""",
 }
