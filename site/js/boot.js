@@ -7,7 +7,9 @@
 
    Language: every text of the page is emitted once per language by build_site.py
    (bi()), and one CSS rule hides the language that does not match <html data-lang>.
-   Without JavaScript data-lang is unset and the page stays in English.
+   Without JavaScript data-lang is unset and the page stays in English. The language is
+   also in the URL (?lang=fr, written by app.js when the visitor switches), so a shared
+   link opens in the language it was copied in.
 
    Theme: same logic as theme.js in the author's psymap site. A saved choice wins,
    otherwise the system preference, followed live (automatic night mode) until the
@@ -33,10 +35,22 @@
     try { g.localStorage.setItem(key, value); } catch (e) { /* not remembered */ }
   }
 
-  /** Language to show: the saved choice, else the browser language, else English. */
-  function pickLang(saved, browser) {
+  /**
+   * Language to show, first match wins: the ?lang= of the URL (a shared link), the
+   * saved choice, the first of the browser's preferred languages the page has, English.
+   *
+   * pickLang("?lang=fr", "en", ["en-US"]) is "fr"; pickLang("", null, ["de-DE",
+   * "fr-FR", "en"]) is "fr" (German is not offered, French comes before English).
+   */
+  function pickLang(search, saved, languages) {
+    var m = /[?&]lang=([a-z]{2})(?:&|$)/.exec(search || "");
+    if (m && LANGS.indexOf(m[1]) >= 0) return m[1];
     if (LANGS.indexOf(saved) >= 0) return saved;
-    return String(browser || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+    for (var i = 0; i < (languages || []).length; i++) {
+      var primary = String(languages[i]).toLowerCase().split("-")[0];
+      if (LANGS.indexOf(primary) >= 0) return primary;
+    }
+    return LANGS[0];
   }
 
   /** Show `lang`: data-lang for the CSS, the <title>, the alt texts, the selector. */
@@ -68,7 +82,11 @@
     applyTheme(next);
   }
 
-  setLang(pickLang(load(LANG_KEY), g.navigator && g.navigator.language), false);
+  // A language asked for in the URL is remembered like a click on the selector, so it
+  // stays when the visitor follows a link to the other page.
+  var nav = g.navigator || {};
+  var fromUrl = /[?&]lang=/.test(g.location.search);
+  setLang(pickLang(g.location.search, load(LANG_KEY), nav.languages || [nav.language]), fromUrl);
 
   var darkQuery = g.matchMedia("(prefers-color-scheme: dark)");
   applyTheme(storedTheme() || (darkQuery.matches ? "dark" : "light"));

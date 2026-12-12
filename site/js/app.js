@@ -27,7 +27,14 @@ function openItem(hash) {
 
 function wireTopBar() {
   const select = document.getElementById("lang-select");
-  select?.addEventListener("change", () => boot.setLang(select.value, true));
+  select?.addEventListener("change", () => {
+    boot.setLang(select.value, true);
+    // In the URL too, so a link copied now opens in this language (the hash, an open
+    // item, is kept). replaceState: switching language is not a step to go back to.
+    const url = new URL(location.href);
+    url.searchParams.set("lang", select.value);
+    history.replaceState(history.state, "", url);
+  });
   document.getElementById("theme-btn")?.addEventListener("click", () => boot.toggleTheme());
   document.getElementById("totop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 }
