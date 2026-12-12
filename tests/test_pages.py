@@ -16,7 +16,7 @@ import pytest
 SITE = Path(__file__).resolve().parent.parent / "site"
 PAGES = sorted(SITE.glob("*.html"))
 # Served next to site/ by deploy.sh (generated from .env), never present in the repo.
-GENERATED = {"site-config.js", "app-config.js"}
+GENERATED = {"app-config.js"}
 
 
 class Collect(HTMLParser):

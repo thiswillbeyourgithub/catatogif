@@ -7,6 +7,8 @@
 
    Written by Claude Code (Opus 5.5). */
 
+import { startMetrics, trackEvent } from "./metrics.js";
+
 const boot = window.__boot;
 const root = document.documentElement;
 
@@ -24,6 +26,7 @@ function syncThemeColor() {
     CSS picks the matching button label. */
 function toggleAll(button) {
   const open = root.classList.toggle("all-open");
+  if (open) trackEvent("show-all");
   button.setAttribute("aria-expanded", String(open));
   for (const details of document.querySelectorAll("details.item")) details.open = open;
 }
@@ -40,6 +43,7 @@ function wireTopBar() {
   const select = document.getElementById("lang-select");
   select?.addEventListener("change", () => {
     boot.setLang(select.value, true);
+    trackEvent("language", { lang: select.value });
     // In the URL too, so a link copied now opens in this language (the hash, an open
     // item, is kept). replaceState: switching language is not a step to go back to.
     const url = new URL(location.href);
@@ -58,6 +62,11 @@ function wireItems() {
   document.addEventListener("click", (event) => {
     const link = event.target.closest?.('a[href^="#"]');
     if (link) openItem(link.getAttribute("href"));
+    // Items opened by the visitor (its name, or a table of contents link), not by
+    // "show all" or a page load: what people come to look up.
+    const summary = event.target.closest?.("details.item > summary");
+    if (summary && !summary.parentElement.open) trackEvent("item-open", { item: summary.closest("section").id });
+    if (link) trackEvent("item-open", { item: link.getAttribute("href").slice(1) });
   });
   window.addEventListener("hashchange", () => openItem(location.hash));
   if (location.hash) {
@@ -68,6 +77,7 @@ function wireItems() {
 
 // The images and the selector did not exist when boot.js first ran in <head>.
 boot.setLang(root.dataset.lang, false);
+startMetrics();
 wireTopBar();
 wireItems();
 // The theme changes on a click and, until one, with the system setting (boot.js):

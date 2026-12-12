@@ -39,4 +39,4 @@ python -m http.server -d site
 
 `segments.json` holds the hand-curated clips, captions and subtitles. `scripts/detect_segments.py` and `scripts/transcribe.py` were only used to help write it.
 
-Optional [umami](https://umami.is/) analytics: the pages load `site-config.js`, printed by `uv run scripts/site_config.py` from the `CATATOGIF_UMAMI_URL`, `CATATOGIF_UMAMI_WEBSITE_ID` and `CATATOGIF_UMAMI_DNT` environment variables (details in the script). It is not part of `site/`: served locally, the file is missing and the pages work without analytics.
+Optional [umami](https://umami.is/) analytics: the pages load `app-config.js`, printed by `uv run scripts/app_config.py js` from the `ANALYTICS_*` variables of `.env` (see `env.example`). It is not part of `site/`: served locally, the file is missing and the pages work without analytics. The same script prints the HTTP headers the server must send (`uv run scripts/app_config.py caddy`): a strict Content-Security-Policy that allows only the site itself and the analytics origin, the usual security headers, and the cache policy (GIFs cached forever under their hashed names, the rest revalidated).
