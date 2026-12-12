@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Pre-push hook. Activate with: git config core.hooksPath .githooks
+#
+# 1. Only main is pushed, and only to main (refuse_branch.sh).
+# 2. Every tracked site/js file parses as a module (`node --check`; boot.js is a
+#    classic script, which a module parse accepts too as long as it has no `with`).
+# 3. scripts/check_js.py finds no name used where nothing binds it, the crash
+#    `node --check` cannot see.
+# 4. The test suite passes (tests/run.py: pytest and node --test).
+#
+# They check the WORKING TREE, which is what was just edited. Bypass with
+# `git push --no-verify` if you must.
+#
+# Written by Claude Code (Opus 5.5).
+set -u
+
+cd "$(git rev-parse --show-toplevel)"
+status=0
+
+.githooks/refuse_branch.sh || exit 1
+
+if command -v node > /dev/null 2>&1; then
+  while IFS= read -r file; do
+    node --check --input-type=module < "$file" > /dev/null 2>&1 || {
+      echo "[pre-push] $file does not parse:" >&2
+      node --check --input-type=module < "$file" >&2
+      status=1
+    }
+  done < <(git ls-files 'site/js/*.js')
+else
+  echo "[pre-push] note: node not found, skipping the JavaScript syntax check" >&2
+fi
+
+echo "[pre-push] check_js.py"
+python scripts/check_js.py || status=1
+
+if command -v uv > /dev/null 2>&1; then
+  echo "[pre-push] tests/run.py"
+  if ! test_output="$(uv run tests/run.py 2>&1)"; then
+    echo "[pre-push] REFUSED: the test suite does not pass." >&2
+    echo "$test_output" | sed 's/^/  /' >&2
+    status=1
+  fi
+else
+  echo "[pre-push] note: uv not found, skipping the test suite" >&2
+fi
+
+if [ "$status" -eq 0 ]; then
+  echo "[pre-push] ok"
+else
+  echo "[pre-push] push aborted." >&2
+fi
+exit "$status"
