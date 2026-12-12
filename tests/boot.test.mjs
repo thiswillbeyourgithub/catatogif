@@ -1,4 +1,4 @@
-// Unit tests of site/js/boot.js, run with `node --test tests/` (tests/run.py does it).
+// Unit tests of site/js/boot.js, run by tests/run.py (node --test on tests/*.test.mjs).
 //
 // boot.js is a classic script that runs against the page at load, so it is evaluated
 // here in a vm context holding just enough of a browser (document, localStorage,

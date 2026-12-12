@@ -15,8 +15,9 @@
    otherwise the system preference, followed live (automatic night mode) until the
    visitor clicks the button.
 
-   Exposes window.__boot = { setLang, toggleTheme } for app.js, which wires the top
-   bar controls (no on* attribute in the HTML, so the CSP can forbid inline code).
+   Exposes window.__boot = { setLang, toggleTheme, pickLang, load, save } for the
+   modules: app.js wires the top bar controls (no on* attribute in the HTML, so the CSP
+   can forbid inline code), the others reuse the storage helpers.
    Written by Claude Code (Opus 5.5). */
 (function (g) {
   "use strict";
@@ -94,5 +95,5 @@
     if (!storedTheme()) applyTheme(darkQuery.matches ? "dark" : "light");
   });
 
-  g.__boot = { setLang: setLang, toggleTheme: toggleTheme, pickLang: pickLang };
+  g.__boot = { setLang: setLang, toggleTheme: toggleTheme, pickLang: pickLang, load: load, save: save };
 })(globalThis);

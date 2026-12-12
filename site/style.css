@@ -88,6 +88,21 @@ figcaption { padding: .5rem .75rem .75rem; font-size: .85rem; }
 .src { font-size: .75rem; }
 .none { color: var(--muted); font-style: italic; }
 footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+/* A button that looks like a link (the footer's version, which opens "What's new"). */
+.link-btn { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+/* "What's new" dialog (js/whats-new.js). The title bar stays visible while the notes scroll. */
+dialog { width: min(40rem, calc(100vw - 2rem)); max-height: 80vh; box-sizing: border-box; padding: 0 1.25rem 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: .75rem; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+.dialog-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0 .25rem; background: var(--bg); }
+.dialog-head h2 { margin: 0; }
+dialog:not(.since) .since-note { display: none; }
+.since-note { color: var(--muted); margin: .25rem 0; }
+.release h3 { margin: 1rem 0 .25rem; }
+.release time { margin-left: .4rem; color: var(--muted); font-size: .85rem; font-weight: normal; }
+.release h4 { margin: .6rem 0 .2rem; color: var(--accent); }
+.release ul { margin: 0; padding-left: 1.25rem; }
+.release li { margin: .2rem 0; }
+.release .commit { font-size: .75rem; font-family: monospace; }
 /* Visitors who asked their system for less motion: no smooth scrolling and no
    transition or animation. The GIFs keep playing, they are the content. */
 @media (prefers-reduced-motion: reduce) {

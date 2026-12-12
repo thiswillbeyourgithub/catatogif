@@ -8,6 +8,7 @@
    Written by Claude Code (Opus 5.5). */
 
 import { startMetrics, trackEvent } from "./metrics.js";
+import { wireWhatsNew } from "./whats-new.js";
 
 const boot = window.__boot;
 const root = document.documentElement;
@@ -80,6 +81,7 @@ boot.setLang(root.dataset.lang, false);
 startMetrics();
 wireTopBar();
 wireItems();
+wireWhatsNew(boot);
 // The theme changes on a click and, until one, with the system setting (boot.js):
 // watching the attribute covers both.
 syncThemeColor();

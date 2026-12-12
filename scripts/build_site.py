@@ -36,7 +36,12 @@ Outputs, all inside ``site/`` so the folder can be served as is
   text.
 - ``site/about.html``: purpose, sources, method and accuracy notes. Both
   pages share the same skeleton (``SHELL_TEMPLATE``: head, CSS, top bar with
-  the language selector, the theme button and back to top, footer).
+  the language selector, the theme button and back to top, footer, and the
+  "What's new" dialog rendered from ``docs/changelog/``, see
+  ``scripts/changelog.py``).
+- ``site/app-version.js``: the version of the ``VERSION`` file, which the
+  pages also carry as ``<html data-version>``. The build refuses a version
+  without its ``docs/changelog/<version>/changelog.md``.
 
 The page is bilingual (English/French): every piece of text (and every
 subtitled GIF, as an ``<img>`` per language) is emitted once per language, wrapped in an element with
@@ -61,6 +66,7 @@ from loguru import logger
 
 # Make the sibling checker importable when run as ``uv run scripts/build_site.py``.
 sys.path.insert(0, str(Path(__file__).parent))
+from changelog import load_changelog  # noqa: E402
 from verify_quotes import DEFAULT_PDF, verify  # noqa: E402
 
 # GIF encoding settings. 480 px wide at 10 fps keeps the patient's facial
@@ -131,6 +137,10 @@ REPO_URL = "https://github.com/thiswillbeyourgithub/catatogif"
 # Analytics software of the online site (loaded by site/js/metrics.js when
 # scripts/app_config.py configures it), named in the footer so visitors know about it.
 UMAMI_URL = "https://github.com/umami-software/umami"
+# The site version (major.minor.patch), bumped by hand with each release, and the
+# release notes, one docs/changelog/<version>/changelog.md per version.
+VERSION_FILE = Path("VERSION")
+DOCS_DIR = Path("docs")
 
 # Page languages, the first one is the default (shown without JavaScript).
 LANGS = ("en", "fr")
@@ -160,6 +170,15 @@ UI = {
         "credits": "Videos, cards and scale: URMC Department of Psychiatry (<a href=\"{urmc_page}\">BFCRS training resources</a>, <a href=\"{scale_pdf}\">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.",
         "generated": "Open source page generated with Claude Code: <a href=\"{repo}\">source code on GitHub</a> (AGPL v3).",
         "analytics": "Cookieless audience measurement by a self-hosted <a href=\"{umami}\">umami</a> instance.",
+        "version": "Version {version}: what's new",
+        "whats_new": "What's new",
+        "whats_new_since": "What changed since your last visit.",
+        "close": "Close",
+        "cat_added": "New",
+        "cat_improved": "Improved",
+        "cat_fixed": "Fixed",
+        "cat_data": "Content",
+        "cat_docs": "Documentation",
     },
     "fr": {
         "title": "CatatoGIF : échelle de catatonie de Bush-Francis",
@@ -181,6 +200,15 @@ UI = {
         "credits": "Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>, <a href=\"{scale_pdf}\">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
         "generated": "Page open source générée avec Claude Code : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3).",
         "analytics": "Mesure d'audience sans cookie par une instance auto-hébergée d'<a href=\"{umami}\">umami</a>.",
+        "version": "Version {version} : nouveautés",
+        "whats_new": "Nouveautés",
+        "whats_new_since": "Ce qui a changé depuis votre dernière visite.",
+        "close": "Fermer",
+        "cat_added": "Nouveau",
+        "cat_improved": "Améliorations",
+        "cat_fixed": "Corrections",
+        "cat_data": "Contenu",
+        "cat_docs": "Documentation",
     },
 }
 
@@ -506,7 +534,7 @@ def render_item(item: dict[str, dict], clips: list[dict], video_id: str | None) 
 # generated: the HTML holds no inline script, style or on* handler, so the CSP
 # can forbid them. Filled with ``str.format``.
 SHELL_TEMPLATE = """<!DOCTYPE html>
-<html lang="en" {titles}>
+<html lang="en" data-version="{version}" {titles}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -549,14 +577,73 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
 {credits}
 {generated}
 {analytics}
+<p><button class="link-btn" id="whats-new-open" type="button">{version_label}</button></p>
 </footer>
 </main>
+{whats_new}
 </body>
 </html>
 """
 
 
-def render_page(titles: dict[str, str], content: str) -> str:
+# "What's new" dialog, filled by render_whats_new(). js/whats-new.js opens it on
+# the first visit after an update (showing only the unseen releases, with the
+# "since your last visit" line) and from the version button of the footer.
+WHATS_NEW_TEMPLATE = """<dialog id="whats-new" aria-labelledby="whats-new-title">
+<div class="dialog-head">
+<h2 id="whats-new-title">{title}</h2>
+<button class="icon-btn" id="whats-new-close" type="button"><span class="sr-only">{close}</span>
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+{since}
+{releases}
+</dialog>"""
+
+
+def render_whats_new(releases: list[dict]) -> str:
+    """The "What's new" ``<dialog>``: one ``<article data-version>`` per release.
+
+    Parameters
+    ----------
+    releases : list[dict]
+        ``load_changelog()`` output, newest first: ``{"version", "date",
+        "entries": [{"category", "text": {"en", "fr"}, "commits"}]}``.
+
+    Returns
+    -------
+    str
+        The dialog HTML. Bullets keep their authored order, a category heading
+        is written each time the category changes.
+    """
+    articles = []
+    for release in releases:
+        parts = [f'<article class="release" data-version="{release["version"]}">', f'<h3>{release["version"]} <time datetime="{release["date"]}">{release["date"]}</time></h3>']
+        category = None
+        for entry in release["entries"]:
+            if entry["category"] != category:
+                if category is not None:
+                    parts.append("</ul>")
+                category = entry["category"]
+                parts.append(ui(f"cat_{category}", tag="h4"))
+                parts.append("<ul>")
+            text = bi(texts={lang: html.escape(entry["text"][lang]) for lang in LANGS})
+            commits = "".join(
+                f' <a class="commit" href="{REPO_URL}/commit/{sha}">{sha}</a>' for sha in entry["commits"]
+            )
+            parts.append(f"<li>{text}{commits}</li>")
+        parts.append("</ul>")
+        parts.append("</article>")
+        articles.append("\n".join(parts))
+    return WHATS_NEW_TEMPLATE.format(
+        title=ui("whats_new"),
+        close=ui("close"),
+        since=ui("whats_new_since", tag="p", cls="since-note"),
+        releases="\n".join(articles),
+    )
+
+
+def render_page(titles: dict[str, str], content: str, version: str, whats_new: str) -> str:
     """Wrap ``content`` in the shared site skeleton.
 
     Parameters
@@ -566,6 +653,10 @@ def render_page(titles: dict[str, str], content: str) -> str:
         attributes of ``<html>`` and swapped by ``js/boot.js``.
     content : str
         HTML placed inside ``<main>``, before the footer.
+    version : str
+        The site version, as ``<html data-version>`` and in the footer.
+    whats_new : str
+        The "What's new" dialog (``render_whats_new()``), after ``<main>``.
 
     Returns
     -------
@@ -589,6 +680,9 @@ def render_page(titles: dict[str, str], content: str) -> str:
         credits=ui("credits", tag="p", urmc_page=URMC_PAGE, scale_pdf=SCALE_PDF),
         generated=ui("generated", tag="p", repo=REPO_URL),
         analytics=ui("analytics", tag="p", umami=UMAMI_URL),
+        version=version,
+        version_label=ui("version", version=version),
+        whats_new=whats_new,
     )
 
 
@@ -615,6 +709,14 @@ INDEX_TEMPLATE = """<header>
 @click.option("--pdf", "pdf_path", type=click.Path(exists=True, dir_okay=False, path_type=Path), default=DEFAULT_PDF, show_default=True, help="Local download of the URMC scale PDF, for the quote check.")
 def main(segments_path: Path, items_path: Path, items_fr_path: Path, data_dir: Path, site_dir: Path, pdf_path: Path) -> None:
     """Cut the GIFs listed in SEGMENTS and write SITE_DIR/index.html."""
+    # Checked first: a version bump without its release notes should fail fast,
+    # before minutes of GIF cutting.
+    version = VERSION_FILE.read_text().strip()
+    releases = load_changelog(DOCS_DIR)
+    newest = releases[0]["version"] if releases else None
+    if newest != version:
+        raise click.ClickException(f"{VERSION_FILE} says {version} but the newest release notes are for {newest}: write {DOCS_DIR}/changelog/{version}/changelog.md (or fix VERSION)")
+    whats_new = render_whats_new(releases=releases)
     items = {"en": json.loads(items_path.read_text()), "fr": json.loads(items_fr_path.read_text())}
     # The two files are zipped item by item below, so they must list the same
     # items in the same order.
@@ -676,7 +778,7 @@ def main(segments_path: Path, items_path: Path, items_fr_path: Path, data_dir: P
         toc="\n".join(toc),
         sections="\n".join(sections),
     )
-    page = render_page(titles={lang: UI[lang]["title"] for lang in LANGS}, content=content)
+    page = render_page(titles={lang: UI[lang]["title"] for lang in LANGS}, content=content, version=version, whats_new=whats_new)
     (site_dir / "index.html").write_text(page)
     about = bi(
         texts={
@@ -688,7 +790,9 @@ def main(segments_path: Path, items_path: Path, items_fr_path: Path, data_dir: P
         tag="div",
         cls="prose",
     )
-    (site_dir / "about.html").write_text(render_page(titles={lang: UI[lang]["about_title"] for lang in LANGS}, content=about))
+    (site_dir / "about.html").write_text(render_page(titles={lang: UI[lang]["about_title"] for lang in LANGS}, content=about, version=version, whats_new=whats_new))
+    # Fetched past every cache by js/update-check.js to notice a newer deploy.
+    (site_dir / "app-version.js").write_text(f'// Generated by scripts/build_site.py from {VERSION_FILE}.\nwindow.__APP_VERSION__ = "{version}";\n')
     # The page claims the English item texts are verbatim quotes of the scale:
     # check it against the PDF on every build (see scripts/verify_quotes.py).
     errors = verify(page_path=site_dir / "index.html", pdf_path=pdf_path)
