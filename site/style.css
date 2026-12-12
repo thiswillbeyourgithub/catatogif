@@ -8,14 +8,14 @@
    build does not touch them. */
 @font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(vendor/atkinson-hyperlegible-next/latin-ext-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-/* Purple theme of olicorne.org (its "notice--purple" box): indigo #4b0082
-   on a #ede6f3 tint. Indigo is unreadable on a dark background, so the night
-   theme uses a lighter purple of the same hue (contrast about 7:1 on --bg).
-   Day tokens in :root, night ones under data-theme="dark", set by the theme
-   script in <head> (without JavaScript the page stays in day mode).
-   --line is the colour of separators and button borders (fg at 15 %). */
-:root { color-scheme: light; --fg: #1d1d1f; --bg: #fafafa; --muted: #666; --card: #fff; --accent: #4b0082; --tint: #ede6f3; --line: color-mix(in srgb, var(--fg) 15%, transparent); --bar-h: 3.2rem; }
-:root[data-theme="dark"] { color-scheme: dark; --fg: #e8e8e8; --bg: #161618; --muted: #9a9a9a; --card: #222226; --accent: #b794e6; --tint: #2a2036; }
+/* House palette of the author's sites (same tokens as neurarium, justelesdocs,
+   psymap...): one purple accent, a lighter one at night so it keeps its contrast
+   on the dark background. Day tokens in :root, night ones under
+   data-theme="dark", set by js/boot.js in <head> (without JavaScript the page
+   stays in day mode). --tint is the accent faded into the background, behind the
+   warning box and the quotes. app.js copies --bg into <meta name="theme-color">. */
+:root { color-scheme: light; --bg: #ffffff; --fg: #1a1c20; --muted: #5b616e; --card: #f7f8fa; --accent: #8a5cf0; --line: #e4e7ec; --tint: color-mix(in srgb, var(--accent) 10%, var(--bg)); --bar-h: 3.2rem; }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #14161a; --fg: #e7e9ee; --muted: #9aa2b1; --card: #1c1f26; --accent: #b48bff; --line: #2a2e37; }
 /* Show only the active language. Without JavaScript data-lang is unset, so English shows. */
 :root:not([data-lang="fr"]) .l-fr, :root[data-lang="fr"] .l-en { display: none; }
 /* In-page links (table of contents) must not land under the sticky top bar. */
@@ -54,7 +54,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
    left edge of the 1200 px column on a wide screen. */
 header, .prose, footer { max-width: 75ch; margin-left: auto; margin-right: auto; }
 header p { color: var(--muted); }
-/* Admonition box at the top of the page, styled like the notices of olicorne.org. */
+/* Admonition box at the top of the page. */
 header p.warning { color: var(--fg); padding: .6rem 1rem; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 4px; }
 nav ol { columns: 3 14rem; padding-left: 1.5rem; }
 section { border-top: 1px solid var(--line); }
@@ -88,3 +88,9 @@ figcaption { padding: .5rem .75rem .75rem; font-size: .85rem; }
 .src { font-size: .75rem; }
 .none { color: var(--muted); font-style: italic; }
 footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+/* Visitors who asked their system for less motion: no smooth scrolling and no
+   transition or animation. The GIFs keep playing, they are the content. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -8,11 +8,22 @@
    Written by Claude Code (Opus 5.5). */
 
 const boot = window.__boot;
+const root = document.documentElement;
+
+/** Smooth scrolling, unless the visitor's system asks for less motion. */
+const scrollBehavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+/** Browser chrome (mobile address bar) in the page background colour, read from the
+    CSS so style.css stays the only place holding the palette. */
+function syncThemeColor() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+}
 
 /** Open or close every item at once. The state lives in a class on <html> so that the
     CSS picks the matching button label. */
 function toggleAll(button) {
-  const open = document.documentElement.classList.toggle("all-open");
+  const open = root.classList.toggle("all-open");
   button.setAttribute("aria-expanded", String(open));
   for (const details of document.querySelectorAll("details.item")) details.open = open;
 }
@@ -36,7 +47,7 @@ function wireTopBar() {
     history.replaceState(history.state, "", url);
   });
   document.getElementById("theme-btn")?.addEventListener("click", () => boot.toggleTheme());
-  document.getElementById("totop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.getElementById("totop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
 }
 
 function wireItems() {
@@ -56,6 +67,10 @@ function wireItems() {
 }
 
 // The images and the selector did not exist when boot.js first ran in <head>.
-boot.setLang(document.documentElement.dataset.lang, false);
+boot.setLang(root.dataset.lang, false);
 wireTopBar();
 wireItems();
+// The theme changes on a click and, until one, with the system setting (boot.js):
+// watching the attribute covers both.
+syncThemeColor();
+new MutationObserver(syncThemeColor).observe(root, { attributes: true, attributeFilter: ["data-theme"] });

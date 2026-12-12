@@ -511,6 +511,8 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<!-- Updated by js/app.js to the --bg of the active theme. -->
+<meta name="theme-color" content="#ffffff">
 <!-- Classic and blocking on purpose: sets data-lang and data-theme before the
      first paint (see the header of js/boot.js). -->
 <script src="js/boot.js"></script>
