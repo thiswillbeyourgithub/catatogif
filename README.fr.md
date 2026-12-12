@@ -34,9 +34,11 @@ Nécessite `uv`, `ffmpeg` (avec libass), `gifski`, `pdftotext` et `yt-dlp`. Plac
 data/download.sh                          # vidéos de l'URMC, dans data/videos_ignore_backups/
 uv run scripts/extract_bfcrs_items.py     # items de l'échelle depuis le PDF
 uv run scripts/build_site.py              # GIF + pages depuis segments.json, puis vérification des citations
-python -m http.server -d site
+uv run scripts/dev_server.py              # http://127.0.0.1:8000, avec les en-têtes de production
 ```
 
 `segments.json` contient les extraits, légendes et sous-titres choisis à la main. `scripts/detect_segments.py` et `scripts/transcribe.py` n'ont servi qu'à l'écrire.
+
+Tests : `uv run tests/run.py` (pytest et node, sans installation). `git config core.hooksPath .githooks` les lance, avec une vérification du JavaScript, avant chaque push. La version est dans `VERSION` et chaque version a ses notes dans `docs/changelog/<version>/changelog.md` (anglais et français), affichées sur le site dans une fenêtre « Nouveautés » ; le build refuse une version sans notes. Comment les pièces s'assemblent : [ARCHITECTURE.md](ARCHITECTURE.md) (en anglais).
 
 Mesure d'audience [umami](https://umami.is/) optionnelle : les pages chargent `app-config.js`, affiché par `uv run scripts/app_config.py js` à partir des variables `ANALYTICS_*` du `.env` (voir `env.example`). Il ne fait pas partie de `site/` : en local, le fichier manque et les pages fonctionnent sans mesure d'audience. Le même script affiche les en-têtes HTTP que le serveur doit envoyer (`uv run scripts/app_config.py caddy`) : une Content-Security-Policy stricte qui n'autorise que le site lui-même et l'origine de la mesure d'audience, les en-têtes de sécurité habituels, et la politique de cache (GIF gardés indéfiniment sous leur nom haché, le reste revalidé).
