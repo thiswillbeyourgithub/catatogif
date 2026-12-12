@@ -72,3 +72,13 @@ def test_local_references_exist(page):
         if path and path not in GENERATED and not (SITE / path).is_file():
             missing.append(ref)
     assert missing == []
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_optional_marks_have_a_value(page):
+    # js/error-banner.js skips an element whose dataset.optional is truthy: a bare
+    # `data-optional` is "" (falsy), and the missing app-config.js of a local server
+    # then showed a red banner.
+    text = page.read_text()
+    assert "data-optional" in text
+    assert re.findall(r'data-optional(?!="1")', text) == []
