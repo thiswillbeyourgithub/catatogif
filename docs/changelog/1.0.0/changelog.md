@@ -9,6 +9,8 @@
   fr: Un bandeau rouge en haut de la page quand quelque chose ne se charge pas (un GIF sur une connexion instable, par exemple), au lieu d'un vide silencieux.
 - A tab left open (on a phone, say) reloads by itself onto the latest version of the site.
   fr: Un onglet resté ouvert (sur un téléphone, par exemple) se recharge tout seul sur la dernière version du site.
+- A short guided tour on the first visit, which can be replayed from the "Guided tour" link at the bottom of each page.
+  fr: Une courte visite guidée à la première visite, à relancer depuis le lien « Visite guidée » en bas de chaque page.
 
 ## Improved
 - Purple colours shared with the author's other sites, and no smooth scrolling or animation when your system asks for reduced motion (the GIFs keep playing). (2223637)

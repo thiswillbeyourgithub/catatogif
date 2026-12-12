@@ -9,8 +9,11 @@
 
 import { startMetrics, trackEvent } from "./metrics.js";
 import { wireWhatsNew } from "./whats-new.js";
+import { startTour } from "./tour.js";
 
 const boot = window.__boot;
+/** Set once the tour has started on its own, so it does so only on a first visit. */
+const TOUR_KEY = "catatogif.tourSeen";
 const root = document.documentElement;
 
 /** Smooth scrolling, unless the visitor's system asks for less motion. */
@@ -76,12 +79,32 @@ function wireItems() {
   }
 }
 
+/** The guided tour: asked for with ?tour=1 (the footer link), or on its own on a
+    first visit to the index page. Not over a link to an item (the visitor came for
+    that item) nor over the "What's new" dialog, which is modal. */
+function wireTour() {
+  if (!document.getElementById("toggle-all")) return;  // index.html only
+  const url = new URL(location.href);
+  const asked = url.searchParams.has("tour");
+  if (asked) {
+    // Out of the URL, so a reload or a shared link does not replay it.
+    url.searchParams.delete("tour");
+    history.replaceState(history.state, "", url);
+  }
+  const first = !boot.load(TOUR_KEY) && !location.hash && !document.querySelector("dialog[open]");
+  if (!asked && !first) return;
+  boot.save(TOUR_KEY, "1");
+  trackEvent("tour-start", { first: String(!asked) });
+  startTour();
+}
+
 // The images and the selector did not exist when boot.js first ran in <head>.
 boot.setLang(root.dataset.lang, false);
 startMetrics();
 wireTopBar();
 wireItems();
 wireWhatsNew(boot);
+wireTour();
 // The theme changes on a click and, until one, with the system setting (boot.js):
 // watching the attribute covers both.
 syncThemeColor();

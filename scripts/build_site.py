@@ -172,6 +172,7 @@ UI = {
         "analytics": "Cookieless audience measurement by a self-hosted <a href=\"{umami}\">umami</a> instance.",
         "version": "Version {version}: what's new",
         "whats_new": "What's new",
+        "tour": "Guided tour",
         "whats_new_since": "What changed since your last visit.",
         "close": "Close",
         "cat_added": "New",
@@ -202,6 +203,7 @@ UI = {
         "analytics": "Mesure d'audience sans cookie par une instance auto-hébergée d'<a href=\"{umami}\">umami</a>.",
         "version": "Version {version} : nouveautés",
         "whats_new": "Nouveautés",
+        "tour": "Visite guidée",
         "whats_new_since": "Ce qui a changé depuis votre dernière visite.",
         "close": "Fermer",
         "cat_added": "Nouveau",
@@ -582,7 +584,8 @@ SHELL_TEMPLATE = """<!DOCTYPE html>
 {credits}
 {generated}
 {analytics}
-<p><button class="link-btn" id="whats-new-open" type="button">{version_label}</button></p>
+<!-- The tour runs on index.html (js/tour.js), so the link leads there from every page. -->
+<p><a id="tour-link" href="index.html?tour=1">{tour}</a> · <button class="link-btn" id="whats-new-open" type="button">{version_label}</button></p>
 </footer>
 </main>
 {whats_new}
@@ -687,6 +690,7 @@ def render_page(titles: dict[str, str], content: str, version: str, whats_new: s
         analytics=ui("analytics", tag="p", umami=UMAMI_URL),
         version=version,
         version_label=ui("version", version=version),
+        tour=ui("tour"),
         whats_new=whats_new,
     )
 
@@ -699,7 +703,7 @@ INDEX_TEMPLATE = """<header>
 {docs}
 <p><button id="toggle-all" type="button" aria-expanded="false"><span class="when-closed">{show_all}</span><span class="when-open">{hide_all}</span></button></p>
 </header>
-<nav><ol>
+<nav id="toc"><ol>
 {toc}
 </ol></nav>
 {sections}"""
