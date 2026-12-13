@@ -54,8 +54,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
    left edge of the 1200 px column on a wide screen. */
 header, .prose, footer { max-width: 75ch; margin-left: auto; margin-right: auto; }
 header p { color: var(--muted); }
-/* Admonition box at the top of the page. */
-header p.warning { color: var(--fg); padding: .6rem 1rem; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 4px; }
+/* Admonition boxes: the warning at the top of the page and the scale text of each item. */
+header p.warning, .text { color: var(--fg); padding: .6rem 1rem; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 4px; }
 nav ol { columns: 3 14rem; padding-left: 1.5rem; }
 section { border-top: 1px solid var(--line); }
 nav + section { margin-top: 1.5rem; }
@@ -76,9 +76,10 @@ details.item[open] > summary::before { content: "\25BE"; }
 details.item > summary h2 { margin: 0; }
 details.item[open] { padding-bottom: 1.5rem; }
 .num { color: var(--muted); }
-details.text { margin: .25rem 0 1rem; }
-details.text > summary { color: var(--accent); font-size: .9rem; }
-blockquote { margin: .5rem 0; padding: .5rem 1rem; border-left: 3px solid var(--accent); background: var(--tint); }
+.text { margin: .25rem 0 1rem; }
+.text-title { margin: 0; color: var(--accent); font-size: .9rem; font-weight: 600; }
+blockquote { margin: .25rem 0 0; }
+.text blockquote > p:first-child { margin-top: 0; }
 .anchors { list-style: none; padding-left: 0; margin: .5rem 0 0; }
 .gifs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
 figure { margin: 0; background: var(--card); border-radius: 6px; overflow: hidden; }

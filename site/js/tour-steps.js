@@ -38,8 +38,7 @@ export const STEPS = [
     fr: "Chaque GIF montre un signe clinique. Sa légende donne la cotation illustrée et pourquoi.\nLe lien « source » ouvre la vidéo d'origine à ce moment.",
   },
   {
-    target: "#item1 details.text > summary",
-    act: "open",
+    target: "#item1 .text",
     en: "The item as written in the scale, with what each score from 0 to 3 means.",
     fr: "L'item tel qu'écrit dans l'échelle, avec le sens de chaque cotation de 0 à 3 (traduction non officielle).",
   },

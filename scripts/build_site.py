@@ -32,8 +32,7 @@ Outputs, all inside ``site/`` so the folder can be served as is
   reused (cutting all of them takes minutes), and GIFs no longer referenced
   are deleted.
 - ``site/index.html``: one collapsible section per item (closed by default)
-  with its GIFs and a nested ``<details>`` block quoting the original scale
-  text.
+  with its GIFs, under an admonition box quoting the original scale text.
 - ``site/about.html``: purpose, sources, method and accuracy notes. Both
   pages share the same skeleton (``SHELL_TEMPLATE``: head, CSS, top bar with
   the language selector, the theme button and back to top, footer, and the
@@ -514,15 +513,16 @@ def render_item(item: dict[str, dict], clips: list[dict], video_id: str | None) 
     # The whole item (scale text and GIFs) folds under its name: the outer
     # ``details.item`` is closed by default, so the page opens as a short list
     # of item names, and the GIFs of a closed item are not even downloaded
-    # (loading="lazy" images in closed <details> are not rendered). The scale
-    # text keeps its own nested ``details.text`` inside.
+    # (loading="lazy" images in closed <details> are not rendered). Once the
+    # item is open, its scale text shows right away in an admonition box
+    # (``div.text``) above the GIFs.
     return f"""<section id="item{number}">
 <details class="item">
 <summary><h2><span class="num">{number}.</span> {name}</h2></summary>
-<details class="text">
-<summary>{ui("item_text")}</summary>
+<div class="text">
+{ui("item_text", tag="p", cls="text-title")}
 {chr(10).join(quotes)}
-</details>
+</div>
 <div class="gifs">
 {chr(10).join(figures)}
 </div>

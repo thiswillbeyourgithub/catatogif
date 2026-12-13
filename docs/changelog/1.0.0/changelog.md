@@ -19,3 +19,5 @@
 ## Improved
 - Purple colours shared with the author's other sites, and no smooth scrolling or animation when your system asks for reduced motion (the GIFs keep playing). (2223637)
   fr: Couleurs violettes communes aux autres sites de l'auteur, et plus de défilement animé ni d'animation quand votre système demande moins de mouvement (les GIF continuent de jouer). (2223637)
+- The text of an item (its definition and what each score means) shows as soon as the item is opened, in a highlighted box, instead of behind a second click.
+  fr: Le texte d'un item (sa définition et le sens de chaque cotation) s'affiche dès l'ouverture de l'item, dans un encadré, au lieu de demander un second clic.
