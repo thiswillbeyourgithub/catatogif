@@ -29,6 +29,8 @@ deploy.sh (gitignored) ──> rsync site/ + app-config.js to the VPS, served by
 3. Writes the two pages from `SHELL_TEMPLATE` (head, top bar, footer, "What's new" dialog) and their content. Every text exists in both languages as sibling `.l-en` / `.l-fr` elements (`bi()`, `ui()`); CSS shows the one matching `<html data-lang>`.
 4. Writes `site/app-version.js` (`window.__APP_VERSION__`) and checks the English quotes verbatim against the PDF (`scripts/verify_quotes.py`).
 
+The icons are not built: `site/icons/icon.svg` (drawn with Claude Code) is the source, and `scripts/make_icons.sh` derives the PNGs listed in `site/manifest.webmanifest` (192/512, maskable 192/512 with a square background, apple-touch 180). Run it after editing the SVG and commit the PNGs.
+
 The pages hold no inline script, style nor `on*` attribute (`tests/test_pages.py`), so the CSP can forbid them all.
 
 ## In the browser

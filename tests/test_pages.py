@@ -82,3 +82,17 @@ def test_optional_marks_have_a_value(page):
     text = page.read_text()
     assert "data-optional" in text
     assert re.findall(r'data-optional(?!="1")', text) == []
+
+
+def test_manifest_icons_exist():
+    """Every icon of manifest.webmanifest is in site/, with the size it claims."""
+    import json
+    import struct
+
+    manifest = json.loads((SITE / "manifest.webmanifest").read_text())
+    for icon in manifest["icons"]:
+        path = SITE / icon["src"]
+        assert path.is_file(), icon["src"]
+        if icon["type"] == "image/png":
+            width, height = struct.unpack(">II", path.read_bytes()[16:24])
+            assert f"{width}x{height}" == icon["sizes"], icon["src"]

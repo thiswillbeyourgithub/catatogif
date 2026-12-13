@@ -8,6 +8,7 @@ Guidance for Claude Code (and humans) working in this repository. A map, not a m
 - `segments.json`: the clips, captions and subtitles, curated by hand.
 - `site/style.css`, `site/js/*.js`: hand-written, served as is (no bundler, no npm).
 - `scripts/app_config.py`: `app-config.js` (analytics) and the HTTP headers (CSP, cache), shared by the Caddy snippet and `scripts/dev_server.py`.
+- `site/icons/icon.svg`: the icon source; `scripts/make_icons.sh` derives the PNGs (commit them).
 - `VERSION` + `docs/changelog/<version>/changelog.md`: release notes, shown in the "What's new" dialog.
 - `tests/`: pytest + `node --test`, all run by `uv run tests/run.py`.
 
@@ -30,4 +31,5 @@ uv run scripts/dev_server.py      # http://127.0.0.1:8000 with the production he
 uv run tests/run.py               # all tests
 python scripts/check_js.py        # unbound names in site/js
 uv run scripts/tour_walk.py       # the tour in a browser (Playwright)
+sh scripts/make_icons.sh          # PNG icons from site/icons/icon.svg
 ```

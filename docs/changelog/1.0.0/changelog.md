@@ -13,6 +13,8 @@
   fr: Une courte visite guidée à la première visite, à relancer depuis le lien « Visite guidée » en bas de chaque page.
 - A "Report a bug" link at the bottom of each page, to the GitHub issues.
   fr: Un lien « Signaler un bug » en bas de chaque page, vers les issues GitHub.
+- An icon for the browser tab and the phone home screen: a film frame around a figure lying with its head held up (the "psychological pillow" of catatonia).
+  fr: Une icône pour l'onglet du navigateur et l'écran d'accueil du téléphone : une pellicule autour d'une personne allongée, la tête levée (l'« oreiller psychique » de la catatonie).
 
 ## Improved
 - Purple colours shared with the author's other sites, and no smooth scrolling or animation when your system asks for reduced motion (the GIFs keep playing). (2223637)
