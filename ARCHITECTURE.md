@@ -76,7 +76,7 @@ Categories: Added, Improved, Fixed, Data, Docs. The build refuses notes without 
 
 ## Checks
 
-- `uv run tests/run.py`: pytest (build script, pages, changelog, app config) then `node --test` on `tests/*.test.mjs` (boot, update check, "What's new", tour steps against `index.html`). No setup: uv installs pytest, node's built-in runner needs nothing.
+- `uv run tests/run.py`: pytest (build script, pages, changelog, app config) then `node --test` on `tests/*.test.mjs` (boot, update check, "What's new", tour steps against `index.html`, the night theme keeping the day violet). No setup: uv installs pytest, node's built-in runner needs nothing.
 - `python scripts/check_js.py`: names used where nothing binds them in `site/js/`, the runtime crash `node --check` cannot see.
 - `.githooks/pre-push` (enable with `git config core.hooksPath .githooks`): only `main` to `main`, `node --check` on every script, `check_js.py`, the test suite.
 - `uv run scripts/tour_walk.py`: walks the tour with Playwright on the dev server (English desktop, French phone with reduced motion). Not in the pre-push hook (it needs a browser).
