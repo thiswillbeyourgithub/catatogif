@@ -11,7 +11,7 @@
 
 Une page statique bilingue (anglais/français) avec de courtes boucles GIF pour chacun des 23 items de la BFCRS, extraites des vidéos de formation de l'URMC (patients standardisés). Chaque GIF renvoie au moment exact sur YouTube, et les dialogues sont incrustés en sous-titres. Le texte anglais de l'échelle est cité mot pour mot, et `scripts/verify_quotes.py` le compare au PDF de l'URMC à chaque génération. Les textes français sont des traductions non officielles.
 
-Réalisé avec Claude Code.
+Réalisé avec Claude Code et Mistral Vibe.
 
 ## Références
 

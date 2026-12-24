@@ -11,7 +11,7 @@
 
 A bilingual (English/French) static page with short GIF loops of each of the 23 BFCRS items, cut from the URMC standardized patient training videos. Each GIF links back to the exact moment on YouTube, and dialogue is burned in as subtitles. The English scale text is quoted verbatim, and `scripts/verify_quotes.py` checks it against the URMC PDF on every build. French texts are unofficial translations.
 
-Built with Claude Code.
+Built with Claude Code and Mistral Vibe.
 
 ## References
 

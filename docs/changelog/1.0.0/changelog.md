@@ -23,3 +23,5 @@
   fr: Le texte d'un item (sa définition et le sens de chaque cotation) s'affiche dès l'ouverture de l'item, dans un encadré, au lieu de demander un second clic.
 - In the French version, the scale PDF links point to a French translation of the scale (catatonia.fr team, CHU de Lille) instead of the English URMC original, and the training manual link stays, marked as English. (Mistral Vibe)
   fr: Dans la version française, les liens vers le PDF de l'échelle pointent vers une traduction française de l'échelle (équipe de catatonia.fr, CHU de Lille) au lieu de l'original anglais de l'URMC, et le lien du manuel de formation reste, signalé comme anglais. (Mistral Vibe)
+- The footer, about page and READMEs credit both coding assistants used (Claude Code and Mistral Vibe) instead of Claude Code only. (Mistral Vibe)
+  fr: Le pied de page, la page À propos et les README créditent désormais les deux assistants de code utilisés (Claude Code et Mistral Vibe) au lieu de Claude Code seul. (Mistral Vibe)

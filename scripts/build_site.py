@@ -176,7 +176,7 @@ UI = {
         "top": "Back to top",
         "theme": "Day / night theme",
         "credits": "Videos, cards and scale: URMC Department of Psychiatry (<a href=\"{urmc_page}\">BFCRS training resources</a>, <a href=\"{scale_pdf}\">scale PDF</a>), videos by Josh Wortzel and Mark Oldham. The original videos have sound and full context. Unofficial, non-commercial page, not affiliated with or endorsed by URMC.",
-        "generated": "Open source page generated with Claude Code: <a href=\"{repo}\">source code on GitHub</a> (AGPL v3), <a href=\"{repo}/issues\">report a bug</a>.",
+        "generated": "Open source page generated with Claude Code and Mistral Vibe: <a href=\"{repo}\">source code on GitHub</a> (AGPL v3), <a href=\"{repo}/issues\">report a bug</a>.",
         "analytics": "Cookieless audience measurement by a self-hosted <a href=\"{umami}\">umami</a> instance.",
         "version": "Version {version}: what's new",
         "whats_new": "What's new",
@@ -207,7 +207,7 @@ UI = {
         "top": "Retour en haut",
         "theme": "Thème jour / nuit",
         "credits": "Vidéos, cartons et échelle originale : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>), vidéos de Josh Wortzel et Mark Oldham. <a href=\"{scale_pdf}\">Échelle en français</a> : traduction de l'équipe de catatonia.fr (CHU de Lille, Drs Amad, Fovet, Magnat et Pr Thomas). Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
-        "generated": "Page open source générée avec Claude Code : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3), <a href=\"{repo}/issues\">signaler un bug</a>.",
+        "generated": "Page open source générée avec Claude Code et Mistral Vibe : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3), <a href=\"{repo}/issues\">signaler un bug</a>.",
         "analytics": "Mesure d'audience sans cookie par une instance auto-hébergée d'<a href=\"{umami}\">umami</a>.",
         "version": "Version {version} : nouveautés",
         "whats_new": "Nouveautés",
@@ -242,7 +242,7 @@ ABOUT = {
 <p>Please cite the original work rather than this page:</p>
 {references}
 <h2>Method</h2>
-<p>A script found the demonstrations between the explanation cards of each video, and Claude Sonnet picked the most telling few seconds (up to 12) of each from contact sheets and transcripts. The dialogue was transcribed with faster-whisper, cleaned up and translated with Claude Code (narrator voice-over removed, speakers identified), then burned into the GIFs with ffmpeg and gifski. Scripts and site were written with Claude Code.</p>
+<p>A script found the demonstrations between the explanation cards of each video, and Claude Sonnet picked the most telling few seconds (up to 12) of each from contact sheets and transcripts. The dialogue was transcribed with faster-whisper, cleaned up and translated with Claude Code (narrator voice-over removed, speakers identified), then burned into the GIFs with ffmpeg and gifski. Scripts and site were written with Claude Code and Mistral Vibe.</p>
 <h2>Accuracy</h2>
 <p>The English item texts are verbatim quotes of the URMC scale PDF: every build checks them against the PDF text, punctuation included. The captions under the GIFs summarize the video cards and the subtitles transcribe the dialogue; neither is covered by that check. The French texts are unofficial translations made with Claude Code.</p>
 <h2>Disclaimer</h2>
@@ -261,7 +261,7 @@ ABOUT = {
 <p>Merci de citer les travaux originaux plutôt que cette page :</p>
 {references}
 <h2>Méthode</h2>
-<p>Un script a repéré les démonstrations entre les cartons explicatifs de chaque vidéo, puis Claude Sonnet a choisi les quelques secondes (12 au plus) les plus parlantes de chacune à partir de planches de vignettes et des transcriptions. Les dialogues ont été transcrits avec faster-whisper, nettoyés et traduits avec Claude Code (voix off du narrateur retirée, interlocuteurs identifiés), puis incrustés dans les GIF avec ffmpeg et gifski. Les scripts et le site ont été écrits avec Claude Code.</p>
+<p>Un script a repéré les démonstrations entre les cartons explicatifs de chaque vidéo, puis Claude Sonnet a choisi les quelques secondes (12 au plus) les plus parlantes de chacune à partir de planches de vignettes et des transcriptions. Les dialogues ont été transcrits avec faster-whisper, nettoyés et traduits avec Claude Code (voix off du narrateur retirée, interlocuteurs identifiés), puis incrustés dans les GIF avec ffmpeg et gifski. Les scripts et le site ont été écrits avec Claude Code et Mistral Vibe.</p>
 <h2>Fiabilité</h2>
 <p>Les textes anglais des items sont des citations exactes du PDF de l'échelle de l'URMC : chaque génération du site les compare au texte du PDF, ponctuation comprise. Les légendes sous les GIF résument les cartons des vidéos et les sous-titres transcrivent les dialogues ; ni les unes ni les autres ne sont couverts par cette vérification. Les textes français sont des traductions non officielles faites avec Claude Code.</p>
 <h2>Avertissement</h2>
