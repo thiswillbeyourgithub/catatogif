@@ -64,3 +64,20 @@ def test_overlay_refuses_an_unknown_speaker():
     clip = {"start": 0.0, "end": 3.0, "subtitles": [{"start": 0, "end": 1, "who": "nurse", "en": "a", "fr": "a"}]}
     with pytest.raises(ValueError, match="Unknown speaker"):
         bs.overlay_ass(clip=clip, lang="en")
+
+
+def test_ui_resolves_a_dict_field_per_language():
+    """A dict field gives each language its own value, e.g. the scale PDF URL."""
+    out = bs.ui("docs", scale={"en": "EN_SCALE", "fr": "FR_SCALE"}, manual="MANUAL")
+    en, fr = out.split('<span class="l-fr"')
+    assert 'href="EN_SCALE"' in en and 'href="FR_SCALE"' not in en
+    assert 'href="FR_SCALE"' in fr and 'href="EN_SCALE"' not in fr
+    assert out.count('href="MANUAL"') == 2
+
+
+def test_scale_pdf_per_language():
+    """The French page links the French translation, the English page the URMC original."""
+    assert set(bs.SCALE_PDFS) == set(bs.LANGS)
+    assert bs.SCALE_PDFS["en"] == bs.SCALE_PDF
+    assert bs.SCALE_PDFS["fr"] == bs.SCALE_PDF_FR
+    assert bs.SCALE_PDF_FR != bs.SCALE_PDF

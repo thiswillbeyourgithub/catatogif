@@ -21,3 +21,5 @@
   fr: Couleurs violettes communes aux autres sites de l'auteur, le même violet dans le thème clair et le thème sombre, et plus de défilement animé ni d'animation quand votre système demande moins de mouvement (les GIF continuent de jouer). (2223637)
 - The text of an item (its definition and what each score means) shows as soon as the item is opened, in a highlighted box, instead of behind a second click.
   fr: Le texte d'un item (sa définition et le sens de chaque cotation) s'affiche dès l'ouverture de l'item, dans un encadré, au lieu de demander un second clic.
+- In the French version, the scale PDF links point to a French translation of the scale (catatonia.fr team, CHU de Lille) instead of the English URMC original, and the training manual link stays, marked as English. (Mistral Vibe)
+  fr: Dans la version française, les liens vers le PDF de l'échelle pointent vers une traduction française de l'échelle (équipe de catatonia.fr, CHU de Lille) au lieu de l'original anglais de l'URMC, et le lien du manuel de formation reste, signalé comme anglais. (Mistral Vibe)

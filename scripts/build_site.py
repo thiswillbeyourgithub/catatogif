@@ -125,6 +125,15 @@ SCALE_PDF = "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/
 # repository and the page do not redistribute URMC documents. The quote check
 # reads a local download of the scale (see DEFAULT_PDF in verify_quotes.py).
 MANUAL_PDF = "https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/psychiatry/documents/BFCRS-Training-Manual-22-02-24.pdf"
+# French translation of the scale by the catatonia.fr team (CHU de Lille:
+# Drs Amad, Fovet, Magnat, Pr Thomas), linked from their page
+# https://www.catatonia.fr/outils-daide-au-diagnostic. The URMC publishes no
+# French PDF, so the French page links this translation as its scale PDF.
+# Linked on their Google Drive rather than copied, like the URMC PDFs above.
+SCALE_PDF_FR = "https://drive.google.com/file/d/1WaAdJjttsaejIQxBJQ6Gi_b7DDpeW6Sq/view"
+# Scale PDF per page language. ui() resolves a dict field to the value of the
+# language being formatted, so {scale} and {scale_pdf} fill from this dict.
+SCALE_PDFS = {"en": SCALE_PDF, "fr": SCALE_PDF_FR}
 # URMC YouTube playlist of the training videos, linked from the warning at
 # the top of the page as the reference to check against.
 PLAYLIST_URL = "https://www.youtube.com/playlist?list=PLDIWX3558_y9P1hTkbqnofVMGlnW1JjyI"
@@ -183,9 +192,9 @@ UI = {
     "fr": {
         "title": "CatatoGIF : échelle de catatonie de Bush-Francis",
         "h1": "L'échelle de catatonie de Bush-Francis en GIF",
-        "warning": "<strong>Aide-mémoire uniquement.</strong> Cette page s'adresse aux personnes qui connaissent déjà la BFCRS et ont regardé les vidéos de formation en entier. Elle n'est ni certifiée ni relue par des pairs. En cas de doute, reportez-vous à la <a href=\"{playlist}\">playlist YouTube</a> originale ou au <a href=\"{scale}\">PDF de l'échelle</a>.",
+        "warning": "<strong>Aide-mémoire uniquement.</strong> Cette page s'adresse aux personnes qui connaissent déjà la BFCRS et ont regardé les vidéos de formation en entier. Elle n'est ni certifiée ni relue par des pairs. En cas de doute, reportez-vous à la <a href=\"{playlist}\">playlist YouTube</a> originale ou au <a href=\"{scale}\">PDF de l'échelle en français</a>.",
         "intro": "De courtes boucles pour chacun des 23 items de la BFCRS, extraites des <a href=\"{playlist}\">vidéos de formation de l'Université de Rochester</a>. Cliquez sur un item pour l'ouvrir. Sous-titres : examinateur en jaune, patient en blanc. Sous chaque GIF : la cotation illustrée et un résumé du carton explicatif de la vidéo.",
-        "docs": "Échelle complète (en anglais) : <a href=\"{scale}\">BFCRS (PDF)</a>, <a href=\"{manual}\">manuel de formation (PDF)</a>.",
+        "docs": "Échelle complète : <a href=\"{scale}\">BFCRS en français (PDF)</a>, <a href=\"{manual}\">manuel de formation (PDF, en anglais)</a>.",
         "item_text": "Texte de l'item (traduction non officielle)",
         "show_all": "Afficher tous les items",
         "hide_all": "Masquer tous les items",
@@ -197,7 +206,7 @@ UI = {
         "about_title": "À propos : CatatoGIF",
         "top": "Retour en haut",
         "theme": "Thème jour / nuit",
-        "credits": "Vidéos, cartons et échelle : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>, <a href=\"{scale_pdf}\">PDF de l'échelle</a>), vidéos de Josh Wortzel et Mark Oldham. Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
+        "credits": "Vidéos, cartons et échelle originale : département de psychiatrie de l'URMC (<a href=\"{urmc_page}\">ressources de formation BFCRS</a>), vidéos de Josh Wortzel et Mark Oldham. <a href=\"{scale_pdf}\">Échelle en français</a> : traduction de l'équipe de catatonia.fr (CHU de Lille, Drs Amad, Fovet, Magnat et Pr Thomas). Les vidéos originales, en anglais, ont le son et tout le contexte. Traductions françaises non officielles. Page non officielle et non commerciale, sans lien avec l'URMC ni approuvée par elle.",
         "generated": "Page open source générée avec Claude Code : <a href=\"{repo}\">code source sur GitHub</a> (AGPL v3), <a href=\"{repo}/issues\">signaler un bug</a>.",
         "analytics": "Mesure d'audience sans cookie par une instance auto-hébergée d'<a href=\"{umami}\">umami</a>.",
         "version": "Version {version} : nouveautés",
@@ -247,7 +256,7 @@ ABOUT = {
     "fr": """<h1>À propos</h1>
 <p>Un aide-mémoire visuel des 23 items de l'échelle de catatonie de Bush-Francis (BFCRS), extrait des vidéos de formation (patients standardisés) du département de psychiatrie de l'University of Rochester Medical Center (URMC). Chaque GIF renvoie à son moment dans la vidéo originale, avec le son et tout le contexte.</p>
 <h2>Sources</h2>
-<p>Les vidéos, les cartons et le texte de l'échelle appartiennent à l'URMC (<a href="{urmc_page}">ressources de formation BFCRS</a>). Voir aussi l'<a href="{scale}">échelle</a> et le <a href="{manual}">manuel de formation</a> (PDF en anglais, sur le site de l'URMC).</p>
+<p>Les vidéos, les cartons et le texte de l'échelle appartiennent à l'URMC (<a href="{urmc_page}">ressources de formation BFCRS</a>). Voir aussi l'<a href="{scale}">échelle en français</a> (traduction de l'équipe de catatonia.fr, CHU de Lille) et le <a href="{manual}">manuel de formation</a> (PDF en anglais, sur le site de l'URMC).</p>
 <h2>Références</h2>
 <p>Merci de citer les travaux originaux plutôt que cette page :</p>
 {references}
@@ -297,8 +306,20 @@ def bi(texts: dict[str, str], tag: str = "span", cls: str = "", attrs: dict[str,
 
 
 def ui(key: str, tag: str = "span", cls: str = "", **fields: object) -> str:
-    """Bilingual interface string ``UI[lang][key]``, formatted with ``fields``."""
-    return bi(texts={lang: UI[lang][key].format(**fields) for lang in LANGS}, tag=tag, cls=cls)
+    """Bilingual interface string ``UI[lang][key]``, formatted with ``fields``.
+
+    A field value may be a dict keyed by language code: each language is then
+    formatted with its own value, for URLs that differ per language (e.g.
+    ``scale=SCALE_PDFS`` links the French scale PDF on the French page only).
+    """
+    return bi(
+        texts={
+            lang: UI[lang][key].format(**{name: value[lang] if isinstance(value, dict) else value for name, value in fields.items()})
+            for lang in LANGS
+        },
+        tag=tag,
+        cls=cls,
+    )
 
 
 def find_video(data_dir: Path, video_id: str) -> Path:
@@ -688,7 +709,7 @@ def render_page(titles: dict[str, str], content: str, version: str, whats_new: s
         theme=ui("theme"),
         about=bi(texts={lang: UI[lang]["about"] for lang in LANGS}, tag="a", attrs={lang: 'href="about.html"' for lang in LANGS}),
         content=content,
-        credits=ui("credits", tag="p", urmc_page=URMC_PAGE, scale_pdf=SCALE_PDF),
+        credits=ui("credits", tag="p", urmc_page=URMC_PAGE, scale_pdf=SCALE_PDFS),
         generated=ui("generated", tag="p", repo=REPO_URL),
         analytics=ui("analytics", tag="p", umami=UMAMI_URL),
         version=version,
@@ -782,9 +803,9 @@ def main(segments_path: Path, items_path: Path, items_fr_path: Path, data_dir: P
 
     content = INDEX_TEMPLATE.format(
         h1=ui("h1"),
-        warning=ui("warning", tag="p", cls="warning", playlist=PLAYLIST_URL, scale=SCALE_PDF),
+        warning=ui("warning", tag="p", cls="warning", playlist=PLAYLIST_URL, scale=SCALE_PDFS),
         intro=ui("intro", tag="p", playlist=PLAYLIST_URL),
-        docs=ui("docs", tag="p", scale=SCALE_PDF, manual=MANUAL_PDF),
+        docs=ui("docs", tag="p", scale=SCALE_PDFS, manual=MANUAL_PDF),
         show_all=ui("show_all"),
         hide_all=ui("hide_all"),
         toc="\n".join(toc),
@@ -795,7 +816,7 @@ def main(segments_path: Path, items_path: Path, items_fr_path: Path, data_dir: P
     about = bi(
         texts={
             lang: ABOUT[lang].format(
-                urmc_page=URMC_PAGE, scale=SCALE_PDF, manual=MANUAL_PDF, references=REFERENCES.format(manual=MANUAL_PDF), author=AUTHOR_URL.format(lang=lang), repo=REPO_URL
+                urmc_page=URMC_PAGE, scale=SCALE_PDFS[lang], manual=MANUAL_PDF, references=REFERENCES.format(manual=MANUAL_PDF), author=AUTHOR_URL.format(lang=lang), repo=REPO_URL
             )
             for lang in LANGS
         },
